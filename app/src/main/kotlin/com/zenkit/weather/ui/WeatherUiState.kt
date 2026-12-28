@@ -1,13 +1,23 @@
 package com.zenkit.weather.ui
 
+import com.zenkit.weather.domain.city.CityRegistry
 import com.zenkit.weather.domain.model.City
+import com.zenkit.weather.domain.model.WeatherSettings
 import com.zenkit.weather.domain.model.WeatherSnapshot
 
+enum class LocationStatus {
+    IDLE,
+    LOCATING,
+    SUCCESS,
+    ERROR,
+}
+
 /**
- * 天气首页界面状态。
+ * 天气首页 / 城市管理 / 设置 共享的界面状态。
  */
 data class WeatherUiState(
     val savedCities: List<City> = emptyList(),
+    val customCities: List<City> = emptyList(),
     val selectedCity: City? = null,
     val snapshot: WeatherSnapshot? = null,
     val isLoading: Boolean = false,
@@ -20,4 +30,20 @@ data class WeatherUiState(
     val bannerMessage: String? = null,
     /** 没有任何可展示数据时的错误信息。 */
     val errorMessage: String? = null,
-)
+    val settings: WeatherSettings = WeatherSettings(),
+    /** 各已添加城市最近一次天气快照（城市管理页卡片用）。 */
+    val citySnapshots: Map<String, WeatherSnapshot> = emptyMap(),
+    /** 城市搜索框内容与在线搜索结果（Open-Meteo Geocoding）。 */
+    val searchQuery: String = "",
+    val onlineResults: List<City> = emptyList(),
+    val onlineSearching: Boolean = false,
+    val onlineError: String? = null,
+    val locationStatus: LocationStatus = LocationStatus.IDLE,
+    val locationMessage: String? = null,
+) {
+    /** 内置城市 + 自定义城市（在线添加 / 当前位置）。 */
+    val allCities: List<City> get() = CityRegistry(customCities).allCities
+
+    /** 列表第一位默认视为「关注」（置顶）城市。 */
+    val pinnedCityId: String? get() = savedCities.firstOrNull()?.id
+}

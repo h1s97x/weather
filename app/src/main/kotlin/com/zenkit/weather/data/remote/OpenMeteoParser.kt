@@ -61,6 +61,7 @@ object OpenMeteoParser {
         windSpeedKmh = o.optDouble("wind_speed_10m", 0.0),
         windDirectionDegrees = o.optInt("wind_direction_10m", 0),
         pressureHpa = o.optNullableDouble("surface_pressure"),
+        visibilityMeters = o.optNullableDouble("visibility"),
     )
 
     private fun parseHourly(o: JSONObject): List<HourlyPoint> {

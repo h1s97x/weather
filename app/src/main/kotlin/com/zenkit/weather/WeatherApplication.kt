@@ -8,15 +8,23 @@ import com.zenkit.weather.data.WeatherCacheStore
 import com.zenkit.weather.data.WeatherRepository
 import com.zenkit.weather.data.local.CityPreferences
 import com.zenkit.weather.data.local.RoomWeatherCacheStore
+import com.zenkit.weather.data.local.SettingsPreferences
 import com.zenkit.weather.data.local.WeatherDatabase
 import com.zenkit.weather.data.local.weatherCityDataStore
+import com.zenkit.weather.data.local.weatherSettingsDataStore
+import com.zenkit.weather.data.location.AndroidLocationProvider
+import com.zenkit.weather.data.location.LocationProvider
+import com.zenkit.weather.data.remote.AirQualityApi
+import com.zenkit.weather.data.remote.GeocodingApi
 import com.zenkit.weather.data.remote.HttpTransport
+import com.zenkit.weather.data.remote.OpenMeteoAirQualityApi
 import com.zenkit.weather.data.remote.OpenMeteoApi
+import com.zenkit.weather.data.remote.OpenMeteoGeocodingApi
 import com.zenkit.weather.data.remote.UrlConnectionHttpTransport
 import com.zenkit.weather.data.remote.WeatherApi
 
 /**
- * 极简手动依赖注入容器：数据库、数据源、缓存、仓库与城市偏好。
+ * 极简手动依赖注入容器：数据库、数据源（预报 / 空气质量 / 地理编码）、缓存、仓库、偏好与定位。
  */
 class AppContainer(context: Context) {
 
@@ -26,18 +34,30 @@ class AppContainer(context: Context) {
         Room.databaseBuilder(appContext, WeatherDatabase::class.java, "weather.db").build()
     }
 
-    private val httpTransport: HttpTransport by lazy { UrlConnectionHttpTransport() }
+    private val httpTransport: HttpTransport by lazy { UrlConnectionHttpTransport(userAgent = "ZenKitWeather/0.2 (Android)") }
 
     private val weatherApi: WeatherApi by lazy { OpenMeteoApi(httpTransport) }
+
+    private val airQualityApi: AirQualityApi by lazy { OpenMeteoAirQualityApi(httpTransport) }
+
+    val geocodingApi: GeocodingApi by lazy { OpenMeteoGeocodingApi(httpTransport) }
 
     private val cacheStore: WeatherCacheStore by lazy { RoomWeatherCacheStore(database.weatherCacheDao()) }
 
     val weatherRepository: WeatherRepository by lazy {
-        OpenMeteoWeatherRepository(api = weatherApi, cache = cacheStore)
+        OpenMeteoWeatherRepository(api = weatherApi, cache = cacheStore, airQualityApi = airQualityApi)
     }
 
     val cityPreferences: CityPreferences by lazy {
         CityPreferences(appContext.weatherCityDataStore)
+    }
+
+    val settingsPreferences: SettingsPreferences by lazy {
+        SettingsPreferences(appContext.weatherSettingsDataStore)
+    }
+
+    val locationProvider: LocationProvider by lazy {
+        AndroidLocationProvider(appContext)
     }
 }
 

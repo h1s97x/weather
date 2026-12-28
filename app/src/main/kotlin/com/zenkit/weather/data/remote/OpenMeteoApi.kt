@@ -21,6 +21,8 @@ interface WeatherApi {
 /**
  * Open-Meteo 免费预报接口（无需 API key）。参数与响应字段经 2026-12 实测确认：
  * GET https://api.open-meteo.com/v1/forecast
+ *
+ * past_days=1 用于拿到昨天的日预报，供多日折线图以虚线展示。
  */
 class OpenMeteoApi(
     private val http: HttpTransport,
@@ -39,10 +41,11 @@ class OpenMeteoApi(
 
     companion object {
         const val BASE_URL = "https://api.open-meteo.com/v1/forecast"
+        const val PAST_DAYS = 1
 
         const val CURRENT_FIELDS =
             "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation," +
-                "weather_code,wind_speed_10m,wind_direction_10m,surface_pressure"
+                "weather_code,wind_speed_10m,wind_direction_10m,surface_pressure,visibility"
 
         const val HOURLY_FIELDS = "temperature_2m,weather_code,precipitation_probability,is_day"
 
@@ -60,6 +63,7 @@ class OpenMeteoApi(
                 "&daily=$DAILY_FIELDS" +
                 "&timezone=auto" +
                 "&forecast_days=$days" +
+                "&past_days=$PAST_DAYS" +
                 "&temperature_unit=celsius" +
                 "&wind_speed_unit=kmh" +
                 "&precipitation_unit=mm" +

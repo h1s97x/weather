@@ -2,53 +2,122 @@
 <resources>
     <string name="app_name">天气</string>
     <string name="header_tagline">天气</string>
+
+    <!-- 通用操作 -->
     <string name="action_refresh">刷新</string>
     <string name="action_refreshing">刷新中…</string>
-    <string name="banner_stale">无法更新，显示缓存数据：%1$s</string>
     <string name="action_manage_cities">城市</string>
+    <string name="action_settings">设置</string>
     <string name="action_retry">重试</string>
     <string name="action_back">返回</string>
     <string name="action_delete">删除</string>
     <string name="action_add">添加</string>
     <string name="action_added">已添加</string>
+    <string name="action_edit">编辑</string>
+    <string name="action_done">完成</string>
+    <string name="action_more">更多</string>
+    <string name="action_about">关于天气</string>
+    <string name="banner_stale">无法更新，显示缓存数据：%1$s</string>
 
+    <!-- 首页 -->
     <string name="loading_weather">正在获取天气…</string>
     <string name="refreshing_weather">正在刷新…</string>
     <string name="empty_no_data">暂无天气数据</string>
-    <string name="label_feels_like">体感</string>
+    <string name="label_temperature">温度</string>
+    <string name="label_feels_like">体感温度</string>
     <string name="label_humidity">湿度</string>
     <string name="label_wind">风向风力</string>
     <string name="label_pressure">气压</string>
+    <string name="label_visibility">能见度</string>
     <string name="label_precipitation">降水量</string>
     <string name="label_uv">紫外线</string>
+    <string name="label_precip_probability">降水概率</string>
     <string name="label_sunrise">日出</string>
     <string name="label_sunset">日落</string>
     <string name="label_high">最高</string>
     <string name="label_low">最低</string>
+    <string name="label_yesterday">昨天</string>
+    <string name="label_today">今天</string>
     <string name="label_today_high_low">最高 %1$s / 最低 %2$s</string>
-    <string name="label_precip_probability">降水概率 %1$d%%</string>
+    <string name="label_precip_probability_value">降水概率 %1$d%%</string>
     <string name="label_updated_at">%1$s 更新</string>
     <string name="label_cached">缓存数据</string>
     <string name="label_now">现在</string>
-    <string name="section_hourly">24 小时预报</string>
-    <string name="section_daily">7 天预报</string>
-    <string name="section_details">详细信息</string>
-    <string name="attribution">天气数据由 Open-Meteo 提供（CC BY 4.0，非商业使用）</string>
+    <string name="label_air_quality_short">空气%1$s %2$d</string>
+    <string name="label_cold_risk">感冒%1$s</string>
+    <string name="section_hourly">逐小时预报</string>
+    <string name="section_life">生活建议</string>
+    <string name="section_daily">多日预报</string>
+    <string name="section_details">详细指标</string>
+    <string name="section_aqi">空气质量</string>
+    <string name="section_sun">日出日落</string>
+    <string name="daily_view_line">折线</string>
+    <string name="daily_view_list">列表</string>
+    <string name="daily_view_detail">查看详情</string>
+    <string name="aqi_empty">暂无空气质量数据</string>
+    <string name="aqi_primary_pollutant">首要污染物：%1$s</string>
+    <string name="sun_day_length">昼长 %1$s</string>
+    <string name="unit_percent">%1$d%%</string>
+    <string name="unit_hpa">%1$d hPa</string>
+    <string name="unit_mm">%1$s mm</string>
+    <string name="unit_kmh">%1$s km/h</string>
+    <string name="attribution">天气数据由 Open-Meteo 提供，仅供参考</string>
+    <string name="attribution_license">非商业使用 · CC BY 4.0</string>
 
+    <!-- 城市管理 -->
     <string name="cities_title">城市管理</string>
     <string name="cities_saved">已添加城市</string>
     <string name="cities_add_title">添加城市</string>
     <string name="cities_search_placeholder">搜索城市名称或拼音，如 北京 / beijing / bj</string>
     <string name="cities_search_empty">未找到匹配的城市</string>
     <string name="cities_search_hint">输入城市名或拼音进行搜索</string>
+    <string name="cities_section_builtin">内置城市</string>
+    <string name="cities_section_online">在线搜索（Open-Meteo）</string>
+    <string name="cities_searching">搜索中…</string>
+    <string name="cities_online_failed">在线搜索失败：%1$s</string>
+    <string name="cities_online_empty">未找到更多在线城市</string>
     <string name="cities_current">当前</string>
+    <string name="cities_pin">置顶</string>
+    <string name="cities_pinned">关注</string>
+    <string name="cities_located">定位</string>
     <string name="cities_remove_last_hint">至少保留一个城市</string>
     <string name="cities_delete_desc">删除 %1$s</string>
     <string name="cities_switch_desc">切换到 %1$s</string>
-    <string name="unit_percent">%1$d%%</string>
-    <string name="unit_hpa">%1$d hPa</string>
-    <string name="unit_mm">%1$s mm</string>
-    <string name="unit_kmh">%1$s km/h</string>
+    <string name="cities_add_city_desc">添加城市</string>
+    <string name="cities_clear_search_desc">清空搜索</string>
+
+    <!-- 多日详情 -->
+    <string name="daily_detail_title">多日预报</string>
+    <string name="detail_wind_max">最大风速</string>
+    <string name="detail_uv">紫外线</string>
+    <string name="detail_precip_prob">降水概率 %1$d%%</string>
+    <string name="detail_sunrise_sunset">日出 %1$s · 日落 %2$s</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">设置</string>
+    <string name="settings_units">单位</string>
+    <string name="settings_temperature">温度</string>
+    <string name="settings_wind">风力</string>
+    <string name="settings_visibility">能见度</string>
+    <string name="settings_pressure">气压</string>
+    <string name="settings_pressure_fixed">固定 hPa</string>
+    <string name="settings_wind_beaufort">蒲福风级</string>
+    <string name="settings_location">定位</string>
+    <string name="settings_location_city">定位城市</string>
+    <string name="settings_location_desc">使用系统定位（不依赖 Google 服务）获取当前坐标，首页与城市管理显示「当前位置」。</string>
+    <string name="settings_use_location">使用当前位置</string>
+    <string name="settings_relocating">定位中…</string>
+    <string name="settings_location_added">已添加：%1$s</string>
+    <string name="settings_about">关于天气</string>
+    <string name="settings_about_app">应用名称</string>
+    <string name="settings_about_version">版本</string>
+    <string name="settings_about_source">数据来源</string>
+    <string name="settings_about_source_value">Open-Meteo（天气预报、空气质量、地理编码）</string>
+    <string name="settings_about_disclaimer">免责声明</string>
+    <string name="settings_about_disclaimer_value">天气数据来自 Open-Meteo，仅供参考</string>
+    <string name="settings_privacy">隐私说明</string>
+    <string name="settings_privacy_body">本应用无账号、无广告、无统计与崩溃上报；仅在你点击「使用当前位置」时读取系统定位，用于向 Open-Meteo 查询该坐标的天气；已添加城市、缓存与设置仅保存在本机。</string>
+
     <string name="uv_level_low">低</string>
     <string name="uv_level_moderate">中等</string>
     <string name="uv_level_high">高</string>

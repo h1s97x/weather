@@ -1,7 +1,7 @@
 package com.zenkit.weather.domain.model
 
 /**
- * 当前天气（字段与 Open-Meteo current 块对应，单位：摄氏度 / % / mm / km/h / hPa / 度）。
+ * 当前天气（字段与 Open-Meteo current 块对应，单位：摄氏度 / % / mm / km/h / hPa / 度 / 米）。
  */
 data class CurrentWeather(
     val time: String,
@@ -14,6 +14,8 @@ data class CurrentWeather(
     val windSpeedKmh: Double,
     val windDirectionDegrees: Int,
     val pressureHpa: Double?,
+    /** 能见度（米），Open-Meteo 免费接口仅提供当前值。 */
+    val visibilityMeters: Double? = null,
 )
 
 /**
@@ -43,7 +45,22 @@ data class DailyPoint(
 )
 
 /**
- * 一次完整的天气快照（当前 + 逐小时 + 逐日），既用于界面展示也用于本地缓存。
+ * 空气质量（Open-Meteo Air Quality API current 块），浓度单位 μg/m³。
+ */
+data class AirQualityData(
+    val time: String,
+    val pm25: Double? = null,
+    val pm10: Double? = null,
+    val ozone: Double? = null,
+    val no2: Double? = null,
+    val so2: Double? = null,
+    val co: Double? = null,
+    val usAqi: Int? = null,
+    val europeanAqi: Int? = null,
+)
+
+/**
+ * 一次完整的天气快照（当前 + 逐小时 + 逐日 + 空气质量），既用于界面展示也用于本地缓存。
  */
 data class WeatherSnapshot(
     val timezone: String,
@@ -52,4 +69,5 @@ data class WeatherSnapshot(
     val hourly: List<HourlyPoint>,
     val daily: List<DailyPoint>,
     val fetchedAtMillis: Long,
+    val airQuality: AirQualityData? = null,
 )

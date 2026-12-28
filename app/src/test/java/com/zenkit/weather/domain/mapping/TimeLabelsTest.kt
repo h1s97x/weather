@@ -9,6 +9,7 @@ class TimeLabelsTest {
     @Test
     fun `day label uses today tomorrow then weekday`() {
         assertEquals("今天", TimeLabels.dayLabel("2026-12-28", "2026-12-28"))
+        assertEquals("昨天", TimeLabels.dayLabel("2026-12-27", "2026-12-28"))
         assertEquals("明天", TimeLabels.dayLabel("2026-12-29", "2026-12-28"))
         assertEquals("周三", TimeLabels.dayLabel("2026-12-30", "2026-12-28"))
         assertEquals("周四", TimeLabels.dayLabel("2026-12-31", "2026-12-28"))

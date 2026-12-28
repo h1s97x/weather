@@ -22,6 +22,7 @@ object TimeLabels {
         val date = parseDate(dateIso) ?: return dateIso
         val today = parseDate(todayDateIso) ?: return dateIso
         return when (ChronoUnit.DAYS.between(today, date)) {
+            -1L -> "昨天"
             0L -> "今天"
             1L -> "明天"
             else -> weekdayName(date)
