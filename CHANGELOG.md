@@ -20,6 +20,7 @@ The format is based on Keep a Changelog.
 - Online Chinese city search via Open-Meteo Geocoding API (debounced), merged with the existing 100 built-in cities and pinyin search; custom cities persist in DataStore.
 - Settings screen: global persisted units (℃/℉, Beaufort / km/h, km / mile, pressure hPa), optional current-location city via system `LocationManager` (no GMS) with nearest-city naming, About and Privacy pages stating Open-Meteo as the data source.
 - Location permission in manifest (requested only on user action).
+- Unified ZenKit v1 launcher icon: adaptive foreground / background layers from `zenkit-app-icons` (`mipmap-anydpi-v26/ic_launcher.xml`, `ic_launcher_round.xml`), density-bucketed PNG layers and legacy `ic_launcher` / `ic_launcher_round` fallbacks.
 - Unit tests for unit formatting, China AQI, sun cycle, hourly strip, life index rules, air quality and geocoding APIs, custom city JSON, repository air-quality merge / fallback and pin operation (126 tests total).
 
 ## [0.1.0] - MVP
