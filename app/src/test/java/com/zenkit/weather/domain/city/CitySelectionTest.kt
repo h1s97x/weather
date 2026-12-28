@@ -56,6 +56,18 @@ class CitySelectionOpsTest {
     }
 
     @Test
+    fun `pin moves city to front without changing selection`() {
+        val pinned = CitySelectionOps.pin(selection, "guangzhou")
+        assertEquals(listOf("guangzhou", "beijing", "shanghai"), pinned.savedCityIds)
+        assertEquals("beijing", pinned.selectedCityId)
+
+        val alreadyFirst = CitySelectionOps.pin(selection, "beijing")
+        assertEquals(selection, alreadyFirst)
+
+        assertEquals(selection, CitySelectionOps.pin(selection, "shenzhen"))
+    }
+
+    @Test
     fun `normalize drops invalid ids and falls back to defaults`() {
         val normalized = CitySelectionOps.normalize(
             CitySelection(listOf("beijing", "atlantis", "shanghai"), "atlantis"),

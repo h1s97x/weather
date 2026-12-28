@@ -51,6 +51,12 @@ object CitySelectionOps {
         val selected = if (selection.selectedCityId == cityId) remaining.first() else selection.selectedCityId
         return CitySelection(remaining, selected)
     }
+
+    /** 置顶 / 关注：把城市移到列表首位（不改当前选中项）。 */
+    fun pin(selection: CitySelection, cityId: String): CitySelection {
+        if (cityId !in selection.savedCityIds) return selection
+        return selection.copy(savedCityIds = listOf(cityId) + (selection.savedCityIds - cityId))
+    }
 }
 
 /**
