@@ -1,7 +1,23 @@
 package com.zenkit.weather.ui.screen
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +27,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -18,14 +35,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,13 +52,24 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -60,8 +87,14 @@ import com.zenkit.weather.domain.model.TemperatureUnit
 import com.zenkit.weather.domain.model.WeatherSnapshot
 import com.zenkit.weather.ui.SkyMood
 import com.zenkit.weather.ui.SkyThemes
+import com.zenkit.weather.ui.WeatherTheme
 import com.zenkit.weather.ui.WeatherUiState
 import com.zenkit.weather.ui.WeatherViewModel
+import com.zenkit.weather.ui.component.WeatherGlyph
+import com.zenkit.weather.ui.component.WeatherSectionLabel
+import com.zenkit.weather.ui.component.WeatherTopBar
+import com.zenkit.weather.ui.component.bouncyClickable
+import com.zenkit.weather.ui.component.rememberPressScale
 import kotlinx.coroutines.launch
 
 @Composable
@@ -75,11 +108,13 @@ fun CityManagerScreen(
     onClearSearch: () -> Unit,
     onBack: () -> Unit,
 ) {
+    val colors = WeatherTheme.colors
     var editing by rememberSaveable { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val keyboard = LocalSoftwareKeyboardController.current
+    val haptics = LocalHapticFeedback.current
 
     val query = state.searchQuery
     val trimmedQuery = query.trim()
@@ -98,56 +133,50 @@ fun CityManagerScreen(
             }
         }
     }
-    val muted = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.58f)
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = colors.pageBackground,
     ) { innerPadding ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
+                .padding(innerPadding)
+                .imePadding(),
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = 16.dp),
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp, bottom = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    TextButton(onClick = onBack) {
-                        Text(stringResource(R.string.action_back))
-                    }
-                    Text(
-                        text = stringResource(R.string.cities_title),
-                        modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onBackground,
-                    )
-                    if (trimmedQuery.isEmpty()) {
-                        TextButton(onClick = { editing = !editing }) {
-                            Text(stringResource(if (editing) R.string.action_done else R.string.action_edit))
+                WeatherTopBar(
+                    title = stringResource(R.string.cities_title),
+                    onBack = onBack,
+                    action = {
+                        if (trimmedQuery.isEmpty()) {
+                            EditToggle(editing = editing, onToggle = { editing = !editing })
                         }
-                    }
-                }
+                    },
+                )
 
                 OutlinedTextField(
                     value = query,
                     onValueChange = onSearchQueryChange,
                     modifier = Modifier
                         .fillMaxWidth()
+                        .padding(top = 6.dp)
                         .focusRequester(focusRequester),
                     placeholder = {
                         Text(
                             text = stringResource(R.string.cities_search_placeholder),
-                            fontSize = 13.sp,
+                            fontSize = 14.sp,
+                            color = colors.cardMuted,
                         )
+                    },
+                    leadingIcon = {
+                        Box(modifier = Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+                            SearchGlyph(color = colors.cardMuted, modifier = Modifier.size(18.dp))
+                        }
                     },
                     trailingIcon = {
                         if (query.isNotEmpty()) {
@@ -161,7 +190,7 @@ fun CityManagerScreen(
                                 Text(
                                     text = "×",
                                     fontSize = 20.sp,
-                                    color = muted,
+                                    color = colors.cardMuted,
                                 )
                             }
                         } else {
@@ -169,9 +198,23 @@ fun CityManagerScreen(
                         }
                     },
                     singleLine = true,
-                    shape = ZenKitShapes.Card,
+                    shape = RoundedCornerShape(20.dp),
+                    textStyle = TextStyle(
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = colors.cardText,
+                    ),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = colors.cardElevated,
+                        unfocusedContainerColor = colors.cardElevated,
+                        focusedBorderColor = colors.accent.copy(alpha = 0.75f),
+                        unfocusedBorderColor = colors.cardBorderElevated,
+                        cursorColor = colors.accent,
+                        focusedTextColor = colors.cardText,
+                        unfocusedTextColor = colors.cardText,
+                    ),
                 )
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(14.dp))
 
                 if (trimmedQuery.isEmpty()) {
                     LazyColumn(
@@ -182,6 +225,7 @@ fun CityManagerScreen(
                     ) {
                         items(state.savedCities, key = { it.id }) { city ->
                             CityCard(
+                                modifier = Modifier.animateItem(),
                                 city = city,
                                 snapshot = state.citySnapshots[city.id],
                                 tempUnit = state.settings.temperatureUnit,
@@ -198,16 +242,20 @@ fun CityManagerScreen(
                             item(key = "remove_hint") {
                                 Text(
                                     text = stringResource(R.string.cities_remove_last_hint),
+                                    modifier = Modifier.padding(start = 4.dp),
                                     fontSize = 12.sp,
-                                    color = muted,
+                                    lineHeight = 17.sp,
+                                    color = colors.cardMuted,
                                 )
                             }
                         }
                         item(key = "saved_hint") {
                             Text(
                                 text = stringResource(R.string.cities_search_hint),
+                                modifier = Modifier.padding(start = 4.dp, top = 2.dp),
                                 fontSize = 12.sp,
-                                color = muted,
+                                lineHeight = 17.sp,
+                                color = colors.cardMuted,
                             )
                         }
                     }
@@ -220,10 +268,11 @@ fun CityManagerScreen(
                     ) {
                         if (localResults.isNotEmpty()) {
                             item(key = "label_local") {
-                                SectionLabel(stringResource(R.string.cities_section_builtin))
+                                WeatherSectionLabel(stringResource(R.string.cities_section_builtin))
                             }
                             items(localResults, key = { "local_${it.id}" }) { city ->
                                 SearchResultRow(
+                                    modifier = Modifier.animateItem(),
                                     city = city,
                                     alreadySaved = city.id in savedIds,
                                     onClick = { onAddAndSelect(city) },
@@ -231,24 +280,26 @@ fun CityManagerScreen(
                             }
                         }
                         item(key = "label_online") {
-                            SectionLabel(stringResource(R.string.cities_section_online))
+                            WeatherSectionLabel(stringResource(R.string.cities_section_online))
                         }
                         when {
                             state.onlineSearching -> {
                                 item(key = "online_loading") {
                                     Row(
-                                        modifier = Modifier.padding(vertical = 6.dp),
+                                        modifier = Modifier.padding(vertical = 8.dp, horizontal = 4.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
                                         CircularProgressIndicator(
                                             modifier = Modifier.size(16.dp),
+                                            color = colors.accent,
+                                            trackColor = colors.track,
                                             strokeWidth = 2.dp,
                                         )
-                                        Spacer(Modifier.width(8.dp))
+                                        Spacer(Modifier.width(10.dp))
                                         Text(
                                             text = stringResource(R.string.cities_searching),
                                             fontSize = 13.sp,
-                                            color = muted,
+                                            color = colors.cardMuted,
                                         )
                                     }
                                 }
@@ -259,8 +310,10 @@ fun CityManagerScreen(
                                 item(key = "online_error") {
                                     Text(
                                         text = stringResource(R.string.cities_online_failed, error),
+                                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
                                         fontSize = 12.sp,
-                                        color = muted,
+                                        lineHeight = 17.sp,
+                                        color = colors.errorText,
                                     )
                                 }
                             }
@@ -268,6 +321,7 @@ fun CityManagerScreen(
                             onlineFiltered.isNotEmpty() -> {
                                 items(onlineFiltered, key = { "online_${it.id}" }) { city ->
                                     SearchResultRow(
+                                        modifier = Modifier.animateItem(),
                                         city = city,
                                         alreadySaved = city.id in savedIds,
                                         onClick = { onAddAndSelect(city) },
@@ -277,11 +331,25 @@ fun CityManagerScreen(
 
                             localResults.isEmpty() -> {
                                 item(key = "search_empty") {
-                                    Text(
-                                        text = stringResource(R.string.cities_search_empty),
-                                        fontSize = 14.sp,
-                                        color = muted,
-                                    )
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(top = 40.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                    ) {
+                                        EmptySearchArt(
+                                            backdrop = colors.cardElevated,
+                                            ring = colors.cardMuted.copy(alpha = 0.35f),
+                                            accent = colors.accent,
+                                            modifier = Modifier.size(84.dp),
+                                        )
+                                        Spacer(Modifier.height(14.dp))
+                                        Text(
+                                            text = stringResource(R.string.cities_search_empty),
+                                            fontSize = 14.sp,
+                                            color = colors.cardMuted,
+                                        )
+                                    }
                                 }
                             }
 
@@ -289,8 +357,9 @@ fun CityManagerScreen(
                                 item(key = "online_empty") {
                                     Text(
                                         text = stringResource(R.string.cities_online_empty),
+                                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
                                         fontSize = 12.sp,
-                                        color = muted,
+                                        color = colors.cardMuted,
                                     )
                                 }
                             }
@@ -299,38 +368,150 @@ fun CityManagerScreen(
                 }
             }
 
-            FloatingActionButton(
-                onClick = {
-                    editing = false
-                    onClearSearch()
-                    focusRequester.requestFocus()
-                    keyboard?.show()
-                    scope.launch { listState.animateScrollToItem(0) }
-                },
+            // 添加城市悬浮按钮
+            val fabInteraction = remember { MutableInteractionSource() }
+            val fabScale = rememberPressScale(fabInteraction, pressedScale = 0.88f)
+            val fabLabel = stringResource(R.string.action_add)
+            Box(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(20.dp),
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-                shape = CircleShape,
+                    .padding(20.dp)
+                    .size(56.dp)
+                    .graphicsLayer {
+                        scaleX = fabScale
+                        scaleY = fabScale
+                    }
+                    .shadow(
+                        elevation = 12.dp,
+                        shape = CircleShape,
+                        ambientColor = colors.accent.copy(alpha = 0.35f),
+                        spotColor = colors.accent.copy(alpha = 0.35f),
+                    )
+                    .clip(CircleShape)
+                    .background(colors.accent)
+                    .semantics { contentDescription = fabLabel }
+                    .clickable(
+                        interactionSource = fabInteraction,
+                        indication = LocalIndication.current,
+                    ) {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        editing = false
+                        onClearSearch()
+                        focusRequester.requestFocus()
+                        keyboard?.show()
+                        scope.launch { listState.animateScrollToItem(0) }
+                    },
+                contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    text = "+",
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.Light,
-                )
+                PlusGlyph(color = colors.onAccent, modifier = Modifier.size(20.dp))
             }
         }
     }
 }
 
 @Composable
-private fun SectionLabel(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.58f),
+private fun EditToggle(editing: Boolean, onToggle: () -> Unit) {
+    val colors = WeatherTheme.colors
+    val haptics = LocalHapticFeedback.current
+    val interaction = remember { MutableInteractionSource() }
+    val scale = rememberPressScale(interaction, pressedScale = 0.9f)
+    val container by animateColorAsState(
+        targetValue = if (editing) colors.accent else colors.chip,
+        animationSpec = tween(220),
+        label = "editPill",
     )
+    Box(
+        modifier = Modifier
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .clip(ZenKitShapes.Pill)
+            .background(container)
+            .clickable(
+                interactionSource = interaction,
+                indication = LocalIndication.current,
+            ) {
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onToggle()
+            }
+            .padding(horizontal = 15.dp, vertical = 7.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        AnimatedContent(
+            targetState = editing,
+            transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(140)) },
+            label = "editLabel",
+        ) { isEditing ->
+            Text(
+                text = stringResource(if (isEditing) R.string.action_done else R.string.action_edit),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = if (isEditing) colors.onAccent else colors.cardText,
+            )
+        }
+    }
+}
+
+@Composable
+private fun SearchGlyph(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val stroke = size.minDimension * 0.11f
+        val r = size.minDimension * 0.30f
+        val c = Offset(size.width * 0.42f, size.height * 0.42f)
+        drawCircle(color = color, radius = r, center = c, style = Stroke(width = stroke))
+        drawLine(
+            color = color,
+            start = Offset(c.x + r * 0.72f, c.y + r * 0.72f),
+            end = Offset(size.width * 0.86f, size.height * 0.86f),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
+        )
+    }
+}
+
+@Composable
+private fun PlusGlyph(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val stroke = size.minDimension * 0.13f
+        drawLine(
+            color = color,
+            start = Offset(size.width / 2f, size.height * 0.12f),
+            end = Offset(size.width / 2f, size.height * 0.88f),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
+        )
+        drawLine(
+            color = color,
+            start = Offset(size.width * 0.12f, size.height / 2f),
+            end = Offset(size.width * 0.88f, size.height / 2f),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
+        )
+    }
+}
+
+@Composable
+private fun EmptySearchArt(backdrop: Color, ring: Color, accent: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        val stroke = w * 0.065f
+        val c = Offset(w * 0.44f, h * 0.44f)
+        val r = w * 0.24f
+        drawCircle(color = backdrop, radius = r * 1.25f, center = c)
+        drawCircle(color = ring, radius = r, center = c, style = Stroke(width = stroke))
+        drawLine(
+            color = ring,
+            start = Offset(c.x + r * 0.72f, c.y + r * 0.72f),
+            end = Offset(w * 0.80f, h * 0.80f),
+            strokeWidth = stroke * 1.15f,
+            cap = StrokeCap.Round,
+        )
+        // 小星光点缀
+        drawCircle(color = accent.copy(alpha = 0.75f), radius = w * 0.035f, center = Offset(w * 0.76f, h * 0.24f))
+        drawCircle(color = accent.copy(alpha = 0.45f), radius = w * 0.022f, center = Offset(w * 0.86f, h * 0.34f))
+    }
 }
 
 @Composable
@@ -345,16 +526,22 @@ private fun CityCard(
     onClick: () -> Unit,
     onPin: () -> Unit,
     onRemove: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
+    val colors = WeatherTheme.colors
+    val dark = colors.isDark
     val current = snapshot?.current
-    val palette = remember(current?.weatherCode, current?.isDay) {
+    val palette = remember(current?.weatherCode, current?.isDay, dark) {
         if (current != null) {
-            SkyThemes.paletteFor(current.weatherCode, current.isDay)
+            SkyThemes.paletteFor(current.weatherCode, current.isDay, dark)
         } else {
-            SkyThemes.paletteFor(SkyMood.CLEAR_DAY)
+            SkyThemes.paletteFor(SkyMood.CLEAR_DAY, dark)
         }
     }
-    val conditionText = current?.let { WeatherCodeMapper.describe(it.weatherCode).text }
+    val condition = remember(current?.weatherCode) {
+        current?.let { WeatherCodeMapper.describe(it.weatherCode) }
+    }
+    val conditionText = condition?.text
     val subInfo = remember(snapshot) {
         if (snapshot == null) {
             null
@@ -374,16 +561,55 @@ private fun CityCard(
         subInfo,
     ).joinToString(" · ").ifEmpty { "--" }
 
+    // 卡片上的温度随快照刷新平滑滚动
+    val tempTarget = if (current != null && current.temperatureC.isFinite()) current.temperatureC.toFloat() else 0f
+    val animatedTemp by animateFloatAsState(
+        targetValue = tempTarget,
+        animationSpec = tween(durationMillis = 520, easing = FastOutSlowInEasing),
+        label = "cityTemp",
+    )
+    val tempText = if (current != null) {
+        UnitFormatter.formatTemperature(
+            if (current.temperatureC.isFinite()) animatedTemp.toDouble() else Double.NaN,
+            tempUnit,
+        )
+    } else {
+        "--°"
+    }
+
+    val shape = RoundedCornerShape(24.dp)
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .height(138.dp)
-            .clip(ZenKitShapes.Card)
+            .height(142.dp)
+            .shadow(8.dp, shape, ambientColor = colors.cardShadow, spotColor = colors.cardShadow)
+            .clip(shape)
             .background(Brush.verticalGradient(listOf(palette.top, palette.mid, palette.bottom)))
-            .clickable(enabled = !editing, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .border(1.dp, Color.White.copy(alpha = 0.18f), shape)
+            .bouncyClickable(enabled = !editing, pressedScale = 0.975f, onClick = onClick),
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
+        // 右上角柔光
+        Canvas(modifier = Modifier.matchParentSize()) {
+            val r = size.width * 0.55f
+            val c = Offset(size.width * 0.86f, size.height * 0.04f)
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        Color.White.copy(alpha = if (dark) 0.10f else 0.22f),
+                        Color.Transparent,
+                    ),
+                    center = c,
+                    radius = r,
+                ),
+                radius = r,
+                center = c,
+            )
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 16.dp, vertical = 13.dp),
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = city.name,
@@ -403,18 +629,24 @@ private fun CityCard(
                     CityTag(stringResource(R.string.cities_located))
                 }
                 Spacer(Modifier.weight(1f))
-                val tempText = if (current != null) {
-                    UnitFormatter.formatTemperature(current.temperatureC, tempUnit)
-                } else {
-                    "--°"
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (condition != null) {
+                        WeatherGlyph(
+                            icon = condition.icon,
+                            isDay = current?.isDay ?: true,
+                            modifier = Modifier.size(34.dp),
+                        )
+                        Spacer(Modifier.width(2.dp))
+                    }
+                    Text(
+                        text = tempText,
+                        fontSize = 40.sp,
+                        lineHeight = 42.sp,
+                        fontWeight = FontWeight.Light,
+                        letterSpacing = (-1).sp,
+                        color = Color.White.copy(alpha = if (current != null) 1f else 0.7f),
+                    )
                 }
-                Text(
-                    text = tempText,
-                    fontSize = 40.sp,
-                    lineHeight = 42.sp,
-                    fontWeight = FontWeight.Light,
-                    color = Color.White.copy(alpha = if (current != null) 1f else 0.7f),
-                )
             }
             Spacer(Modifier.weight(1f))
             Row(
@@ -439,7 +671,11 @@ private fun CityCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                if (editing) {
+                AnimatedVisibility(
+                    visible = editing,
+                    enter = fadeIn(tween(200)) + slideInHorizontally(tween(260)) { it / 5 },
+                    exit = fadeOut(tween(140)) + slideOutHorizontally(tween(180)) { it / 5 },
+                ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (!isPinned) {
                             ActionPill(
@@ -467,13 +703,15 @@ private fun CityCard(
 @Composable
 private fun CityTag(text: String) {
     Surface(
-        color = Color.White.copy(alpha = 0.28f),
+        color = Color.White.copy(alpha = 0.24f),
         shape = ZenKitShapes.Pill,
+        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.22f)),
     ) {
         Text(
             text = text,
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
+            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
             fontSize = 10.sp,
+            fontWeight = FontWeight.Medium,
             color = Color.White,
         )
     }
@@ -489,10 +727,10 @@ private fun ActionPill(
 ) {
     Box(
         modifier = Modifier
+            .bouncyClickable(enabled = enabled, pressedScale = 0.92f, onClick = onClick)
             .clip(ZenKitShapes.Pill)
             .background(background)
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 5.dp),
+            .padding(horizontal = 11.dp, vertical = 6.dp),
     ) {
         Text(
             text = text,
@@ -508,38 +746,67 @@ private fun SearchResultRow(
     city: City,
     alreadySaved: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    val muted = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.58f)
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = ZenKitShapes.Card,
-        color = MaterialTheme.colorScheme.surface,
+    val colors = WeatherTheme.colors
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .shadow(2.dp, shape, ambientColor = colors.cardShadow, spotColor = colors.cardShadow)
+            .clip(shape)
+            .background(colors.cardElevated)
+            .border(1.dp, colors.cardBorderElevated, shape)
+            .bouncyClickable(enabled = !alreadySaved, pressedScale = 0.98f, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .clickable(enabled = !alreadySaved, onClick = onClick)
-                .padding(horizontal = 14.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
+                .size(36.dp)
+                .clip(CircleShape)
+                .background(colors.innerTile),
+            contentAlignment = Alignment.Center,
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = city.name,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
-                )
-                if (city.province.isNotEmpty()) {
-                    Text(
-                        text = city.province,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = muted,
-                    )
-                }
-            }
             Text(
-                text = stringResource(if (alreadySaved) R.string.action_added else R.string.action_add),
-                style = MaterialTheme.typography.labelLarge,
-                color = if (alreadySaved) muted else MaterialTheme.colorScheme.primary,
+                text = city.name.take(1),
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.cardMuted,
+                textAlign = TextAlign.Center,
+            )
+        }
+        Spacer(Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = city.name,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.cardText,
+            )
+            if (city.province.isNotEmpty()) {
+                Text(
+                    text = city.province,
+                    fontSize = 12.sp,
+                    color = colors.cardMuted,
+                )
+            }
+        }
+        Box(
+            modifier = Modifier
+                .clip(ZenKitShapes.Pill)
+                .background(if (alreadySaved) colors.chip else colors.accent.copy(alpha = 0.16f))
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+        ) {
+            Text(
+                text = if (alreadySaved) {
+                    stringResource(R.string.action_added)
+                } else {
+                    "+ " + stringResource(R.string.action_add)
+                },
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = if (alreadySaved) colors.cardMuted else colors.accent,
             )
         }
     }
