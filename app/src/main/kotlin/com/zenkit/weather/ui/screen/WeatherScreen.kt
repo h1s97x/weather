@@ -1,12 +1,28 @@
 package com.zenkit.weather.ui.screen
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,6 +30,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -23,18 +40,18 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,13 +60,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -79,21 +104,23 @@ import com.zenkit.weather.domain.weather.WeatherSlices
 import com.zenkit.weather.ui.SkyMood
 import com.zenkit.weather.ui.SkyPalette
 import com.zenkit.weather.ui.SkyThemes
+import com.zenkit.weather.ui.WeatherRadii
+import com.zenkit.weather.ui.WeatherTheme
 import com.zenkit.weather.ui.WeatherUiState
+import com.zenkit.weather.ui.component.AnimatedValueText
 import com.zenkit.weather.ui.component.AqiScaleBar
 import com.zenkit.weather.ui.component.DailyLineChart
 import com.zenkit.weather.ui.component.LifeIllustration
+import com.zenkit.weather.ui.component.RevealOnEnter
+import com.zenkit.weather.ui.component.SkyBackdrop
+import com.zenkit.weather.ui.component.WeatherCard
 import com.zenkit.weather.ui.component.WeatherGlyph
+import com.zenkit.weather.ui.component.bouncyClickable
+import com.zenkit.weather.ui.component.rememberPressScale
+import com.zenkit.weather.ui.component.shimmer
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
-
-private val CardColor = Color(0xF5FFFFFF)
-private val CardText = Color(0xFF1B2430)
-private val CardMuted = Color(0xFF1B2430).copy(alpha = 0.58f)
-private val InnerTile = Color(0xFFF2F5F9)
-private val AccentOrange = Color(0xFFFE8B28)
-private val RainHintColor = Color(0xFF2F7FE0)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -104,45 +131,68 @@ fun WeatherScreen(
     onOpenSettings: () -> Unit,
     onOpenDailyDetail: () -> Unit,
 ) {
+    val colors = WeatherTheme.colors
     val snapshot = state.snapshot
     val current = snapshot?.current
-    val palette = remember(current?.weatherCode, current?.isDay) {
-        if (current != null) SkyThemes.paletteFor(current.weatherCode, current.isDay) else SkyThemes.paletteFor(SkyMood.CLEAR_DAY)
+    val dark = colors.isDark
+    val palette = remember(current?.weatherCode, current?.isDay, dark) {
+        if (current != null) SkyThemes.paletteFor(current.weatherCode, current.isDay, dark) else SkyThemes.paletteFor(SkyMood.CLEAR_DAY, dark)
     }
+    // 城市切换 / 天气变化 / 昼夜切换时，天空渐变平滑过渡
+    val skyTop by animateColorAsState(palette.top, tween(durationMillis = 750, easing = FastOutSlowInEasing), label = "skyTop")
+    val skyMid by animateColorAsState(palette.mid, tween(durationMillis = 750, easing = FastOutSlowInEasing), label = "skyMid")
+    val skyBottom by animateColorAsState(palette.bottom, tween(durationMillis = 750, easing = FastOutSlowInEasing), label = "skyBottom")
+    val skyGlow by animateColorAsState(palette.glow, tween(durationMillis = 750, easing = FastOutSlowInEasing), label = "skyGlow")
+    val animatedPalette = palette.copy(top = skyTop, mid = skyMid, bottom = skyBottom, glow = skyGlow)
+
     val today = remember(snapshot) {
         snapshot?.let { WeatherSlices.today(it.daily, TimeLabels.dateOf(it.current.time)) }
     }
     val aqi = remember(snapshot?.airQuality) { ChinaAqi.compute(snapshot?.airQuality) }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    0f to palette.top,
-                    0.42f to palette.mid,
-                    1f to palette.bottom,
-                ),
-            ),
-    ) {
+    // 下拉刷新触发时给一次轻触感
+    val haptics = LocalHapticFeedback.current
+    var wasRefreshing by remember { mutableStateOf(false) }
+    LaunchedEffect(state.isRefreshing) {
+        if (state.isRefreshing && !wasRefreshing) {
+            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        }
+        wasRefreshing = state.isRefreshing
+    }
+
+    val pullState = rememberPullToRefreshState()
+    val revealKey = "${state.selectedCity?.id}|${snapshot?.current?.time?.take(13)}"
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        SkyBackdrop(palette = animatedPalette, modifier = Modifier.fillMaxSize())
         PullToRefreshBox(
             isRefreshing = state.isRefreshing,
             onRefresh = onRefresh,
+            state = pullState,
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding(),
+            indicator = {
+                PullToRefreshDefaults.Indicator(
+                    state = pullState,
+                    isRefreshing = state.isRefreshing,
+                    modifier = Modifier.align(Alignment.TopCenter),
+                    containerColor = colors.cardElevated,
+                    color = colors.accent,
+                )
+            },
         ) {
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
                     .navigationBarsPadding(),
-                contentPadding = PaddingValues(start = 14.dp, end = 14.dp, bottom = 28.dp),
+                contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 28.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 item(key = "header") {
                     HeaderRow(
                         state = state,
-                        palette = palette,
+                        palette = animatedPalette,
                         onOpenCityManager = onOpenCityManager,
                         onOpenSettings = onOpenSettings,
                         onRefresh = onRefresh,
@@ -150,38 +200,64 @@ fun WeatherScreen(
                 }
                 val banner = state.bannerMessage
                 if (banner != null) {
-                    item(key = "banner") { Banner(banner) }
+                    item(key = "banner") {
+                        RevealOnEnter(key = "banner|$banner", index = 0, offsetY = 14.dp) {
+                            Banner(banner)
+                        }
+                    }
                 }
                 when {
                     snapshot != null -> {
-                        item(key = "current") { CurrentBlock(snapshot, state, palette, today, aqi) }
+                        item(key = "current") {
+                            RevealOnEnter(key = "current|$revealKey", index = 0) {
+                                CurrentBlock(snapshot, state, animatedPalette, today, aqi)
+                            }
+                        }
                         item(key = "life") {
                             val lifeItems = remember(snapshot, aqi) { LifeIndexCalculator.compute(snapshot, aqi) }
-                            LifeCard(lifeItems)
+                            RevealOnEnter(key = "life|$revealKey", index = 1) { LifeCard(lifeItems) }
                         }
-                        item(key = "hourly") { HourlyCard(snapshot, state.settings.temperatureUnit, today) }
+                        item(key = "hourly") {
+                            RevealOnEnter(key = "hourly|$revealKey", index = 2) {
+                                HourlyCard(snapshot, state.settings.temperatureUnit, today)
+                            }
+                        }
                         item(key = "daily") {
-                            DailyCard(
-                                snapshot = snapshot,
-                                tempUnit = state.settings.temperatureUnit,
-                                todayDate = TimeLabels.dateOf(snapshot.current.time),
-                                onOpenDailyDetail = onOpenDailyDetail,
-                            )
+                            RevealOnEnter(key = "daily|$revealKey", index = 3) {
+                                DailyCard(
+                                    snapshot = snapshot,
+                                    tempUnit = state.settings.temperatureUnit,
+                                    todayDate = TimeLabels.dateOf(snapshot.current.time),
+                                    onOpenDailyDetail = onOpenDailyDetail,
+                                )
+                            }
                         }
-                        item(key = "aqi") { AqiCard(snapshot.airQuality, aqi) }
-                        item(key = "metrics") { MetricsCard(snapshot, state.settings, today) }
+                        item(key = "aqi") {
+                            RevealOnEnter(key = "aqi|$revealKey", index = 4) { AqiCard(snapshot.airQuality, aqi) }
+                        }
+                        item(key = "metrics") {
+                            RevealOnEnter(key = "metrics|$revealKey", index = 5) {
+                                MetricsCard(snapshot, state.settings, today)
+                            }
+                        }
                         item(key = "sun") {
                             val cycle = today?.let {
                                 SunCycleCalculator.compute(it.sunrise, it.sunset, snapshot.current.time)
                             }
-                            if (cycle != null) SunCard(cycle)
+                            if (cycle != null) {
+                                RevealOnEnter(key = "sun|$revealKey", index = 6) { SunCard(cycle) }
+                            }
                         }
-                        item(key = "footer") { Footer(snapshot, state.fromCache, palette) }
+                        item(key = "footer") { Footer(snapshot, state.fromCache, animatedPalette) }
                     }
 
                     state.errorMessage != null -> {
                         val error = state.errorMessage
-                        item(key = "error") { ErrorView(message = error, palette = palette, onRetry = onRefresh) }
+                        item(key = "error") {
+                            RevealOnEnter(key = "error|$error", index = 0) {
+                                ErrorView(message = error, onRetry = onRefresh)
+                            }
+                        }
                     }
 
                     else -> item(key = "loading") { LoadingView(palette) }
@@ -199,25 +275,44 @@ private fun HeaderRow(
     onOpenSettings: () -> Unit,
     onRefresh: () -> Unit,
 ) {
+    val colors = WeatherTheme.colors
+    val haptics = LocalHapticFeedback.current
     var menuOpen by remember { mutableStateOf(false) }
+    val interaction = remember { MutableInteractionSource() }
+    val scale = rememberPressScale(interaction, pressedScale = 0.88f)
+    val cityName = state.selectedCity?.name ?: stringResource(R.string.app_name)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 8.dp),
+            .padding(top = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = state.selectedCity?.name ?: stringResource(R.string.app_name),
-                fontSize = 26.sp,
-                fontWeight = FontWeight.Bold,
-                color = palette.onSky,
-            )
+            AnimatedContent(
+                targetState = cityName,
+                transitionSpec = {
+                    (slideInVertically(tween(300, easing = FastOutSlowInEasing)) { -it / 3 } + fadeIn(tween(220))) togetherWith
+                        (slideOutVertically(tween(200)) { it / 3 } + fadeOut(tween(150)))
+                },
+                label = "cityName",
+            ) { name ->
+                Text(
+                    text = name,
+                    fontSize = 28.sp,
+                    lineHeight = 34.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.2).sp,
+                    color = palette.onSky,
+                )
+            }
             val province = state.selectedCity?.province
             if (!province.isNullOrEmpty()) {
                 Text(
                     text = province,
+                    modifier = Modifier.padding(top = 1.dp),
                     fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    letterSpacing = 0.3.sp,
                     color = palette.onSkyMuted,
                 )
             }
@@ -225,37 +320,58 @@ private fun HeaderRow(
         Box {
             Box(
                 modifier = Modifier
-                    .size(44.dp)
+                    .size(42.dp)
+                    .graphicsLayer {
+                        scaleX = scale
+                        scaleY = scale
+                    }
                     .clip(CircleShape)
-                    .clickable { menuOpen = true },
+                    .background(Color.White.copy(alpha = if (colors.isDark) 0.12f else 0.20f))
+                    .border(1.dp, Color.White.copy(alpha = 0.26f), CircleShape)
+                    .clickable(
+                        interactionSource = interaction,
+                        indication = LocalIndication.current,
+                    ) {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        menuOpen = true
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 MoreDots(color = palette.onSky)
             }
-            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            DropdownMenu(
+                expanded = menuOpen,
+                onDismissRequest = { menuOpen = false },
+                shape = RoundedCornerShape(20.dp),
+                containerColor = colors.cardElevated,
+                tonalElevation = 0.dp,
+                shadowElevation = 10.dp,
+                border = androidx.compose.foundation.BorderStroke(1.dp, colors.cardBorderElevated),
+            ) {
+                val textColor = colors.cardText
                 DropdownMenuItem(
-                    text = { Text(stringResource(R.string.cities_title)) },
+                    text = { Text(stringResource(R.string.cities_title), color = textColor) },
                     onClick = {
                         menuOpen = false
                         onOpenCityManager()
                     },
                 )
                 DropdownMenuItem(
-                    text = { Text(stringResource(R.string.settings_title)) },
+                    text = { Text(stringResource(R.string.settings_title), color = textColor) },
                     onClick = {
                         menuOpen = false
                         onOpenSettings()
                     },
                 )
                 DropdownMenuItem(
-                    text = { Text(stringResource(R.string.action_refresh)) },
+                    text = { Text(stringResource(R.string.action_refresh), color = textColor) },
                     onClick = {
                         menuOpen = false
                         onRefresh()
                     },
                 )
                 DropdownMenuItem(
-                    text = { Text(stringResource(R.string.action_about)) },
+                    text = { Text(stringResource(R.string.action_about), color = textColor) },
                     onClick = {
                         menuOpen = false
                         onOpenSettings()
@@ -279,16 +395,29 @@ private fun MoreDots(color: Color) {
 
 @Composable
 private fun Banner(text: String) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = Color(0xFFFFF3E0),
-        shape = ZenKitShapes.Card,
+    val colors = WeatherTheme.colors
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(WeatherRadii.Card)
+            .background(colors.bannerContainer)
+            .padding(horizontal = 14.dp, vertical = 11.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        Box(
+            modifier = Modifier
+                .size(7.dp)
+                .clip(CircleShape)
+                .background(colors.bannerText),
+        )
+        Spacer(Modifier.width(9.dp))
         Text(
             text = text,
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            modifier = Modifier.weight(1f),
             fontSize = 12.sp,
-            color = Color(0xFF8A4B00),
+            lineHeight = 17.sp,
+            fontWeight = FontWeight.Medium,
+            color = colors.bannerText,
         )
     }
 }
@@ -301,6 +430,7 @@ private fun CurrentBlock(
     today: DailyPoint?,
     aqi: AqiInfo?,
 ) {
+    val colors = WeatherTheme.colors
     val current: CurrentWeather = snapshot.current
     val condition = remember(current.weatherCode) { WeatherCodeMapper.describe(current.weatherCode) }
     val tempUnit = state.settings.temperatureUnit
@@ -308,66 +438,108 @@ private fun CurrentBlock(
         "${UnitFormatter.formatTemperature(it.minTempC, tempUnit)} / ${UnitFormatter.formatTemperature(it.maxTempC, tempUnit)}"
     }
     val aqiText = aqi?.let { stringResource(R.string.label_air_quality_short, it.levelName, it.aqi) }
-    val summaryLine = listOfNotNull(condition.text, highLow, aqiText).joinToString("  ")
     val updatedText = stringResource(R.string.label_updated_at, TimeLabels.clockLabel(current.time)) +
         if (state.fromCache) " · " + stringResource(R.string.label_cached) else ""
+
+    // 温度变化（刷新 / 切换城市 / 切换单位）时数字平滑滚动
+    val tempTarget = if (current.temperatureC.isFinite()) current.temperatureC.toFloat() else 0f
+    val animatedTemp by animateFloatAsState(
+        targetValue = tempTarget,
+        animationSpec = tween(durationMillis = 650, easing = FastOutSlowInEasing),
+        label = "temperature",
+    )
+    val tempText = UnitFormatter.formatTemperature(
+        if (current.temperatureC.isFinite()) animatedTemp.toDouble() else Double.NaN,
+        tempUnit,
+    )
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 2.dp, bottom = 6.dp),
+            .padding(top = 2.dp, bottom = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             WeatherGlyph(
                 icon = condition.icon,
                 isDay = current.isDay,
-                modifier = Modifier.size(72.dp),
+                modifier = Modifier.size(78.dp),
             )
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(8.dp))
             Text(
-                text = UnitFormatter.formatTemperature(current.temperatureC, tempUnit),
-                fontSize = 88.sp,
-                lineHeight = 92.sp,
-                fontWeight = FontWeight.Light,
-                color = palette.onSky,
+                text = tempText,
+                style = TextStyle(
+                    fontSize = 92.sp,
+                    lineHeight = 98.sp,
+                    fontWeight = FontWeight.Light,
+                    letterSpacing = (-2).sp,
+                    color = palette.onSky,
+                    shadow = Shadow(
+                        color = Color.Black.copy(alpha = 0.16f),
+                        offset = Offset(0f, 4f),
+                        blurRadius = 16f,
+                    ),
+                ),
+                maxLines = 1,
             )
         }
-        Text(
-            text = summaryLine,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Medium,
-            color = palette.onSky,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(2.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 4.dp),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = condition.text,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = palette.onSky,
+                maxLines = 1,
+            )
+            if (highLow != null) {
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = highLow,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = palette.onSky,
+                    maxLines = 1,
+                )
+            }
+            if (aqiText != null) {
+                Spacer(Modifier.width(8.dp))
+                Box(
+                    modifier = Modifier
+                        .clip(ZenKitShapes.Pill)
+                        .background(Color.White.copy(alpha = 0.20f))
+                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                ) {
+                    Text(
+                        text = aqiText,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = palette.onSky,
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
+        Spacer(Modifier.height(6.dp))
         Text(
             text = updatedText,
             fontSize = 12.sp,
             color = palette.onSkyMuted,
         )
         if (state.isRefreshing) {
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(8.dp))
             CircularProgressIndicator(
-                modifier = Modifier.size(16.dp),
-                color = palette.onSky,
+                modifier = Modifier.size(14.dp),
+                color = colors.accent,
+                trackColor = Color.White.copy(alpha = 0.22f),
                 strokeWidth = 2.dp,
             )
         }
-    }
-}
-
-@Composable
-private fun SectionCard(
-    modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = ZenKitShapes.Card,
-        color = CardColor,
-    ) {
-        Column(modifier = Modifier.padding(14.dp), content = content)
     }
 }
 
@@ -378,41 +550,43 @@ private fun CardTitle(text: String, modifier: Modifier = Modifier) {
         modifier = modifier,
         fontSize = 15.sp,
         fontWeight = FontWeight.SemiBold,
-        color = CardText,
+        color = WeatherTheme.colors.cardText,
     )
 }
 
 @Composable
 private fun LifeCard(items: List<LifeIndex>) {
     if (items.isEmpty()) return
-    SectionCard {
+    val colors = WeatherTheme.colors
+    WeatherCard {
         CardTitle(stringResource(R.string.section_life))
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(12.dp))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             items(items, key = { it.kind.name }) { item ->
                 Column(
                     modifier = Modifier
                         .width(140.dp)
-                        .height(188.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(InnerTile)
+                        .height(190.dp)
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(colors.innerTile)
                         .padding(12.dp),
                 ) {
                     LifeIllustration(kind = item.kind, modifier = Modifier.size(46.dp))
-                    Spacer(Modifier.height(6.dp))
-                    Text(text = item.kind.title, fontSize = 12.sp, color = CardMuted)
+                    Spacer(Modifier.height(8.dp))
+                    Text(text = item.kind.title, fontSize = 12.sp, color = colors.cardMuted)
+                    Spacer(Modifier.height(1.dp))
                     Text(
                         text = item.summary,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = CardText,
+                        color = colors.cardText,
                     )
-                    Spacer(Modifier.height(2.dp))
+                    Spacer(Modifier.height(3.dp))
                     Text(
                         text = item.detail,
                         fontSize = 11.sp,
                         lineHeight = 15.sp,
-                        color = CardMuted,
+                        color = colors.cardMuted,
                         maxLines = 4,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -424,6 +598,7 @@ private fun LifeCard(items: List<LifeIndex>) {
 
 @Composable
 private fun HourlyCard(snapshot: WeatherSnapshot, tempUnit: TemperatureUnit, today: DailyPoint?) {
+    val colors = WeatherTheme.colors
     val items = remember(snapshot, today) {
         HourlyStrip.build(
             hourly = snapshot.hourly,
@@ -434,10 +609,10 @@ private fun HourlyCard(snapshot: WeatherSnapshot, tempUnit: TemperatureUnit, tod
         )
     }
     if (items.isEmpty()) return
-    SectionCard {
+    WeatherCard {
         CardTitle(stringResource(R.string.section_hourly))
         Spacer(Modifier.height(10.dp))
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             items(
                 items = items,
                 key = { item ->
@@ -454,15 +629,19 @@ private fun HourlyCard(snapshot: WeatherSnapshot, tempUnit: TemperatureUnit, tod
                         val condition = remember(hour.weatherCode) { WeatherCodeMapper.describe(hour.weatherCode) }
                         val isNow = TimeLabels.hourLabel(hour.time, snapshot.current.time) == "现在"
                         Column(
-                            modifier = Modifier.width(48.dp),
+                            modifier = Modifier
+                                .width(54.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(if (isNow) colors.accent.copy(alpha = 0.16f) else Color.Transparent)
+                                .padding(vertical = 8.dp, horizontal = 2.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(3.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             Text(
                                 text = TimeLabels.hourLabel(hour.time, snapshot.current.time),
                                 fontSize = 12.sp,
                                 fontWeight = if (isNow) FontWeight.SemiBold else FontWeight.Normal,
-                                color = if (isNow) CardText else CardMuted,
+                                color = if (isNow) colors.accent else colors.cardMuted,
                             )
                             WeatherGlyph(
                                 icon = condition.icon,
@@ -473,14 +652,15 @@ private fun HourlyCard(snapshot: WeatherSnapshot, tempUnit: TemperatureUnit, tod
                                 text = UnitFormatter.formatTemperature(hour.temperatureC, tempUnit),
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = CardText,
+                                color = colors.cardText,
                             )
                             val prob = hour.precipitationProbability
                             if (prob != null && prob >= 20) {
                                 Text(
                                     text = stringResource(R.string.unit_percent, prob),
                                     fontSize = 11.sp,
-                                    color = RainHintColor,
+                                    fontWeight = FontWeight.Medium,
+                                    color = colors.rainHint,
                                 )
                             } else {
                                 Spacer(Modifier.height(14.dp))
@@ -507,14 +687,17 @@ private fun HourlyCard(snapshot: WeatherSnapshot, tempUnit: TemperatureUnit, tod
 
 @Composable
 private fun SunEventItem(label: String, timeText: String, isSunrise: Boolean) {
+    val colors = WeatherTheme.colors
     Column(
-        modifier = Modifier.width(52.dp),
+        modifier = Modifier
+            .width(56.dp)
+            .padding(vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(3.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(text = label, fontSize = 12.sp, color = AccentOrange, fontWeight = FontWeight.Medium)
+        Text(text = label, fontSize = 12.sp, color = colors.accent, fontWeight = FontWeight.Medium)
         SunEventIcon(isSunrise = isSunrise, modifier = Modifier.size(30.dp))
-        Text(text = timeText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = CardText)
+        Text(text = timeText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.cardText)
     }
 }
 
@@ -577,13 +760,15 @@ private fun DailyCard(
     todayDate: String,
     onOpenDailyDetail: () -> Unit,
 ) {
+    val colors = WeatherTheme.colors
+    val haptics = LocalHapticFeedback.current
     var lineView by rememberSaveable { mutableStateOf(true) }
     val allDays = remember(snapshot) { snapshot.daily.takeLast(8) }
     if (allDays.isEmpty()) return
     val listDays = remember(allDays, todayDate) {
         allDays.filter { it.date >= todayDate }.ifEmpty { allDays }
     }
-    SectionCard {
+    WeatherCard {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -598,27 +783,53 @@ private fun DailyCard(
             )
         }
         Spacer(Modifier.height(8.dp))
-        if (lineView) {
-            DailyLineChart(
-                days = allDays,
-                todayDateIso = todayDate,
-                tempUnit = tempUnit,
-            )
-        } else {
-            DailyList(days = listDays, todayDate = todayDate, tempUnit = tempUnit)
+        AnimatedContent(
+            targetState = lineView,
+            transitionSpec = {
+                (fadeIn(tween(260)) + scaleIn(initialScale = 0.97f, animationSpec = tween(260, easing = FastOutSlowInEasing))) togetherWith
+                    (fadeOut(tween(160)) + scaleOut(targetScale = 0.98f, animationSpec = tween(160)))
+            },
+            label = "dailyView",
+        ) { showLine ->
+            if (showLine) {
+                DailyLineChart(
+                    days = allDays,
+                    todayDateIso = todayDate,
+                    tempUnit = tempUnit,
+                    highColor = colors.chartHigh,
+                    lowColor = colors.chartLow,
+                    labelColor = colors.cardText,
+                    pointRingColor = colors.cardElevated,
+                )
+            } else {
+                DailyList(days = listDays, todayDate = todayDate, tempUnit = tempUnit)
+            }
         }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.End,
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 2.dp),
+            contentAlignment = Alignment.CenterEnd,
         ) {
-            TextButton(
-                onClick = onOpenDailyDetail,
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+            Row(
+                modifier = Modifier
+                    .clip(ZenKitShapes.Pill)
+                    .bouncyClickable(pressedScale = 0.94f, onClick = onOpenDailyDetail)
+                    .padding(start = 12.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = stringResource(R.string.daily_view_detail) + " ›",
+                    text = stringResource(R.string.daily_view_detail),
                     fontSize = 13.sp,
-                    color = AccentOrange,
+                    color = colors.accent,
+                    fontWeight = FontWeight.Medium,
+                )
+                Spacer(Modifier.width(3.dp))
+                Text(
+                    text = "›",
+                    fontSize = 16.sp,
+                    lineHeight = 16.sp,
+                    color = colors.accent,
                     fontWeight = FontWeight.Medium,
                 )
             }
@@ -634,21 +845,63 @@ private fun ViewToggle(
     onLine: () -> Unit,
     onList: () -> Unit,
 ) {
-    Surface(color = InnerTile, shape = ZenKitShapes.Pill) {
-        Row(modifier = Modifier.padding(2.dp)) {
-            listOf(lineLabel to lineSelected, listLabel to !lineSelected).forEachIndexed { index, (label, selected) ->
+    val colors = WeatherTheme.colors
+    val haptics = LocalHapticFeedback.current
+    val segmentWidth = 54.dp
+    val thumbOffset by animateDpAsState(
+        targetValue = if (lineSelected) 0.dp else segmentWidth,
+        animationSpec = spring(dampingRatio = 0.72f, stiffness = 520f),
+        label = "toggleThumb",
+    )
+    Box(
+        modifier = Modifier
+            .clip(ZenKitShapes.Pill)
+            .background(colors.innerTile)
+            .padding(3.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .offset(x = thumbOffset)
+                .width(segmentWidth)
+                .height(26.dp)
+                .shadow(
+                    elevation = 2.dp,
+                    shape = ZenKitShapes.Pill,
+                    ambientColor = colors.accent.copy(alpha = 0.30f),
+                    spotColor = colors.accent.copy(alpha = 0.30f),
+                )
+                .clip(ZenKitShapes.Pill)
+                .background(colors.accent),
+        )
+        Row {
+            listOf(lineLabel to true, listLabel to false).forEach { (label, isLine) ->
+                val selected = lineSelected == isLine
+                val textColor by animateColorAsState(
+                    targetValue = if (selected) colors.onAccent else colors.cardMuted,
+                    animationSpec = tween(220),
+                    label = "toggleText",
+                )
                 Box(
                     modifier = Modifier
+                        .width(segmentWidth)
+                        .height(26.dp)
                         .clip(ZenKitShapes.Pill)
-                        .background(if (selected) AccentOrange else Color.Transparent)
-                        .clickable { if (index == 0) onLine() else onList() }
-                        .padding(horizontal = 12.dp, vertical = 5.dp),
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                        ) {
+                            if (!selected) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                if (isLine) onLine() else onList()
+                            }
+                        },
+                    contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = label,
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = if (selected) Color.White else CardMuted,
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                        color = textColor,
                     )
                 }
             }
@@ -658,16 +911,17 @@ private fun ViewToggle(
 
 @Composable
 private fun DailyList(days: List<DailyPoint>, todayDate: String, tempUnit: TemperatureUnit) {
+    val colors = WeatherTheme.colors
     val globalMin = remember(days) { days.minOf { it.minTempC } }
     val globalMax = remember(days) { days.maxOf { it.maxTempC } }
     val todayLabel = stringResource(R.string.label_today)
     Column {
-        days.forEach { day ->
+        days.forEachIndexed { index, day ->
             val condition = remember(day.weatherCode) { WeatherCodeMapper.describe(day.weatherCode) }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 7.dp),
+                    .padding(vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.width(52.dp)) {
@@ -675,12 +929,12 @@ private fun DailyList(days: List<DailyPoint>, todayDate: String, tempUnit: Tempe
                         text = if (day.date == todayDate) todayLabel else TimeLabels.dayLabel(day.date, todayDate),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
-                        color = CardText,
+                        color = colors.cardText,
                     )
                     Text(
                         text = TimeLabels.shortDate(day.date),
                         fontSize = 11.sp,
-                        color = CardMuted,
+                        color = colors.cardMuted,
                     )
                 }
                 WeatherGlyph(
@@ -693,7 +947,7 @@ private fun DailyList(days: List<DailyPoint>, todayDate: String, tempUnit: Tempe
                     Text(
                         text = condition.text,
                         fontSize = 13.sp,
-                        color = CardText,
+                        color = colors.cardText,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -702,7 +956,7 @@ private fun DailyList(days: List<DailyPoint>, todayDate: String, tempUnit: Tempe
                         Text(
                             text = stringResource(R.string.label_precip_probability_value, prob),
                             fontSize = 11.sp,
-                            color = RainHintColor,
+                            color = colors.rainHint,
                         )
                     }
                 }
@@ -710,7 +964,7 @@ private fun DailyList(days: List<DailyPoint>, todayDate: String, tempUnit: Tempe
                     Text(
                         text = UnitFormatter.formatTemperature(day.minTempC, tempUnit),
                         fontSize = 13.sp,
-                        color = CardMuted,
+                        color = colors.cardMuted,
                     )
                     Spacer(Modifier.width(5.dp))
                     TempRangeBar(
@@ -725,9 +979,12 @@ private fun DailyList(days: List<DailyPoint>, todayDate: String, tempUnit: Tempe
                         text = UnitFormatter.formatTemperature(day.maxTempC, tempUnit),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = CardText,
+                        color = colors.cardText,
                     )
                 }
+            }
+            if (index < days.lastIndex) {
+                HorizontalDivider(color = colors.divider, thickness = 1.dp)
             }
         }
     }
@@ -745,16 +1002,16 @@ private fun TempRangeBar(
     endFraction: Float,
     modifier: Modifier = Modifier,
 ) {
-    val trackColor = Color(0xFF1B2430).copy(alpha = 0.10f)
+    val colors = WeatherTheme.colors
     Canvas(modifier) {
         val radius = CornerRadius(size.height / 2f, size.height / 2f)
-        drawRoundRect(color = trackColor, cornerRadius = radius)
+        drawRoundRect(color = colors.track, cornerRadius = radius)
         val left = size.width * startFraction.coerceIn(0f, 1f)
         val right = size.width * endFraction.coerceIn(0f, 1f)
         if (right - left > 1f) {
             drawRoundRect(
                 brush = Brush.horizontalGradient(
-                    colors = listOf(Color(0xFF64B5F6), Color(0xFFFFB74D)),
+                    colors = listOf(colors.chartLow, colors.chartHigh),
                     startX = left,
                     endX = right,
                 ),
@@ -768,20 +1025,31 @@ private fun TempRangeBar(
 
 @Composable
 private fun AqiCard(air: AirQualityData?, aqi: AqiInfo?) {
-    SectionCard {
+    val colors = WeatherTheme.colors
+    WeatherCard {
         CardTitle(stringResource(R.string.section_aqi))
         Spacer(Modifier.height(8.dp))
         if (aqi == null || air == null) {
-            Text(text = stringResource(R.string.aqi_empty), fontSize = 13.sp, color = CardMuted)
-            return@SectionCard
+            Text(text = stringResource(R.string.aqi_empty), fontSize = 13.sp, color = colors.cardMuted)
+            return@WeatherCard
         }
         val levelColor = Color(aqi.colorArgb)
+        // 亮黄 / 亮绿直接当文字在浅色卡片上对比度不足：浅色模式压暗一档，徽章文字按底色亮度自动选黑白
+        val numberColor = if (!colors.isDark && levelColor.luminance() > 0.30f) {
+            lerp(levelColor, Color.Black, 0.32f)
+        } else {
+            levelColor
+        }
+        val badgeContent = if (levelColor.luminance() > 0.20f) Color(0xFF1D1D1D) else Color.White
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
+            AnimatedValueText(
                 text = aqi.aqi.toString(),
-                fontSize = 38.sp,
-                fontWeight = FontWeight.Bold,
-                color = levelColor,
+                style = TextStyle(
+                    fontSize = 38.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.5).sp,
+                ),
+                color = numberColor,
             )
             Spacer(Modifier.width(10.dp))
             Surface(color = levelColor, shape = ZenKitShapes.Pill) {
@@ -790,7 +1058,7 @@ private fun AqiCard(air: AirQualityData?, aqi: AqiInfo?) {
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color.White,
+                    color = badgeContent,
                 )
             }
             Spacer(Modifier.weight(1f))
@@ -799,18 +1067,18 @@ private fun AqiCard(air: AirQualityData?, aqi: AqiInfo?) {
                 Text(
                     text = stringResource(R.string.aqi_primary_pollutant, primary),
                     fontSize = 11.sp,
-                    color = CardMuted,
+                    color = colors.cardMuted,
                 )
             }
         }
         Spacer(Modifier.height(6.dp))
-        AqiScaleBar(aqi = aqi.aqi)
+        AqiScaleBar(aqi = aqi.aqi, markerRingColor = colors.cardElevated)
         Spacer(Modifier.height(6.dp))
         Text(
             text = aqi.advice,
             fontSize = 12.sp,
             lineHeight = 17.sp,
-            color = CardMuted,
+            color = colors.cardMuted,
         )
         val pollutants = listOfNotNull(
             air.pm25?.let { "PM2.5" to "${it.roundToInt()} μg/m³" },
@@ -822,12 +1090,14 @@ private fun AqiCard(air: AirQualityData?, aqi: AqiInfo?) {
         )
         if (pollutants.isNotEmpty()) {
             Spacer(Modifier.height(8.dp))
+            HorizontalDivider(color = colors.divider, thickness = 1.dp)
+            Spacer(Modifier.height(4.dp))
             pollutants.chunked(3).forEach { row ->
                 Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     row.forEach { (name, value) ->
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(text = name, fontSize = 11.sp, color = CardMuted)
-                            Text(text = value, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = CardText)
+                            Text(text = name, fontSize = 11.sp, color = colors.cardMuted)
+                            Text(text = value, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = colors.cardText)
                         }
                     }
                     repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
@@ -864,9 +1134,9 @@ private fun MetricsCard(snapshot: WeatherSnapshot, settings: WeatherSettings, to
             today?.precipitationProbabilityMax?.let { stringResource(R.string.unit_percent, it) } ?: "--"
             ),
     )
-    SectionCard {
+    WeatherCard {
         CardTitle(stringResource(R.string.section_details))
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(10.dp))
         metrics.chunked(2).forEach { row ->
             Row(
                 modifier = Modifier
@@ -885,37 +1155,37 @@ private fun MetricsCard(snapshot: WeatherSnapshot, settings: WeatherSettings, to
 
 @Composable
 private fun MetricTile(modifier: Modifier = Modifier, label: String, value: String) {
+    val colors = WeatherTheme.colors
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(InnerTile)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .clip(RoundedCornerShape(16.dp))
+            .background(colors.innerTile)
+            .padding(horizontal = 12.dp, vertical = 11.dp),
     ) {
-        Text(text = label, fontSize = 11.sp, color = CardMuted)
-        Spacer(Modifier.height(2.dp))
-        Text(
+        Text(text = label, fontSize = 11.sp, color = colors.cardMuted)
+        Spacer(Modifier.height(3.dp))
+        AnimatedValueText(
             text = value,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Medium,
-            color = CardText,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Medium),
+            color = colors.cardText,
         )
     }
 }
 
 @Composable
 private fun SunCard(cycle: SunCycle) {
-    SectionCard {
+    val colors = WeatherTheme.colors
+    WeatherCard {
         CardTitle(stringResource(R.string.section_sun))
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(12.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = stringResource(R.string.label_sunrise), fontSize = 12.sp, color = CardMuted)
-                Text(text = cycle.sunriseClock, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = CardText)
+                Text(text = stringResource(R.string.label_sunrise), fontSize = 12.sp, color = colors.cardMuted)
+                Spacer(Modifier.height(2.dp))
+                Text(text = cycle.sunriseClock, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.cardText)
             }
             Text(
                 text = stringResource(
@@ -923,11 +1193,12 @@ private fun SunCard(cycle: SunCycle) {
                     SunCycleCalculator.formatDayLength(cycle.dayLengthMinutes),
                 ),
                 fontSize = 12.sp,
-                color = CardMuted,
+                color = colors.cardMuted,
             )
             Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-                Text(text = stringResource(R.string.label_sunset), fontSize = 12.sp, color = CardMuted)
-                Text(text = cycle.sunsetClock, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = CardText)
+                Text(text = stringResource(R.string.label_sunset), fontSize = 12.sp, color = colors.cardMuted)
+                Spacer(Modifier.height(2.dp))
+                Text(text = cycle.sunsetClock, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.cardText)
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -937,6 +1208,14 @@ private fun SunCard(cycle: SunCycle) {
 
 @Composable
 private fun SunProgressBar(progress: Float) {
+    val colors = WeatherTheme.colors
+    val fraction = remember { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(progress) {
+        fraction.animateTo(
+            targetValue = progress.coerceIn(0f, 1f),
+            animationSpec = tween(durationMillis = 900, easing = FastOutSlowInEasing),
+        )
+    }
     Canvas(
         modifier = Modifier
             .fillMaxWidth()
@@ -948,18 +1227,18 @@ private fun SunProgressBar(progress: Float) {
         val endX = size.width - pad
         val stroke = 5.dp.toPx()
         drawLine(
-            color = Color(0xFFE3E8EF),
+            color = colors.track,
             start = Offset(startX, y),
             end = Offset(endX, y),
             strokeWidth = stroke,
             cap = StrokeCap.Round,
         )
-        val fraction = progress.coerceIn(0f, 1f)
-        val px = startX + (endX - startX) * fraction
+        val p = fraction.value.coerceIn(0f, 1f)
+        val px = startX + (endX - startX) * p
         if (px > startX) {
             drawLine(
                 brush = Brush.horizontalGradient(
-                    colors = listOf(Color(0xFFFFD27D), Color(0xFFFF8A3C)),
+                    colors = listOf(Color(0xFFFFD27D), colors.chartHigh),
                     startX = startX,
                     endX = endX,
                 ),
@@ -969,7 +1248,7 @@ private fun SunProgressBar(progress: Float) {
                 cap = StrokeCap.Round,
             )
         }
-        drawCircle(color = Color(0xFFFFF3E0), radius = 9.dp.toPx(), center = Offset(px, y))
+        drawCircle(color = colors.cardElevated, radius = 9.dp.toPx(), center = Offset(px, y))
         drawCircle(color = Color(0xFFFF9F43), radius = 6.dp.toPx(), center = Offset(px, y))
     }
 }
@@ -1003,53 +1282,139 @@ private fun Footer(snapshot: WeatherSnapshot, fromCache: Boolean, palette: SkyPa
 
 @Composable
 private fun LoadingView(palette: SkyPalette) {
+    val shape = WeatherRadii.Card
+    val base = if (palette.dark) Color.White.copy(alpha = 0.09f) else Color.White.copy(alpha = 0.32f)
+    val highlight = if (palette.dark) Color.White.copy(alpha = 0.17f) else Color.White.copy(alpha = 0.62f)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 140.dp),
+            .padding(top = 36.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp)
+        Box(contentAlignment = Alignment.Center) {
+            CircularProgressIndicator(
+                progress = { 1f },
+                modifier = Modifier.size(34.dp),
+                color = Color.White.copy(alpha = 0.20f),
+                strokeWidth = 3.dp,
+            )
+            CircularProgressIndicator(
+                modifier = Modifier.size(34.dp),
+                color = palette.onSky,
+                strokeWidth = 3.dp,
+            )
+        }
         Spacer(Modifier.height(12.dp))
         Text(
             text = stringResource(R.string.loading_weather),
             fontSize = 14.sp,
             color = palette.onSkyMuted,
         )
+        Spacer(Modifier.height(30.dp))
+        // 骨架屏：大致对应 当前天气 / 逐小时 / 多日 三段结构
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(104.dp)
+                    .shimmer(shape, base, highlight),
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(164.dp)
+                    .shimmer(shape, base, highlight),
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(216.dp)
+                    .shimmer(shape, base, highlight),
+            )
+        }
     }
 }
 
 @Composable
-private fun ErrorView(message: String, palette: SkyPalette, onRetry: () -> Unit) {
+private fun ErrorView(message: String, onRetry: () -> Unit) {
+    val colors = WeatherTheme.colors
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 110.dp, start = 24.dp, end = 24.dp),
+            .padding(top = 56.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
-            text = stringResource(R.string.empty_no_data),
-            fontSize = 18.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = palette.onSky,
-        )
-        Spacer(Modifier.height(8.dp))
-        Text(
-            text = message,
-            fontSize = 14.sp,
-            color = palette.onSkyMuted,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(16.dp))
-        Button(
-            onClick = onRetry,
-            shape = ZenKitShapes.Pill,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color.White,
-                contentColor = Color(0xFF2F6FBF),
-            ),
-        ) {
-            Text(stringResource(R.string.action_retry), fontWeight = FontWeight.Medium)
+        WeatherCard {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 14.dp, bottom = 10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                OfflineIllustration(
+                    cloud = colors.cardMuted.copy(alpha = 0.35f),
+                    slash = colors.errorText,
+                    modifier = Modifier.size(92.dp),
+                )
+                Spacer(Modifier.height(14.dp))
+                Text(
+                    text = stringResource(R.string.empty_no_data),
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.cardText,
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = message,
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp,
+                    color = colors.cardMuted,
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(Modifier.height(18.dp))
+                Box(
+                    modifier = Modifier
+                        .clip(ZenKitShapes.Pill)
+                        .bouncyClickable(pressedScale = 0.93f, onClick = onRetry)
+                        .background(colors.accent)
+                        .padding(horizontal = 28.dp, vertical = 11.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_retry),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.onAccent,
+                    )
+                }
+                Spacer(Modifier.height(6.dp))
+            }
         }
+    }
+}
+
+@Composable
+private fun OfflineIllustration(cloud: Color, slash: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        drawCircle(color = cloud, radius = w * 0.145f, center = Offset(w * 0.34f, h * 0.46f))
+        drawCircle(color = cloud, radius = w * 0.19f, center = Offset(w * 0.54f, h * 0.38f))
+        drawCircle(color = cloud, radius = w * 0.135f, center = Offset(w * 0.72f, h * 0.48f))
+        drawRoundRect(
+            color = cloud,
+            topLeft = Offset(w * 0.22f, h * 0.46f),
+            size = Size(w * 0.62f, h * 0.17f),
+            cornerRadius = CornerRadius(h * 0.085f, h * 0.085f),
+        )
+        drawLine(
+            color = slash,
+            start = Offset(w * 0.16f, h * 0.80f),
+            end = Offset(w * 0.84f, h * 0.20f),
+            strokeWidth = w * 0.055f,
+            cap = StrokeCap.Round,
+        )
     }
 }
