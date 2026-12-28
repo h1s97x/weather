@@ -1,28 +1,51 @@
 package com.zenkit.weather
 
 import android.Manifest
+import android.app.Activity
 import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.zenkit.common.designsystem.ZenKitTheme
+import com.zenkit.weather.ui.ProvideWeatherTheme
 import com.zenkit.weather.ui.WeatherViewModel
 import com.zenkit.weather.ui.screen.CityManagerScreen
 import com.zenkit.weather.ui.screen.DailyDetailScreen
 import com.zenkit.weather.ui.screen.SettingsScreen
 import com.zenkit.weather.ui.screen.WeatherScreen
+import com.zenkit.weather.ui.weatherColors
+import kotlinx.coroutines.delay
 
 private enum class Screen {
     MAIN,
@@ -33,18 +56,22 @@ private enum class Screen {
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val container = (application as WeatherApplication).container
         setContent {
-            ZenKitTheme(darkTheme = isSystemInDarkTheme()) {
-                WeatherApp(container)
+            val dark = isSystemInDarkTheme()
+            ZenKitTheme(darkTheme = dark) {
+                ProvideWeatherTheme(darkTheme = dark) {
+                    WeatherApp(container, dark)
+                }
             }
         }
     }
 }
 
 @Composable
-private fun WeatherApp(container: AppContainer) {
+private fun WeatherApp(container: AppContainer, dark: Boolean) {
     val viewModel: WeatherViewModel = viewModel(
         factory = WeatherViewModel.factory(
             repository = container.weatherRepository,
@@ -83,21 +110,70 @@ private fun WeatherApp(container: AppContainer) {
     }
 
     fun closeCities() {
-        viewModel.clearSearch()
         screen = Screen.MAIN
     }
 
-    when (screen) {
-        Screen.MAIN -> WeatherScreen(
-            state = state,
-            onRefresh = viewModel::refresh,
-            onOpenCityManager = { screen = Screen.CITIES },
-            onOpenSettings = { screen = Screen.SETTINGS },
-            onOpenDailyDetail = { screen = Screen.DAILY },
-        )
+    // 城市管理页退出动画结束后再清空搜索，避免列表内容在退场时闪变
+    LaunchedEffect(screen) {
+        if (screen != Screen.CITIES) {
+            delay(380)
+            viewModel.clearSearch()
+        }
+    }
 
-        Screen.CITIES -> {
-            BackHandler { closeCities() }
+    // 状态栏图标：主页是深色天空用浅色图标；子页面跟随页面背景
+    val view = LocalView.current
+    SideEffect {
+        val window = (view.context as? Activity)?.window ?: return@SideEffect
+        WindowCompat.getInsetsController(window, view).apply {
+            isAppearanceLightStatusBars = if (screen == Screen.MAIN) false else !dark
+            isAppearanceLightNavigationBars = !dark
+        }
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(weatherColors(dark).pageBackground),
+    ) {
+        // 主页始终保留在栈底：打开子页面时轻微缩小并变暗，形成层叠转场
+        val mainScale by animateFloatAsState(
+            targetValue = if (screen == Screen.MAIN) 1f else 0.94f,
+            animationSpec = tween(durationMillis = 340, easing = FastOutSlowInEasing),
+            label = "mainScale",
+        )
+        val mainAlpha by animateFloatAsState(
+            targetValue = if (screen == Screen.MAIN) 1f else 0.6f,
+            animationSpec = tween(durationMillis = 300),
+            label = "mainAlpha",
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    scaleX = mainScale
+                    scaleY = mainScale
+                    alpha = mainAlpha
+                },
+        ) {
+            WeatherScreen(
+                state = state,
+                onRefresh = viewModel::refresh,
+                onOpenCityManager = { screen = Screen.CITIES },
+                onOpenSettings = { screen = Screen.SETTINGS },
+                onOpenDailyDetail = { screen = Screen.DAILY },
+            )
+        }
+
+        val enter = slideInHorizontally(tween(340, easing = FastOutSlowInEasing)) { it / 3 } + fadeIn(tween(240))
+        val exit = slideOutHorizontally(tween(300, easing = LinearOutSlowInEasing)) { it / 3 } + fadeOut(tween(200))
+
+        AnimatedVisibility(
+            visible = screen == Screen.CITIES,
+            enter = enter,
+            exit = exit,
+            modifier = Modifier.fillMaxSize(),
+        ) {
             CityManagerScreen(
                 state = state,
                 onSelect = { cityId ->
@@ -116,8 +192,12 @@ private fun WeatherApp(container: AppContainer) {
             )
         }
 
-        Screen.SETTINGS -> {
-            BackHandler { screen = Screen.MAIN }
+        AnimatedVisibility(
+            visible = screen == Screen.SETTINGS,
+            enter = enter,
+            exit = exit,
+            modifier = Modifier.fillMaxSize(),
+        ) {
             SettingsScreen(
                 state = state,
                 onTemperatureUnitChange = viewModel::setTemperatureUnit,
@@ -128,13 +208,23 @@ private fun WeatherApp(container: AppContainer) {
             )
         }
 
-        Screen.DAILY -> {
-            BackHandler { screen = Screen.MAIN }
+        AnimatedVisibility(
+            visible = screen == Screen.DAILY,
+            enter = enter,
+            exit = exit,
+            modifier = Modifier.fillMaxSize(),
+        ) {
             DailyDetailScreen(
                 snapshot = state.snapshot,
                 settings = state.settings,
                 onBack = { screen = Screen.MAIN },
             )
         }
+    }
+
+    when (screen) {
+        Screen.CITIES -> BackHandler { closeCities() }
+        Screen.SETTINGS, Screen.DAILY -> BackHandler { screen = Screen.MAIN }
+        Screen.MAIN -> Unit
     }
 }
