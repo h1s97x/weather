@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 冷启动窗口底色与首页晴天天空顶部接近，避免白屏闪烁 -->
+    <color name="window_background">#FF2F7FE0</color>
+</resources>
