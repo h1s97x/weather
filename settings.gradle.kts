@@ -1,0 +1,25 @@
+pluginManagement {
+    repositories {
+        maven { url = uri("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/") }
+        google()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenLocal()
+        maven { url = uri("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/") }
+        google()
+        maven { url = uri("https://plugins.gradle.org/m2/") }
+    }
+}
+
+rootProject.name = "ZenKit Weather"
+include(":app")
+
+val zenkitCommonPath = providers.gradleProperty("zenkitCommonPath")
+if (zenkitCommonPath.isPresent) {
+    includeBuild(zenkitCommonPath.get())
+}
