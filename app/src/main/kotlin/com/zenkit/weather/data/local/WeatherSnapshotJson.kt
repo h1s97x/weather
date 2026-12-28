@@ -1,6 +1,7 @@
 package com.zenkit.weather.data.local
 
 import com.zenkit.weather.data.WeatherDataException
+import com.zenkit.weather.domain.model.AirQualityData
 import com.zenkit.weather.domain.model.CurrentWeather
 import com.zenkit.weather.domain.model.DailyPoint
 import com.zenkit.weather.domain.model.HourlyPoint
@@ -11,6 +12,7 @@ import org.json.JSONObject
 
 /**
  * 缓存快照的 JSON 编解码（org.json），与 Open-Meteo 原始响应解耦，便于缓存结构演进。
+ * 新增字段（能见度、空气质量）均按可选读取，兼容 v1 旧缓存。
  */
 object WeatherSnapshotJson {
 
@@ -34,6 +36,7 @@ object WeatherSnapshotJson {
                     put("windSpeedKmh", c.windSpeedKmh)
                     put("windDirectionDegrees", c.windDirectionDegrees)
                     putNullable("pressureHpa", c.pressureHpa)
+                    putNullable("visibilityMeters", c.visibilityMeters)
                 },
             )
         }
@@ -75,6 +78,23 @@ object WeatherSnapshotJson {
                 }
             },
         )
+
+        snapshot.airQuality?.let { a ->
+            root.put(
+                "airQuality",
+                JSONObject().apply {
+                    put("time", a.time)
+                    putNullable("pm25", a.pm25)
+                    putNullable("pm10", a.pm10)
+                    putNullable("ozone", a.ozone)
+                    putNullable("no2", a.no2)
+                    putNullable("so2", a.so2)
+                    putNullable("co", a.co)
+                    putNullable("usAqi", a.usAqi)
+                    putNullable("europeanAqi", a.europeanAqi)
+                },
+            )
+        }
         return root.toString()
     }
 
@@ -93,6 +113,7 @@ object WeatherSnapshotJson {
                 windSpeedKmh = currentJson.getDouble("windSpeedKmh"),
                 windDirectionDegrees = currentJson.getInt("windDirectionDegrees"),
                 pressureHpa = currentJson.optNullableDouble("pressureHpa"),
+                visibilityMeters = currentJson.optNullableDouble("visibilityMeters"),
             )
             val hourly = root.getJSONArray("hourly").let { arr ->
                 (0 until arr.length()).map { i ->
@@ -122,6 +143,19 @@ object WeatherSnapshotJson {
                     )
                 }
             }
+            val airQuality = root.optJSONObject("airQuality")?.let { a ->
+                AirQualityData(
+                    time = a.optString("time", ""),
+                    pm25 = a.optNullableDouble("pm25"),
+                    pm10 = a.optNullableDouble("pm10"),
+                    ozone = a.optNullableDouble("ozone"),
+                    no2 = a.optNullableDouble("no2"),
+                    so2 = a.optNullableDouble("so2"),
+                    co = a.optNullableDouble("co"),
+                    usAqi = a.optNullableInt("usAqi"),
+                    europeanAqi = a.optNullableInt("europeanAqi"),
+                )
+            }
             return WeatherSnapshot(
                 timezone = root.getString("timezone"),
                 utcOffsetSeconds = root.getInt("utcOffsetSeconds"),
@@ -129,6 +163,7 @@ object WeatherSnapshotJson {
                 hourly = hourly,
                 daily = daily,
                 fetchedAtMillis = root.getLong("fetchedAtMillis"),
+                airQuality = airQuality,
             )
         } catch (e: JSONException) {
             throw WeatherDataException("缓存数据损坏：${e.message}", e)

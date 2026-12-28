@@ -30,6 +30,64 @@ class WeatherSnapshotJsonTest {
     }
 
     @Test
+    fun `round trip preserves visibility and air quality`() {
+        val base = TestFixtures.sampleSnapshot(fetchedAtMillis = 123L)
+        val original = base.copy(
+            current = base.current.copy(visibilityMeters = 18880.0),
+            airQuality = com.zenkit.weather.domain.model.AirQualityData(
+                time = "2026-12-28T15:00",
+                pm25 = 23.1,
+                pm10 = 45.2,
+                ozone = 88.0,
+                no2 = 31.5,
+                so2 = 4.2,
+                co = 540.0,
+                usAqi = 52,
+                europeanAqi = 41,
+            ),
+        )
+
+        val decoded = WeatherSnapshotJson.decode(WeatherSnapshotJson.encode(original))
+
+        assertEquals(original, decoded)
+        assertEquals(18880.0, decoded.current.visibilityMeters)
+        assertEquals(23.1, decoded.airQuality?.pm25)
+        assertEquals(52, decoded.airQuality?.usAqi)
+    }
+
+    @Test
+    fun `v1 cache json without new fields decodes with nulls`() {
+        val v1 = """
+            {
+              "timezone": "Asia/Shanghai",
+              "utcOffsetSeconds": 28800,
+              "fetchedAtMillis": 1000,
+              "current": {
+                "time": "2026-12-28T15:00",
+                "temperatureC": 2.5,
+                "apparentTemperatureC": -2.1,
+                "humidityPercent": 25,
+                "weatherCode": 0,
+                "isDay": true,
+                "precipitationMm": 0.0,
+                "windSpeedKmh": 6.5,
+                "windDirectionDegrees": 188,
+                "pressureHpa": 1019.5
+              },
+              "hourly": [],
+              "daily": []
+            }
+        """.trimIndent()
+
+        val decoded = WeatherSnapshotJson.decode(v1)
+
+        assertEquals(1000L, decoded.fetchedAtMillis)
+        assertEquals(2.5, decoded.current.temperatureC)
+        assertNull(decoded.current.visibilityMeters)
+        assertNull(decoded.airQuality)
+    }
+
+    @Test
     fun `invalid json throws weather data exception`() {
         assertFailsWith<WeatherDataException> { WeatherSnapshotJson.decode("not-json") }
         assertFailsWith<WeatherDataException> { WeatherSnapshotJson.decode("{}") }

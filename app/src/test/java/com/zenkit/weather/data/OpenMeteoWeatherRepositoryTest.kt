@@ -1,8 +1,10 @@
 package com.zenkit.weather.data
 
 import com.zenkit.weather.TestFixtures
+import com.zenkit.weather.data.remote.AirQualityApi
 import com.zenkit.weather.data.remote.WeatherApi
 import com.zenkit.weather.domain.city.CityCatalog
+import com.zenkit.weather.domain.model.AirQualityData
 import com.zenkit.weather.domain.model.WeatherSnapshot
 import kotlinx.coroutines.runBlocking
 import java.io.IOException
@@ -132,5 +134,76 @@ class OpenMeteoWeatherRepositoryTest {
         repository.removeCached(city.id)
 
         assertNull(cache.items[city.id])
+    }
+
+    private class FakeAirQualityApi : AirQualityApi {
+        var calls = 0
+        var response: () -> AirQualityData = { error("response not configured") }
+        override suspend fun fetchAirQuality(latitude: Double, longitude: Double): AirQualityData {
+            calls++
+            return response()
+        }
+    }
+
+    private val sampleAir = AirQualityData(time = "2026-12-28T15:00", pm25 = 23.1, pm10 = 45.2, usAqi = 52)
+
+    @Test
+    fun `air quality is merged into snapshot and cached`() = runBlocking {
+        val api = FakeApi().apply { response = { TestFixtures.sampleSnapshot(fetchedAtMillis = 9_000L) } }
+        val airApi = FakeAirQualityApi().apply { response = { sampleAir } }
+        val cache = InMemoryCache()
+        val repository = OpenMeteoWeatherRepository(api, cache, airApi, clock = { 9_000L })
+
+        val result = repository.getWeather(city, forceRefresh = false)
+
+        val success = assertIs<WeatherResult.Success>(result)
+        assertEquals(sampleAir, success.snapshot.airQuality)
+        assertEquals(sampleAir, cache.items[city.id]?.airQuality)
+        assertEquals(1, airApi.calls)
+    }
+
+    @Test
+    fun `air quality failure does not break forecast refresh`() = runBlocking {
+        val api = FakeApi().apply { response = { TestFixtures.sampleSnapshot(fetchedAtMillis = 9_000L) } }
+        val airApi = FakeAirQualityApi().apply { response = { throw IOException("aq down") } }
+        val cache = InMemoryCache()
+        val repository = OpenMeteoWeatherRepository(api, cache, airApi, clock = { 9_000L })
+
+        val result = repository.getWeather(city, forceRefresh = false)
+
+        val success = assertIs<WeatherResult.Success>(result)
+        assertEquals(false, success.fromCache)
+        assertNull(success.snapshot.airQuality)
+        assertNull(cache.items[city.id]?.airQuality)
+    }
+
+    @Test
+    fun `air quality failure keeps previously cached air quality`() = runBlocking {
+        val api = FakeApi().apply { response = { TestFixtures.sampleSnapshot(fetchedAtMillis = 9_000L) } }
+        val airApi = FakeAirQualityApi().apply { response = { throw IOException("aq down") } }
+        val cache = InMemoryCache().apply {
+            items[city.id] = TestFixtures.sampleSnapshot(fetchedAtMillis = 1_000L).copy(airQuality = sampleAir)
+        }
+        val repository = OpenMeteoWeatherRepository(api, cache, airApi, clock = { 9_000L })
+
+        val result = repository.getWeather(city, forceRefresh = true)
+
+        val success = assertIs<WeatherResult.Success>(result)
+        assertEquals(false, success.fromCache)
+        assertEquals(false, success.stale)
+        assertEquals(9_000L, success.snapshot.fetchedAtMillis)
+        assertEquals(sampleAir, success.snapshot.airQuality)
+        assertEquals(sampleAir, cache.items[city.id]?.airQuality)
+    }
+
+    @Test
+    fun `snapshot has no air quality when api is not configured`() = runBlocking {
+        val api = FakeApi().apply { response = { TestFixtures.sampleSnapshot(fetchedAtMillis = 9_000L) } }
+        val repository = OpenMeteoWeatherRepository(api, InMemoryCache(), clock = { 9_000L })
+
+        val result = repository.getWeather(city, forceRefresh = false)
+
+        val success = assertIs<WeatherResult.Success>(result)
+        assertNull(success.snapshot.airQuality)
     }
 }
