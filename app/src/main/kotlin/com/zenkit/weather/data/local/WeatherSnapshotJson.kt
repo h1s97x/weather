@@ -1,0 +1,150 @@
+package com.zenkit.weather.data.local
+
+import com.zenkit.weather.data.WeatherDataException
+import com.zenkit.weather.domain.model.CurrentWeather
+import com.zenkit.weather.domain.model.DailyPoint
+import com.zenkit.weather.domain.model.HourlyPoint
+import com.zenkit.weather.domain.model.WeatherSnapshot
+import org.json.JSONArray
+import org.json.JSONException
+import org.json.JSONObject
+
+/**
+ * 缓存快照的 JSON 编解码（org.json），与 Open-Meteo 原始响应解耦，便于缓存结构演进。
+ */
+object WeatherSnapshotJson {
+
+    fun encode(snapshot: WeatherSnapshot): String {
+        val root = JSONObject()
+        root.put("timezone", snapshot.timezone)
+        root.put("utcOffsetSeconds", snapshot.utcOffsetSeconds)
+        root.put("fetchedAtMillis", snapshot.fetchedAtMillis)
+
+        snapshot.current.let { c ->
+            root.put(
+                "current",
+                JSONObject().apply {
+                    put("time", c.time)
+                    put("temperatureC", c.temperatureC)
+                    put("apparentTemperatureC", c.apparentTemperatureC)
+                    put("humidityPercent", c.humidityPercent)
+                    put("weatherCode", c.weatherCode)
+                    put("isDay", c.isDay)
+                    put("precipitationMm", c.precipitationMm)
+                    put("windSpeedKmh", c.windSpeedKmh)
+                    put("windDirectionDegrees", c.windDirectionDegrees)
+                    putNullable("pressureHpa", c.pressureHpa)
+                },
+            )
+        }
+
+        root.put(
+            "hourly",
+            JSONArray().apply {
+                snapshot.hourly.forEach { h ->
+                    put(
+                        JSONObject().apply {
+                            put("time", h.time)
+                            put("temperatureC", h.temperatureC)
+                            put("weatherCode", h.weatherCode)
+                            putNullable("precipitationProbability", h.precipitationProbability)
+                            put("isDay", h.isDay)
+                        },
+                    )
+                }
+            },
+        )
+
+        root.put(
+            "daily",
+            JSONArray().apply {
+                snapshot.daily.forEach { d ->
+                    put(
+                        JSONObject().apply {
+                            put("date", d.date)
+                            put("weatherCode", d.weatherCode)
+                            put("maxTempC", d.maxTempC)
+                            put("minTempC", d.minTempC)
+                            putNullable("precipitationProbabilityMax", d.precipitationProbabilityMax)
+                            putNullable("windSpeedMaxKmh", d.windSpeedMaxKmh)
+                            putNullable("sunrise", d.sunrise)
+                            putNullable("sunset", d.sunset)
+                            putNullable("uvIndexMax", d.uvIndexMax)
+                        },
+                    )
+                }
+            },
+        )
+        return root.toString()
+    }
+
+    fun decode(json: String): WeatherSnapshot {
+        try {
+            val root = JSONObject(json)
+            val currentJson = root.getJSONObject("current")
+            val current = CurrentWeather(
+                time = currentJson.getString("time"),
+                temperatureC = currentJson.getDouble("temperatureC"),
+                apparentTemperatureC = currentJson.getDouble("apparentTemperatureC"),
+                humidityPercent = currentJson.getInt("humidityPercent"),
+                weatherCode = currentJson.getInt("weatherCode"),
+                isDay = currentJson.getBoolean("isDay"),
+                precipitationMm = currentJson.getDouble("precipitationMm"),
+                windSpeedKmh = currentJson.getDouble("windSpeedKmh"),
+                windDirectionDegrees = currentJson.getInt("windDirectionDegrees"),
+                pressureHpa = currentJson.optNullableDouble("pressureHpa"),
+            )
+            val hourly = root.getJSONArray("hourly").let { arr ->
+                (0 until arr.length()).map { i ->
+                    val o = arr.getJSONObject(i)
+                    HourlyPoint(
+                        time = o.getString("time"),
+                        temperatureC = o.getDouble("temperatureC"),
+                        weatherCode = o.getInt("weatherCode"),
+                        precipitationProbability = o.optNullableInt("precipitationProbability"),
+                        isDay = o.getBoolean("isDay"),
+                    )
+                }
+            }
+            val daily = root.getJSONArray("daily").let { arr ->
+                (0 until arr.length()).map { i ->
+                    val o = arr.getJSONObject(i)
+                    DailyPoint(
+                        date = o.getString("date"),
+                        weatherCode = o.getInt("weatherCode"),
+                        maxTempC = o.getDouble("maxTempC"),
+                        minTempC = o.getDouble("minTempC"),
+                        precipitationProbabilityMax = o.optNullableInt("precipitationProbabilityMax"),
+                        windSpeedMaxKmh = o.optNullableDouble("windSpeedMaxKmh"),
+                        sunrise = o.optNullableString("sunrise"),
+                        sunset = o.optNullableString("sunset"),
+                        uvIndexMax = o.optNullableDouble("uvIndexMax"),
+                    )
+                }
+            }
+            return WeatherSnapshot(
+                timezone = root.getString("timezone"),
+                utcOffsetSeconds = root.getInt("utcOffsetSeconds"),
+                current = current,
+                hourly = hourly,
+                daily = daily,
+                fetchedAtMillis = root.getLong("fetchedAtMillis"),
+            )
+        } catch (e: JSONException) {
+            throw WeatherDataException("缓存数据损坏：${e.message}", e)
+        }
+    }
+}
+
+private fun JSONObject.putNullable(key: String, value: Any?) {
+    if (value == null) put(key, JSONObject.NULL) else put(key, value)
+}
+
+private fun JSONObject.optNullableDouble(key: String): Double? =
+    if (!has(key) || isNull(key)) null else optDouble(key).takeUnless { it.isNaN() }
+
+private fun JSONObject.optNullableInt(key: String): Int? =
+    if (!has(key) || isNull(key)) null else optInt(key)
+
+private fun JSONObject.optNullableString(key: String): String? =
+    if (!has(key) || isNull(key)) null else optString(key)
