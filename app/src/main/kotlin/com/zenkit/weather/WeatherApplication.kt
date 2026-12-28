@@ -1,0 +1,46 @@
+package com.zenkit.weather
+
+import android.app.Application
+import android.content.Context
+import androidx.room.Room
+import com.zenkit.weather.data.OpenMeteoWeatherRepository
+import com.zenkit.weather.data.WeatherCacheStore
+import com.zenkit.weather.data.WeatherRepository
+import com.zenkit.weather.data.local.CityPreferences
+import com.zenkit.weather.data.local.RoomWeatherCacheStore
+import com.zenkit.weather.data.local.WeatherDatabase
+import com.zenkit.weather.data.local.weatherCityDataStore
+import com.zenkit.weather.data.remote.HttpTransport
+import com.zenkit.weather.data.remote.OpenMeteoApi
+import com.zenkit.weather.data.remote.UrlConnectionHttpTransport
+import com.zenkit.weather.data.remote.WeatherApi
+
+/**
+ * 极简手动依赖注入容器：数据库、数据源、缓存、仓库与城市偏好。
+ */
+class AppContainer(context: Context) {
+
+    private val appContext = context.applicationContext
+
+    private val database: WeatherDatabase by lazy {
+        Room.databaseBuilder(appContext, WeatherDatabase::class.java, "weather.db").build()
+    }
+
+    private val httpTransport: HttpTransport by lazy { UrlConnectionHttpTransport() }
+
+    private val weatherApi: WeatherApi by lazy { OpenMeteoApi(httpTransport) }
+
+    private val cacheStore: WeatherCacheStore by lazy { RoomWeatherCacheStore(database.weatherCacheDao()) }
+
+    val weatherRepository: WeatherRepository by lazy {
+        OpenMeteoWeatherRepository(api = weatherApi, cache = cacheStore)
+    }
+
+    val cityPreferences: CityPreferences by lazy {
+        CityPreferences(appContext.weatherCityDataStore)
+    }
+}
+
+class WeatherApplication : Application() {
+    val container: AppContainer by lazy { AppContainer(this) }
+}
