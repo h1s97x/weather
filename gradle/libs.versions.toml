@@ -10,7 +10,7 @@ room = "2.8.5"
 datastore = "1.3.0"
 coroutines = "1.11.0"
 orgJson = "20260814"
-zenkitCommon = "0.1.0"
+zenkitCommon = "v0.1.0"
 compileSdk = "36"
 targetSdk = "36"
 minSdk = "26"
@@ -30,7 +30,7 @@ room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 org-json = { module = "org.json:json", version.ref = "orgJson" }
-zenkit-common = { module = "com.zenkit:common", version.ref = "zenkitCommon" }
+zenkit-common = { module = "com.github.h1s97x:common", version.ref = "zenkitCommon" }
 
 [bundles]
 compose = [
