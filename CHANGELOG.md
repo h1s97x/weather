@@ -19,6 +19,7 @@ The format is based on Keep a Changelog.
 - Home screen app widget: `WeatherWidgetProvider` (with `goAsync()` and a 9-second timeout) and `WeatherWidgetUpdater` render the selected city temperature, condition, today's high / low and feels-like temperature into a resizable RemoteViews card (`widget_weather.xml`, `weather_widget_info.xml`) that opens the app on tap; it updates with in-app refreshes, JobScheduler background refreshes and the system ~30-minute AppWidget period, with plain text formatted by the testable `WeatherWidgetFormatter`.
 - `TODO.md` with the verified / unverified checklist and backlog.
 - `docs/manual-verification.md` with numbered on-device / emulator acceptance steps for the ongoing notification, home screen widget, background refresh and boot restore, error and stale-cache states, location permission, online search, light / dark visual review, motion and haptics, and accessibility.
+- Preference-store unit tests: `CityPreferencesTest` and `SettingsPreferencesTest` drive the DataStore-backed city selection and settings flows through in-memory fakes, covering defaults, add / select / remove / pin, custom and location city replacement, normalization of corrupted stored ids, dropping custom cities that reuse builtin ids, unknown enum names, and IO-failure fallback.
 
 ### Changed
 
