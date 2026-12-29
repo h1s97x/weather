@@ -41,4 +41,11 @@ class TemperatureFormatterTest {
         assertEquals("很高", TemperatureFormatter.uvLevel(10.9))
         assertEquals("极高", TemperatureFormatter.uvLevel(11.0))
     }
+
+    @Test
+    fun `uv level returns placeholder for invalid index`() {
+        assertEquals("--", TemperatureFormatter.uvLevel(Double.NaN))
+        assertEquals("--", TemperatureFormatter.uvLevel(Double.POSITIVE_INFINITY))
+        assertEquals("--", TemperatureFormatter.uvLevel(Double.NEGATIVE_INFINITY))
+    }
 }

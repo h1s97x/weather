@@ -4,6 +4,7 @@ import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class NearestCityTest {
@@ -35,5 +36,13 @@ class NearestCityTest {
         assertNotNull(found)
         assertEquals("geo:1", found.id)
         assertTrue(abs(found.latitude - 10.0) < 1e-9)
+    }
+
+    @Test
+    fun `invalid coordinates or empty list return null`() {
+        assertNull(NearestCity.find(Double.NaN, 116.4))
+        assertNull(NearestCity.find(39.9, Double.POSITIVE_INFINITY))
+        assertNull(NearestCity.find(Double.NaN, Double.NaN, emptyList()))
+        assertNull(NearestCity.find(39.9, 116.4, emptyList()))
     }
 }

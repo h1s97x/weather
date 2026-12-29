@@ -82,7 +82,8 @@
 - [x] 城市选择归一化空集合保护：`CitySelectionOps.normalize` 在可用城市集合为空时原样返回，默认城市不可用时回退到排序后的首个有效城市（`78c7186`，`CitySelectionTest` 覆盖）。
 - [x] 通知与小组件按「今天」取高低温：接口带 `past_days=1`，`daily` 第一条可能是昨天，原先通知正文与小组件今日高低温直接取第一条会显示昨天的数据；改为按 `current.time` 日期用 `WeatherSlices.today` 匹配，缺失时仍回退第一条（`WeatherNotificationFormatterTest` / `WeatherWidgetFormatterTest` 各补 2 项用例）。
 - [x] 风速格式化非法值兜底：`UnitFormatter.formatWind` 对 `NaN` / 无穷大返回 `--`，不再输出 `NaN km/h` 或溢出的 km/h 数值（`UnitFormatterTest` 覆盖）。
-- [x] 单测体检：新增 `RoomWeatherCacheStoreTest`（6 项：空缓存、往返与覆盖、按城市删除、损坏 JSON 视为无缓存、DAO 异常与取消透传），补齐 JSON 畸形条目、非对象空气质量与生活指数阈值边界用例；单测总数 193，全部通过。
+- [x] 城市搜索与最近城市边界：`CitySearch.search` 在 `limit <= 0` 时返回空列表而不是让 `take` 抛 `IllegalArgumentException`；`NearestCity.find` 对 `NaN` / 无穷大坐标返回 `null` 而不是任取一个城市；`TemperatureFormatter.uvLevel` 对非法紫外线值返回 `--` 而不是「极高」（分别补单测）。
+- [x] 单测体检：新增 `RoomWeatherCacheStoreTest`（6 项：空缓存、往返与覆盖、按城市删除、损坏 JSON 视为无缓存、DAO 异常与取消透传），补齐 JSON 畸形条目、非对象空气质量与生活指数阈值边界用例；单测总数 196，全部通过。
 
 ## 已完成的文档待办
 

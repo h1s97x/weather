@@ -57,4 +57,11 @@ class CitySearchTest {
         assertEquals(3, result.size)
         assertTrue(CitySearch.search("zh").size > 3)
     }
+
+    @Test
+    fun `zero or negative limit returns empty list`() {
+        assertTrue(CitySearch.search("zh", limit = 0).isEmpty())
+        assertTrue(CitySearch.search("zh", limit = -1).isEmpty())
+        assertTrue(CitySearch.search("不存在的城市", limit = -5).isEmpty())
+    }
 }

@@ -12,8 +12,11 @@ import kotlin.math.sqrt
  */
 object NearestCity {
 
-    fun find(latitude: Double, longitude: Double, cities: List<City> = CityCatalog.cities): City? =
-        cities.minByOrNull { haversineKm(latitude, longitude, it.latitude, it.longitude) }
+    /** 坐标非法（NaN / 无穷大）或城市列表为空时返回 null，避免返回任意城市。 */
+    fun find(latitude: Double, longitude: Double, cities: List<City> = CityCatalog.cities): City? {
+        if (!latitude.isFinite() || !longitude.isFinite()) return null
+        return cities.minByOrNull { haversineKm(latitude, longitude, it.latitude, it.longitude) }
+    }
 
     fun haversineKm(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
         val earthRadiusKm = 6371.0

@@ -13,7 +13,7 @@ object CitySearch {
         limit: Int = 30,
     ): List<City> {
         val q = query.trim().lowercase().replace(" ", "")
-        if (q.isEmpty()) return emptyList()
+        if (q.isEmpty() || limit <= 0) return emptyList()
         val order = cities.withIndex().associate { it.value.id to it.index }
         return cities
             .mapNotNull { city -> rankOf(city, q)?.let { rank -> rank to city } }

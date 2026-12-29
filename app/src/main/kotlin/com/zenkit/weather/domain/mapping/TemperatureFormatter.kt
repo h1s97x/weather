@@ -18,8 +18,9 @@ object TemperatureFormatter {
         return if (rounded == rounded.toLong().toDouble()) rounded.toLong().toString() else rounded.toString()
     }
 
-    /** 紫外线指数等级文案（中国气象 UV 指数分级：0-2 低，3-5 中等，6-7 高，8-10 很高，11+ 极高）。 */
+    /** 紫外线指数等级文案（中国气象 UV 指数分级：0-2 低，3-5 中等，6-7 高，8-10 很高，11+ 极高）；非法值返回 `--`。 */
     fun uvLevel(index: Double): String = when {
+        index.isNaN() || index.isInfinite() -> "--"
         index < 3 -> "低"
         index < 6 -> "中等"
         index < 8 -> "高"

@@ -35,6 +35,8 @@ The format is based on Keep a Changelog.
 - City selection normalization no longer throws when the set of valid city ids is empty; the existing selection is returned unchanged instead of crashing on an empty list.
 - Ongoing notification and home screen widget now pick today's high / low by matching the current date instead of always using the first daily entry, which can be yesterday because the forecast request includes `past_days=1`; when the current date is absent they still fall back to the first entry.
 - Wind formatting returns `--` for non-finite speed values instead of rendering `NaN km/h` or an overflowing km/h number, matching how the other unit formatters treat invalid input.
+- City search with a zero or negative limit now returns an empty list instead of throwing `IllegalArgumentException` from `take`.
+- Nearest-city lookup returns `null` for non-finite coordinates instead of picking an arbitrary city, and the UV level label returns `--` for non-finite index values instead of "极高".
 - Hourly "现在" tile now uses the live current condition glyph and day/night flag, no longer showing a night icon before sunrise when the current condition is daytime.
 - AQI number color on light cards is darkened by luminance via `ColorContrast`, and the level badge automatically picks dark or white text.
 - City card gradient ends in a deeper blend of the palette mid tone with a bottom scrim, keeping white info text readable on light daytime palettes.
