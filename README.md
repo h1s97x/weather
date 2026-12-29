@@ -25,16 +25,16 @@ Android 原生天气应用，全中文界面，无广告、无统计、无账号
 
 ## 构建与安装
 
-需要 JDK 17 与 Android SDK（API 36）。项目依赖共享库 `zenkit-common`，构建时用 `-PzenkitCommonPath` 指定它的本地路径：
+需要 JDK 17 与 Android SDK（API 36）。项目依赖共享库 `zenkit-common`（JitPack 坐标 `com.github.h1s97x:common:v0.1.0`，仓库 `https://jitpack.io`，首次解析需要联网）。如果本地有 zenkit-common 源码，可加 `-PzenkitCommonPath=<zenkit-common 路径>` 以源码方式一起构建：
 
 ```bash
-./gradlew :app:assembleDebug -PzenkitCommonPath=<zenkit-common 路径>
+./gradlew :app:assembleDebug
 ```
 
 Debug APK 生成在 `app/build/outputs/apk/debug/app-debug.apk`，可用 `adb install` 或直接拷到手机安装。运行单元测试：
 
 ```bash
-./gradlew :app:testDebugUnitTest -PzenkitCommonPath=<zenkit-common 路径>
+./gradlew :app:testDebugUnitTest
 ```
 
 真机 / 模拟器验收步骤（通知、小组件、后台刷新、深浅色与无障碍等）见 [docs/manual-verification.md](docs/manual-verification.md)。
