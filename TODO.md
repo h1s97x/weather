@@ -54,10 +54,10 @@
 
 ## 后续计划
 
-- 天气预警、分钟级降水、天气地图（雷达 / 台风 / 晚霞）——v2 范围之外，且缺少可用的免费数据源。
-- 潮汐指数（需要潮汐站数据，暂无免费数据源）。
-- 多数据源切换：未做（目前只有 Open-Meteo 一个免费无 Key 数据源）。
-- 英文及其他语言资源：未做。目前 `values/strings.xml` 与领域层文案（WeatherCodeMapper / ChinaAqi / LifeIndex / TimeLabels / WeatherErrors 等）均为中文硬编码，需要先把领域层文案资源化再补 `values-en`，属于跨层改造。
+- 天气预警、分钟级降水、天气地图（雷达 / 台风 / 晚霞）：未做。v2 范围之外，且现有 Open-Meteo 免费接口不提供预警与雷达 / 台风瓦片，缺可用免费数据源与地图 UI。
+- 潮汐指数：未做。需要潮汐站数据，暂无免费无 Key 数据源，生活指数规则无法本地推算。
+- 多数据源切换：未做。目前只有 Open-Meteo 一个免 Key 数据源；2026-12-29 实测其 `models` 参数可免 Key 取数，但单一模型字段不全（`ecmwf_ifs025` 缺能见度与紫外线，`cma_grapes_global` 只有逐小时、无逐日与降水概率），接入第二家（如 met.no）需新增整套解析与缺项降级策略，并与现有缓存 / 空气质量合并逻辑耦合，暂缓。
+- 英文及其他语言资源：未做。`values/strings.xml` 只覆盖界面文案，领域层文案（WeatherCodeMapper / ChinaAqi / LifeIndex / TimeLabels / WindFormatter / WeatherErrors / WeatherViewModel 等）与 158 个单测断言均为中文硬编码，需先抽象文案提供者并资源化领域层，再补 `values-en`，属于跨层改造。
 
 ## 已完成的纯代码待办（2026-12-29）
 
