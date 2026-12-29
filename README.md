@@ -1,6 +1,6 @@
-# 天气（ZenKit Weather）
+# 天气
 
-ZenKit 套件中的 Android 原生天气 App：全中文界面、无 GMS / Google 服务 / Firebase / 广告 / 统计 / 账号，不依赖付费数据源。界面布局对标 OPPO ColorOS 17 系统「天气」，当前版本 v0.2.0（v2）。
+Android 原生天气 App：全中文界面、无 GMS / Google 服务 / Firebase / 广告 / 统计 / 账号，不依赖付费数据源。界面布局对标 OPPO ColorOS 17 系统「天气」，当前版本 v0.2.0（v2）。
 
 ## 功能
 
