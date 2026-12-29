@@ -3,6 +3,7 @@ package com.zenkit.weather
 import android.Manifest
 import android.app.Activity
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -41,6 +42,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.zenkit.common.designsystem.ZenKitTheme
+import com.zenkit.weather.data.notification.WeatherNotifier
 import com.zenkit.weather.ui.ProvideWeatherTheme
 import com.zenkit.weather.ui.WeatherViewModel
 import com.zenkit.weather.ui.screen.CityManagerScreen
@@ -116,6 +118,37 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
 
     fun closeCities() {
         screen = Screen.MAIN
+    }
+
+    // 常驻通知开关：Android 13+ 需先申请通知权限，拒绝则保持关闭
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) viewModel.setOngoingNotification(true)
+    }
+    val onOngoingNotificationChange: (Boolean) -> Unit = { enabled ->
+        if (!enabled) {
+            viewModel.setOngoingNotification(false)
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            viewModel.setOngoingNotification(true)
+        }
+    }
+
+    // 常驻通知内容随当前城市快照与开关同步；关闭开关后立即移除
+    LaunchedEffect(state.settings.ongoingNotification, state.selectedCity?.id, state.snapshot?.fetchedAtMillis) {
+        if (!state.settings.ongoingNotification) {
+            WeatherNotifier.cancel(context)
+        } else {
+            val city = state.selectedCity
+            val snapshot = state.snapshot
+            if (city != null && snapshot != null) {
+                WeatherNotifier.show(context, city.name, snapshot, state.settings)
+            }
+        }
     }
 
     // 城市管理页退出动画结束后再清空搜索，避免列表内容在退场时闪变
@@ -225,6 +258,7 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
                     onWindUnitChange = viewModel::setWindUnit,
                     onVisibilityUnitChange = viewModel::setVisibilityUnit,
                     onUseCurrentLocation = requestLocation,
+                    onOngoingNotificationChange = onOngoingNotificationChange,
                     onBack = { screen = Screen.MAIN },
                     focusAbout = focusSettingsAbout,
                     onFocusAboutHandled = { focusSettingsAbout = false },

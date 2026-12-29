@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -27,6 +28,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -66,6 +68,7 @@ fun SettingsScreen(
     onWindUnitChange: (WindUnit) -> Unit,
     onVisibilityUnitChange: (VisibilityUnit) -> Unit,
     onUseCurrentLocation: () -> Unit,
+    onOngoingNotificationChange: (Boolean) -> Unit,
     onBack: () -> Unit,
     focusAbout: Boolean = false,
     onFocusAboutHandled: () -> Unit = {},
@@ -262,6 +265,40 @@ fun SettingsScreen(
                             lineHeight = 18.sp,
                             color = colors.cardMuted,
                         )
+                    }
+                }
+
+                item(key = "label_notification") { WeatherSectionLabel(stringResource(R.string.settings_notification)) }
+                item(key = "notification") {
+                    SettingsCard {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .padding(vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.settings_ongoing_title),
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = colors.cardText,
+                                )
+                                Spacer(Modifier.height(2.dp))
+                                Text(
+                                    text = stringResource(R.string.settings_ongoing_desc),
+                                    fontSize = 12.sp,
+                                    lineHeight = 17.sp,
+                                    color = colors.cardMuted,
+                                )
+                            }
+                            Spacer(Modifier.width(12.dp))
+                            Switch(
+                                checked = settings.ongoingNotification,
+                                onCheckedChange = onOngoingNotificationChange,
+                            )
+                        }
                     }
                 }
             }

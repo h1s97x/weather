@@ -3,6 +3,7 @@ package com.zenkit.weather.data.local
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -42,10 +43,15 @@ class SettingsPreferences(
         dataStore.edit { it[KEY_VISIBILITY_UNIT] = unit.name }
     }
 
+    suspend fun setOngoingNotification(enabled: Boolean) {
+        dataStore.edit { it[KEY_ONGOING_NOTIFICATION] = enabled }
+    }
+
     private fun read(prefs: Preferences): WeatherSettings = WeatherSettings(
         temperatureUnit = enumOrDefault(prefs[KEY_TEMP_UNIT], TemperatureUnit.CELSIUS),
         windUnit = enumOrDefault(prefs[KEY_WIND_UNIT], WindUnit.BEAUFORT),
         visibilityUnit = enumOrDefault(prefs[KEY_VISIBILITY_UNIT], VisibilityUnit.KILOMETER),
+        ongoingNotification = prefs[KEY_ONGOING_NOTIFICATION] ?: false,
     )
 
     private inline fun <reified T : Enum<T>> enumOrDefault(raw: String?, default: T): T =
@@ -55,5 +61,6 @@ class SettingsPreferences(
         val KEY_TEMP_UNIT = stringPreferencesKey("temperature_unit")
         val KEY_WIND_UNIT = stringPreferencesKey("wind_unit")
         val KEY_VISIBILITY_UNIT = stringPreferencesKey("visibility_unit")
+        val KEY_ONGOING_NOTIFICATION = booleanPreferencesKey("ongoing_notification_enabled")
     }
 }

@@ -117,6 +117,11 @@
     <string name="settings_about_disclaimer_value">天气数据来自 Open-Meteo，仅供参考</string>
     <string name="settings_privacy">隐私说明</string>
     <string name="settings_privacy_body">本应用无账号、无广告、无统计与崩溃上报；仅在你点击「使用当前位置」时读取系统定位，用于向 Open-Meteo 查询该坐标的天气；已添加城市、缓存与设置仅保存在本机。</string>
+    <string name="settings_notification">通知</string>
+    <string name="settings_ongoing_title">常驻通知</string>
+    <string name="settings_ongoing_desc">在通知栏常驻显示当前城市温度与今日天气，随应用内天气刷新；关闭后立即移除。</string>
+    <string name="notification_channel_name">常驻天气</string>
+    <string name="notification_channel_desc">通知栏常驻显示当前选中城市的天气</string>
 
     <string name="uv_level_low">低</string>
     <string name="uv_level_moderate">中等</string>

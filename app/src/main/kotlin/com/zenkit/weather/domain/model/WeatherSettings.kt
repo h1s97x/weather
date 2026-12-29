@@ -25,4 +25,6 @@ data class WeatherSettings(
     val temperatureUnit: TemperatureUnit = TemperatureUnit.CELSIUS,
     val windUnit: WindUnit = WindUnit.BEAUFORT,
     val visibilityUnit: VisibilityUnit = VisibilityUnit.KILOMETER,
+    /** 是否在通知栏常驻显示当前城市天气（默认关闭）。 */
+    val ongoingNotification: Boolean = false,
 )

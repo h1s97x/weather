@@ -1,0 +1,45 @@
+package com.zenkit.weather.data.notification
+
+import com.zenkit.weather.domain.mapping.UnitFormatter
+import com.zenkit.weather.domain.mapping.WeatherCodeMapper
+import com.zenkit.weather.domain.model.WeatherSettings
+import com.zenkit.weather.domain.model.WeatherSnapshot
+
+/**
+ * 常驻通知的标题与正文。
+ */
+data class WeatherNotificationContent(
+    val title: String,
+    val text: String,
+)
+
+/**
+ * 常驻通知文案的纯函数部分（不依赖 Android 框架类，便于单元测试）。
+ * 温度与单位跟随用户设置；今日最高 / 最低取快照中的第一条逐日预报。
+ */
+object WeatherNotificationFormatter {
+
+    fun build(
+        cityName: String,
+        snapshot: WeatherSnapshot,
+        settings: WeatherSettings,
+    ): WeatherNotificationContent {
+        val unit = settings.temperatureUnit
+        val current = snapshot.current
+        val condition = WeatherCodeMapper.describe(current.weatherCode).text
+        val currentTemp = UnitFormatter.formatTemperature(current.temperatureC, unit)
+        val feelsLike = UnitFormatter.formatTemperature(current.apparentTemperatureC, unit)
+        val today = snapshot.daily.firstOrNull()
+        val text = if (today != null) {
+            val high = UnitFormatter.formatTemperature(today.maxTempC, unit)
+            val low = UnitFormatter.formatTemperature(today.minTempC, unit)
+            "最高 $high · 最低 $low · 体感 $feelsLike"
+        } else {
+            "体感 $feelsLike"
+        }
+        return WeatherNotificationContent(
+            title = "$cityName $currentTemp $condition",
+            text = text,
+        )
+    }
+}

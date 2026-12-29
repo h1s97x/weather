@@ -196,6 +196,10 @@ class WeatherViewModel(
         viewModelScope.launch { settingsPreferences.setVisibilityUnit(unit) }
     }
 
+    fun setOngoingNotification(enabled: Boolean) {
+        viewModelScope.launch { settingsPreferences.setOngoingNotification(enabled) }
+    }
+
     /** 已获得定位权限后调用：取当前位置并保存为「当前位置」城市。 */
     fun fetchCurrentLocation() {
         viewModelScope.launch {

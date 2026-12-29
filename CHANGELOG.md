@@ -15,6 +15,7 @@ The format is based on Keep a Changelog.
 - `ColorContrastTest` covering WCAG luminance / contrast, channel darkening and automatic foreground selection for all six AQI level colors.
 - HTTP retry with exponential backoff (`RetryingHttpTransport`): retries 429 / 5xx responses and IO failures, honors the `Retry-After` header (capped), fails fast on other 4xx responses, and is wired into the shared transport in `AppContainer`; unit tests cover backoff delays, rate limiting, non-retryable errors and cancellation.
 - Periodic background cache refresh built on system `JobScheduler` (no extra dependency): `WeatherRefreshJobService`, `WeatherRefreshScheduler` and the testable `WeatherBackgroundRefresh` logic force-refresh the selected city's cached weather about once an hour when a network is available, survive reboots (`RECEIVE_BOOT_COMPLETED`, `setPersisted(true)`) and skip when no city is selected.
+- Optional ongoing weather notification (off by default): a new settings switch requests `POST_NOTIFICATIONS` on Android 13+, and `WeatherNotifier` keeps a low-importance status notification with the current city temperature, condition, today's high / low and feels-like temperature (formatted by the testable `WeatherNotificationFormatter` with the selected temperature unit); it updates with in-app weather refreshes and is removed immediately when the switch is turned off.
 - `TODO.md` with the verified / unverified checklist and backlog.
 
 ### Changed
