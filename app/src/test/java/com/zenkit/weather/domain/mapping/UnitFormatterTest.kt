@@ -36,6 +36,13 @@ class UnitFormatterTest {
     }
 
     @Test
+    fun `wind returns dashes for invalid speed`() {
+        assertEquals("--", UnitFormatter.formatWind(Double.NaN, 135, WindUnit.KMH))
+        assertEquals("--", UnitFormatter.formatWind(Double.POSITIVE_INFINITY, 135, WindUnit.BEAUFORT))
+        assertEquals("--", UnitFormatter.formatWind(Double.NEGATIVE_INFINITY, 0, WindUnit.KMH))
+    }
+
+    @Test
     fun `visibility formats kilometers or miles and handles missing`() {
         assertEquals("18.9 km", UnitFormatter.formatVisibility(18880.0, VisibilityUnit.KILOMETER))
         assertEquals("11.7 mile", UnitFormatter.formatVisibility(18880.0, VisibilityUnit.MILE))

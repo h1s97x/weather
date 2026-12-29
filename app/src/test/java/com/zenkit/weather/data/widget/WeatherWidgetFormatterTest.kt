@@ -1,6 +1,7 @@
 package com.zenkit.weather.data.widget
 
 import com.zenkit.weather.TestFixtures
+import com.zenkit.weather.domain.model.DailyPoint
 import com.zenkit.weather.domain.model.TemperatureUnit
 import com.zenkit.weather.domain.model.WeatherSettings
 import kotlin.test.Test
@@ -42,6 +43,26 @@ class WeatherWidgetFormatterTest {
         assertEquals("3°", content.temperature)
         assertEquals("体感 -2°", content.range)
         assertEquals("", content.detail)
+    }
+
+    @Test
+    fun `daily list starting with yesterday still uses today range`() {
+        val base = TestFixtures.sampleSnapshot()
+        val yesterday = DailyPoint("2026-12-27", 0, 10.0, 0.0, 0, 10.0, null, null, null)
+        val content = WeatherWidgetFormatter.build("北京", base.copy(daily = listOf(yesterday) + base.daily), celsius)
+
+        assertEquals("最高 3° / 最低 -5°", content.range)
+        assertEquals("体感 -2°", content.detail)
+    }
+
+    @Test
+    fun `daily list without current date falls back to first entry`() {
+        val base = TestFixtures.sampleSnapshot()
+        val yesterday = DailyPoint("2026-12-27", 0, 10.0, 0.0, 0, 10.0, null, null, null)
+        val content = WeatherWidgetFormatter.build("北京", base.copy(daily = listOf(yesterday)), celsius)
+
+        assertEquals("最高 10° / 最低 0°", content.range)
+        assertEquals("体感 -2°", content.detail)
     }
 
     @Test

@@ -1,6 +1,7 @@
 package com.zenkit.weather.data.notification
 
 import com.zenkit.weather.TestFixtures
+import com.zenkit.weather.domain.model.DailyPoint
 import com.zenkit.weather.domain.model.TemperatureUnit
 import com.zenkit.weather.domain.model.WeatherSettings
 import kotlin.test.Test
@@ -36,5 +37,28 @@ class WeatherNotificationFormatterTest {
 
         assertEquals("上海 3° 晴", content.title)
         assertEquals("体感 -2°", content.text)
+    }
+
+    @Test
+    fun `daily list starting with yesterday still reports today range`() {
+        val base = TestFixtures.sampleSnapshot()
+        val yesterday = DailyPoint("2026-12-27", 0, 10.0, 0.0, 0, 10.0, null, null, null)
+        val snapshot = base.copy(daily = listOf(yesterday) + base.daily)
+
+        val content = WeatherNotificationFormatter.build("北京", snapshot, celsius)
+
+        assertEquals("北京 3° 晴", content.title)
+        assertEquals("最高 3° · 最低 -5° · 体感 -2°", content.text)
+    }
+
+    @Test
+    fun `daily list without current date falls back to first entry`() {
+        val base = TestFixtures.sampleSnapshot()
+        val yesterday = DailyPoint("2026-12-27", 0, 10.0, 0.0, 0, 10.0, null, null, null)
+        val snapshot = base.copy(daily = listOf(yesterday))
+
+        val content = WeatherNotificationFormatter.build("北京", snapshot, celsius)
+
+        assertEquals("最高 10° · 最低 0° · 体感 -2°", content.text)
     }
 }

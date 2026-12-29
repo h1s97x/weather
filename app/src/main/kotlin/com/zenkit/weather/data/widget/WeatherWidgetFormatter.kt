@@ -4,6 +4,7 @@ import com.zenkit.weather.domain.mapping.UnitFormatter
 import com.zenkit.weather.domain.mapping.WeatherCodeMapper
 import com.zenkit.weather.domain.model.WeatherSettings
 import com.zenkit.weather.domain.model.WeatherSnapshot
+import com.zenkit.weather.domain.weather.WeatherSlices
 
 /**
  * 桌面小组件要显示的文案字段（与 RemoteViews 布局中的控件一一对应）。
@@ -18,7 +19,8 @@ data class WeatherWidgetContent(
 
 /**
  * 桌面小组件文案的纯函数部分（不依赖 Android 框架类，便于单元测试）。
- * 温度与单位跟随用户设置；今日最高 / 最低取快照中的第一条逐日预报，缺失时回退为体感温度。
+ * 温度与单位跟随用户设置；今日最高 / 最低按 current.time 的日期取当天逐日预报
+ * （接口带 past_days=1，daily 第一条可能是昨天），缺失时回退为体感温度。
  */
 object WeatherWidgetFormatter {
 
@@ -31,7 +33,7 @@ object WeatherWidgetFormatter {
     ): WeatherWidgetContent {
         val unit = settings.temperatureUnit
         val current = snapshot.current
-        val today = snapshot.daily.firstOrNull()
+        val today = WeatherSlices.today(snapshot.daily, current.time.take(10))
         val feelsLike = "体感 ${UnitFormatter.formatTemperature(current.apparentTemperatureC, unit)}"
         val range = if (today != null) {
             val high = UnitFormatter.formatTemperature(today.maxTempC, unit)

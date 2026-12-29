@@ -28,8 +28,9 @@ object UnitFormatter {
         return value.roundToInt()
     }
 
-    /** 例如：东南风 3级（蒲福）或 东南风 12 km/h。 */
+    /** 例如：东南风 3级（蒲福）或 东南风 12 km/h；风速非法时返回 `--`。 */
     fun formatWind(speedKmh: Double, directionDegrees: Int, unit: WindUnit): String {
+        if (speedKmh.isNaN() || speedKmh.isInfinite()) return "--"
         val direction = WindFormatter.directionName(directionDegrees)
         return when (unit) {
             WindUnit.BEAUFORT -> "$direction ${WindFormatter.beaufortLevel(speedKmh)}级"
