@@ -50,7 +50,9 @@ Debug APK 生成在 `app/build/outputs/apk/debug/app-debug.apk`，可用 `adb in
 
 ## 许可证
 
-本仓库目前没有附带独立的开源许可证文件，在作者补充之前默认保留所有权利。如需复用其中的代码，请先与作者联系。
+本项目采用 [Apache License 2.0](LICENSE)。
+
+Copyright 2026 H1S97X
 
 ## 致谢
 
