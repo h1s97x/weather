@@ -134,6 +134,7 @@ fun WeatherScreen(
     onRefresh: () -> Unit,
     onOpenCityManager: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenAbout: () -> Unit,
     onOpenDailyDetail: () -> Unit,
 ) {
     val colors = WeatherTheme.colors
@@ -200,6 +201,7 @@ fun WeatherScreen(
                         palette = animatedPalette,
                         onOpenCityManager = onOpenCityManager,
                         onOpenSettings = onOpenSettings,
+                        onOpenAbout = onOpenAbout,
                         onRefresh = onRefresh,
                     )
                 }
@@ -278,6 +280,7 @@ private fun HeaderRow(
     palette: SkyPalette,
     onOpenCityManager: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenAbout: () -> Unit,
     onRefresh: () -> Unit,
 ) {
     val colors = WeatherTheme.colors
@@ -390,7 +393,7 @@ private fun HeaderRow(
                     text = { Text(stringResource(R.string.action_about), color = textColor) },
                     onClick = {
                         menuOpen = false
-                        onOpenSettings()
+                        onOpenAbout()
                     },
                 )
             }

@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.CircularProgressIndicator
@@ -28,6 +29,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -65,9 +67,20 @@ fun SettingsScreen(
     onVisibilityUnitChange: (VisibilityUnit) -> Unit,
     onUseCurrentLocation: () -> Unit,
     onBack: () -> Unit,
+    focusAbout: Boolean = false,
+    onFocusAboutHandled: () -> Unit = {},
 ) {
     val colors = WeatherTheme.colors
     val settings = state.settings
+    val listState = rememberLazyListState()
+
+    // 从首页菜单“关于天气”进入时直接滚到“关于”分组，而不是停在最顶部的单位设置
+    LaunchedEffect(focusAbout) {
+        if (focusAbout) {
+            listState.animateScrollToItem(SETTINGS_ABOUT_INDEX)
+            onFocusAboutHandled()
+        }
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -85,6 +98,7 @@ fun SettingsScreen(
             )
 
             LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = PaddingValues(top = 4.dp, bottom = 28.dp),
@@ -399,3 +413,6 @@ private fun InfoRow(label: String, value: String) {
         )
     }
 }
+
+/** LazyColumn 中“关于”分组标签所在的下标（label_units、units、label_location、location、label_about）。 */
+private const val SETTINGS_ABOUT_INDEX = 4

@@ -86,6 +86,8 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
     )
     val state by viewModel.uiState.collectAsState()
     var screen by rememberSaveable { mutableStateOf(Screen.MAIN) }
+    // 从首页菜单“关于天气”进入设置时直接定位到“关于”分组
+    var focusSettingsAbout by rememberSaveable { mutableStateOf(false) }
 
     val context = LocalContext.current
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -165,7 +167,14 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
                 state = state,
                 onRefresh = viewModel::refresh,
                 onOpenCityManager = { screen = Screen.CITIES },
-                onOpenSettings = { screen = Screen.SETTINGS },
+                onOpenSettings = {
+                    focusSettingsAbout = false
+                    screen = Screen.SETTINGS
+                },
+                onOpenAbout = {
+                    focusSettingsAbout = true
+                    screen = Screen.SETTINGS
+                },
                 onOpenDailyDetail = { screen = Screen.DAILY },
             )
         }
@@ -217,6 +226,8 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
                     onVisibilityUnitChange = viewModel::setVisibilityUnit,
                     onUseCurrentLocation = requestLocation,
                     onBack = { screen = Screen.MAIN },
+                    focusAbout = focusSettingsAbout,
+                    onFocusAboutHandled = { focusSettingsAbout = false },
                 )
             }
         }
