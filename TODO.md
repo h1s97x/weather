@@ -54,8 +54,14 @@
 
 ## 后续计划
 
-- 桌面小组件、常驻通知、定时后台刷新（WorkManager）。
-- 天气预警、分钟级降水、天气地图（雷达 / 台风 / 晚霞）——v2 范围之外。
+- 桌面小组件、常驻通知：未做（需要真机 / 模拟器验证桌面与通知权限流程）。
+- 天气预警、分钟级降水、天气地图（雷达 / 台风 / 晚霞）——v2 范围之外，且缺少可用的免费数据源。
 - 潮汐指数（需要潮汐站数据，暂无免费数据源）。
-- 数据源限流 / 重试退避与多数据源切换。
-- 英文及其他语言资源（当前 `values/strings.xml` 为简体中文）。
+- 多数据源切换：未做（目前只有 Open-Meteo 一个免费无 Key 数据源）。
+- 英文及其他语言资源：未做。目前 `values/strings.xml` 与领域层文案（WeatherCodeMapper / ChinaAqi / LifeIndex / TimeLabels / WeatherErrors 等）均为中文硬编码，需要先把领域层文案资源化再补 `values-en`，属于跨层改造。
+
+## 已完成的纯代码待办（2026-12-29）
+
+- [x] 数据源限流 / 重试退避：`RetryingHttpTransport` 对 429、5xx 与 IO 异常按指数退避重试，解析并封顶 `Retry-After`，其余 4xx 立即失败（`RetryingHttpTransportTest`）。
+- [x] 定时后台刷新：系统 `JobScheduler` 约每小时刷新当前选中城市缓存，有网才执行、重启后恢复、无城市时跳过（因离线 Gradle 缓存无 WorkManager，未引入新依赖；`WeatherBackgroundRefreshTest`）。
+- 说明：以上策略性逻辑已由单测覆盖，但真实排期触发与开机恢复仍需上机验证。
