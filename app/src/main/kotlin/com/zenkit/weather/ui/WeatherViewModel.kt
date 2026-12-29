@@ -301,15 +301,13 @@ class WeatherViewModel(
             locationProvider: LocationProvider,
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return WeatherViewModel(
-                    repository = repository,
-                    cityPreferences = cityPreferences,
-                    settingsPreferences = settingsPreferences,
-                    geocodingApi = geocodingApi,
-                    locationProvider = locationProvider,
-                ) as T
-            }
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = WeatherViewModel(
+                repository = repository,
+                cityPreferences = cityPreferences,
+                settingsPreferences = settingsPreferences,
+                geocodingApi = geocodingApi,
+                locationProvider = locationProvider,
+            ) as T
         }
     }
 }

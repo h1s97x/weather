@@ -2,7 +2,6 @@ package com.zenkit.weather.data
 
 import com.zenkit.weather.domain.model.City
 import com.zenkit.weather.domain.model.WeatherSnapshot
-import kotlinx.coroutines.CancellationException
 
 /**
  * 界面拿到的天气结果。

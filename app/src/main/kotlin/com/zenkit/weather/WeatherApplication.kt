@@ -4,9 +4,9 @@ import android.app.Application
 import android.content.Context
 import androidx.room.Room
 import com.zenkit.weather.data.OpenMeteoWeatherRepository
-import com.zenkit.weather.data.background.WeatherRefreshScheduler
 import com.zenkit.weather.data.WeatherCacheStore
 import com.zenkit.weather.data.WeatherRepository
+import com.zenkit.weather.data.background.WeatherRefreshScheduler
 import com.zenkit.weather.data.local.CityPreferences
 import com.zenkit.weather.data.local.RoomWeatherCacheStore
 import com.zenkit.weather.data.local.SettingsPreferences

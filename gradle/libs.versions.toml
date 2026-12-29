@@ -11,6 +11,8 @@ datastore = "1.3.0"
 coroutines = "1.11.0"
 orgJson = "20260814"
 zenkitCommon = "v0.1.0"
+kover = "0.9.11"
+ktlint = "15.0.1"
 compileSdk = "36"
 targetSdk = "36"
 minSdk = "26"
@@ -48,3 +50,5 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
