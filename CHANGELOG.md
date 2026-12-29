@@ -30,6 +30,13 @@ The format is based on Keep a Changelog.
 - "关于天气" in the home overflow menu now opens settings scrolled directly to the About section instead of the top of the page.
 - Taps on blank areas of a subpage (city manager / settings / daily detail) no longer pass through to buttons on the home screen kept behind the stacked transition.
 
+## [0.0.1] - 2026-12-29
+
+### 变更
+
+- 套件统一发布：版本号统一为 `0.0.1`（`VERSION_NAME=0.0.1`，`VERSION_CODE=1`），与 ZenKit 其余 App 对齐。
+- 包名 / `applicationId` 未改动，功能与代码逻辑无变更。
+
 ## [0.2.0] - 2026-12-28
 
 ### Added
