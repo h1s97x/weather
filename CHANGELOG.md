@@ -4,6 +4,32 @@ All notable changes to ZenKit Weather will be documented in this file.
 
 The format is based on Keep a Changelog.
 
+## [Unreleased]
+
+### Added
+
+- Design tokens and theme layer: `WeatherTheme.kt` (`WeatherColors`, `WeatherRadii`, `ProvideWeatherTheme`) with light and dark palettes, dark sky palettes in `SkyThemes`, night window background / theme resources (`values-night`), and `SkyBackdrop` animated drifting sky gradient.
+- Motion toolkit `Motion.kt`: press-scale bounce (`bouncyClickable` / `rememberPressScale`), staggered card entrance (`RevealOnEnter`), rolling number text (`AnimatedValueText`), skeleton shimmer.
+- Unified page chrome `ScreenChrome.kt` (glass back top bar, weather cards, section labels) and `ColorContrast.kt` WCAG luminance / contrast helpers.
+- Page transitions between home and city manager / settings / daily detail (home scales down and dims behind sliding subpages), system bar icon appearance adapted per page and dark mode, edge-to-edge layout.
+- `ColorContrastTest` covering WCAG luminance / contrast, channel darkening and automatic foreground selection for all six AQI level colors.
+- `TODO.md` with the verified / unverified checklist and backlog.
+
+### Changed
+
+- Home screen visual polish: large temperature typography with glass card hierarchy, animated sky gradient transitions between cities / weather / day-night, smooth temperature rolling, spring-animated line/list toggle, line chart draw-in, AQI scale marker animation, press feedback and haptics on card buttons, pull-to-refresh haptic, skeleton loading and offline error state.
+- City manager, settings and daily detail share the same palette, radii, typography, spacing and empty states; city cards animate on edit mode.
+- Accessibility: 48dp touch targets for top-bar back, header overflow, daily line/list toggle and settings segmented options; `selectableGroup` with `Role.Tab` / `Role.RadioButton` semantics; content descriptions for overflow, search clear and FAB; home screen semantics hidden from screen readers while a subpage is open.
+- Life index illustrations use a dimmed backdrop in dark mode.
+
+### Fixed
+
+- Hourly "现在" tile now uses the live current condition glyph and day/night flag, no longer showing a night icon before sunrise when the current condition is daytime.
+- AQI number color on light cards is darkened by luminance via `ColorContrast`, and the level badge automatically picks dark or white text.
+- City card gradient ends in a deeper blend of the palette mid tone with a bottom scrim, keeping white info text readable on light daytime palettes.
+- "关于天气" in the home overflow menu now opens settings scrolled directly to the About section instead of the top of the page.
+- Taps on blank areas of a subpage (city manager / settings / daily detail) no longer pass through to buttons on the home screen kept behind the stacked transition.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added

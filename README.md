@@ -6,7 +6,7 @@ Android 原生天气 App：全中文界面、无 GMS / Google 服务 / Firebase 
 
 ### 主页
 
-- **天空渐变背景**：按天气状况与昼夜切换配色（晴 / 多云 / 阴 / 雨 / 雪 / 夜间）；左上城市名与省份，右上「⋯」菜单（城市管理、设置、刷新、关于天气）。
+- **天空渐变背景**：按天气状况与昼夜切换配色（晴 / 多云 / 阴 / 雨 / 雪 / 夜间），带缓慢流动的柔光与薄雾，切换城市 / 天气 / 昼夜时渐变平滑过渡；左上城市名与省份，右上「⋯」菜单（城市管理、设置、刷新、关于天气——关于天气会直接定位到设置页的「关于」分组）。
 - **当前天气**：超大温度数字 + 天气图标，下方一行概览（例如「晴 -5° / 3° 空气轻度污染 102」），再下方显示更新时间；使用缓存时标注「缓存数据」。
 - **生活建议卡**（横向滑动）：本地规则计算 7 项生活指数——穿衣（含衣服插画）、防晒、感冒、洗车、运动、钓鱼、过敏，每项含短结论与文案。
 - **逐小时预报条**：现在 + 未来 23 小时（天气图标 + 温度 + 降水概率），在对应时刻插入**日出 / 日落**标记。
@@ -31,6 +31,13 @@ Android 原生天气 App：全中文界面、无 GMS / Google 服务 / Firebase 
 - **关于天气**：应用名称、版本、数据来源（Open-Meteo 天气预报 / 空气质量 / 地理编码）、免责声明（天气数据来自 Open-Meteo，仅供参考）。
 - **隐私说明**：无账号、无广告、无统计；仅在点击「使用当前位置」时申请定位权限；所有城市与设置仅保存在本机。
 - 不包含 OPPO 合规类页面（如「用户体验改进计划」「第三方信息共享清单」）。
+
+### 视觉与交互（成熟度打磨）
+
+- **深浅色设计令牌**：统一的调色板、圆角（卡片 24 / 磁贴 16 / 小元素 12）、字号与间距；深色模式有独立的天空色板、卡片与文字层级（跟随系统深浅色）。
+- **动效**：主页卡片错峰入场（淡入 + 上移）、切换城市 / 刷新时温度数字与天空渐变平滑过渡、折线图与 AQI 刻度条绘入动画、分段开关滑块弹簧动画、按钮按压缩放 + 轻触感、下拉刷新轻触感、页面切换时主页轻微缩小变暗 + 子页面滑入淡入。
+- **无障碍与触控**：返回、更多、折线/列表切换、设置分段选项都有 48dp 最小触控目标；分段选项使用 `selectableGroup` + `Role.Tab` / `Role.RadioButton` 语义；更多、清空搜索、添加城市按钮带内容描述；子页面打开时主页对读屏隐藏。
+- **边界状态**：骨架屏加载（微光扫过）、无数据空状态插画、离线错误页 + 重试按钮、旧缓存横幅提示、浅色卡片上 AQI 等级色自动压暗 / 自动选徽章文字颜色。
 
 ### 明确未做（v2 范围之外）
 
@@ -82,10 +89,12 @@ app/src/main/kotlin/com/zenkit/weather/
     local/        Room 缓存、WeatherSnapshotJson、CityJson、CityPreferences、SettingsPreferences
     WeatherRepository.kt / OpenMeteoWeatherRepository.kt / WeatherErrors.kt
   ui/
-    WeatherViewModel.kt / WeatherUiState.kt / SkyTheme.kt
-    component/    WeatherIcons、LifeIllustrations、AqiBar、DailyLineChart（均为 Compose Canvas 绘制）
+    WeatherViewModel.kt / WeatherUiState.kt
+    WeatherTheme.kt（深浅色设计令牌）/ SkyTheme.kt（天气与昼夜天空色板）/ ColorContrast.kt（对比度与压暗工具）
+    component/    SkyBackdrop（动态天空背景）、Motion（按压回弹 / 入场 / 数字滚动 / 微光）、ScreenChrome（顶栏 / 卡片 / 分组标签）、
+                  WeatherIcons、LifeIllustrations、AqiBar、DailyLineChart（均为 Compose Canvas 绘制）
     screen/       WeatherScreen（主页）、DailyDetailScreen、CityManagerScreen、SettingsScreen
-app/src/test/java/com/zenkit/weather/       纯 Kotlin 单元测试（126 个用例）
+app/src/test/java/com/zenkit/weather/       纯 Kotlin 单元测试（132 个用例）
 ```
 
 ## 构建与测试
@@ -102,7 +111,7 @@ app/src/test/java/com/zenkit/weather/       纯 Kotlin 单元测试（126 个用
 
 `-PzenkitCommonPath` 指向本地 `zenkit-common` 仓库，通过 Gradle `includeBuild` 组合构建（不修改共享库）。
 
-## 单元测试覆盖（126 个）
+## 单元测试覆盖（132 个）
 
 - `WeatherCodeMapperTest`：WMO 天气码 → 中文文案与图标，未知码兜底。
 - `WindFormatterTest` / `UnitFormatterTest`：风向、蒲福风级边界；℃/℉、风力、能见度 km/mile、气压、降水量格式化。
@@ -114,8 +123,11 @@ app/src/test/java/com/zenkit/weather/       纯 Kotlin 单元测试（126 个用
 - `OpenMeteoParserTest` / `OpenMeteoApiTest` / `OpenMeteoAirQualityApiTest` / `OpenMeteoGeocodingApiTest`：真实结构响应解析、可空字段、错误响应、请求 URL 参数与中文编码。
 - `CityJsonTest` / `WeatherSnapshotJsonTest`：自定义城市与缓存 JSON 编解码往返、v1 旧缓存兼容。
 - `OpenMeteoWeatherRepositoryTest` / `WeatherErrorsTest`：缓存命中、过期刷新、强制刷新、空气质量合并与失败回退（沿用缓存旧 AQI）、失败回退旧缓存、无缓存失败、异常中文提示。
+- `ColorContrastTest`：WCAG 相对亮度与对比度、动态色压暗保留 alpha、浅色卡片压暗判定、彩色底自动选深色 / 白色前景并保证对比度 ≥ 4.5:1。
 
 ## 尚未实现 / 后续计划
+
+> 已验证 / 未验证清单与下一轮计划见 [TODO.md](TODO.md)。
 
 - 潮汐指数（需要潮汐站数据，暂无免费数据源）。
 - 天气预警、分钟级降水、天气地图（雷达 / 台风 / 晚霞）——本轮明确不做。
