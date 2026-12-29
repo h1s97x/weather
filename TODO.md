@@ -54,7 +54,6 @@
 
 ## 后续计划
 
-- 桌面小组件：未做（需要真机 / 模拟器验证桌面宿主与 RemoteViews 布局）。
 - 天气预警、分钟级降水、天气地图（雷达 / 台风 / 晚霞）——v2 范围之外，且缺少可用的免费数据源。
 - 潮汐指数（需要潮汐站数据，暂无免费数据源）。
 - 多数据源切换：未做（目前只有 Open-Meteo 一个免费无 Key 数据源）。
@@ -65,4 +64,5 @@
 - [x] 数据源限流 / 重试退避：`RetryingHttpTransport` 对 429、5xx 与 IO 异常按指数退避重试，解析并封顶 `Retry-After`，其余 4xx 立即失败（`RetryingHttpTransportTest`）。
 - [x] 定时后台刷新：系统 `JobScheduler` 约每小时刷新当前选中城市缓存，有网才执行、重启后恢复、无城市时跳过（因离线 Gradle 缓存无 WorkManager，未引入新依赖；`WeatherBackgroundRefreshTest`）。
 - [x] 常驻通知：设置页新增「通知」分组开关（默认关闭），Android 13+ 开关时申请 `POST_NOTIFICATIONS`，通知栏低优先级常驻显示当前城市温度 / 天气 / 今日高低温 / 体感，随应用内刷新更新、关闭即移除；文案由 `WeatherNotificationFormatter` 生成并有单测覆盖。
-- 说明：以上策略性逻辑已由单测覆盖，但常驻通知的权限弹窗、通知栏展示与点击回首页，以及真实排期触发与开机恢复仍需上机验证。
+- [x] 桌面小组件：`WeatherWidgetProvider` + `WeatherWidgetUpdater` 把当前选中城市的温度 / 天气 / 今日高低温 / 体感写入 RemoteViews（`res/layout/widget_weather.xml`、`res/xml/weather_widget_info.xml`），支持缩放、点按回首页，随应用内刷新、JobScheduler 后台刷新与系统约 30 分钟周期更新；文案由 `WeatherWidgetFormatter` 生成并有单测覆盖。
+- 说明：以上策略性逻辑已由单测覆盖，但常驻通知的权限弹窗、通知栏展示与点击回首页，桌面小组件的桌面宿主渲染 / 缩放 / 点击跳转，以及真实排期触发与开机恢复仍需上机验证。

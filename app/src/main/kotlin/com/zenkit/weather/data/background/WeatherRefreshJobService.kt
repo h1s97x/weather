@@ -3,6 +3,7 @@ package com.zenkit.weather.data.background
 import android.app.job.JobParameters
 import android.app.job.JobService
 import com.zenkit.weather.WeatherApplication
+import com.zenkit.weather.data.widget.WeatherWidgetUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -27,6 +28,8 @@ class WeatherRefreshJobService : JobService() {
                     repository = container.weatherRepository,
                     cityState = { container.cityPreferences.state.firstOrNull() },
                 ).refreshSelectedCity()
+                // 后台刷新完成（或回退到旧缓存）后顺便同步桌面小组件；未放置小组件时直接返回
+                WeatherWidgetUpdater.refreshWidgets(applicationContext, container)
             } finally {
                 jobFinished(params, false)
             }

@@ -43,6 +43,7 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.zenkit.common.designsystem.ZenKitTheme
 import com.zenkit.weather.data.notification.WeatherNotifier
+import com.zenkit.weather.data.widget.WeatherWidgetUpdater
 import com.zenkit.weather.ui.ProvideWeatherTheme
 import com.zenkit.weather.ui.WeatherViewModel
 import com.zenkit.weather.ui.screen.CityManagerScreen
@@ -50,7 +51,9 @@ import com.zenkit.weather.ui.screen.DailyDetailScreen
 import com.zenkit.weather.ui.screen.SettingsScreen
 import com.zenkit.weather.ui.screen.WeatherScreen
 import com.zenkit.weather.ui.weatherColors
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 private enum class Screen {
     MAIN,
@@ -148,6 +151,16 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
             if (city != null && snapshot != null) {
                 WeatherNotifier.show(context, city.name, snapshot, state.settings)
             }
+        }
+    }
+
+    // 桌面小组件跟随当前城市快照与温度单位更新；未放置小组件时 updateAll 直接返回
+    LaunchedEffect(state.selectedCity?.id, state.snapshot?.fetchedAtMillis, state.settings.temperatureUnit) {
+        val city = state.selectedCity ?: return@LaunchedEffect
+        val snapshot = state.snapshot ?: return@LaunchedEffect
+        val settings = state.settings
+        withContext(Dispatchers.IO) {
+            WeatherWidgetUpdater.updateAll(context, city.name, snapshot, settings)
         }
     }
 

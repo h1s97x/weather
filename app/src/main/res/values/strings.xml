@@ -123,6 +123,13 @@
     <string name="notification_channel_name">常驻天气</string>
     <string name="notification_channel_desc">通知栏常驻显示当前选中城市的天气</string>
 
+    <!-- 桌面小组件 -->
+    <string name="widget_description">显示当前选中城市的温度、天气与今日高低温</string>
+    <string name="widget_loading">正在获取天气…</string>
+    <string name="widget_empty_city">打开应用选择城市</string>
+    <string name="widget_unavailable">暂无天气，点按打开应用</string>
+    <string name="widget_temperature_placeholder">--°</string>
+
     <string name="uv_level_low">低</string>
     <string name="uv_level_moderate">中等</string>
     <string name="uv_level_high">高</string>

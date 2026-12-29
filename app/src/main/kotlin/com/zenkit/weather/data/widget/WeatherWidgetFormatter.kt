@@ -1,0 +1,60 @@
+package com.zenkit.weather.data.widget
+
+import com.zenkit.weather.domain.mapping.UnitFormatter
+import com.zenkit.weather.domain.mapping.WeatherCodeMapper
+import com.zenkit.weather.domain.model.WeatherSettings
+import com.zenkit.weather.domain.model.WeatherSnapshot
+
+/**
+ * 桌面小组件要显示的文案字段（与 RemoteViews 布局中的控件一一对应）。
+ */
+data class WeatherWidgetContent(
+    val cityName: String,
+    val temperature: String,
+    val condition: String,
+    val range: String,
+    val detail: String,
+)
+
+/**
+ * 桌面小组件文案的纯函数部分（不依赖 Android 框架类，便于单元测试）。
+ * 温度与单位跟随用户设置；今日最高 / 最低取快照中的第一条逐日预报，缺失时回退为体感温度。
+ */
+object WeatherWidgetFormatter {
+
+    const val PLACEHOLDER_TEMPERATURE = "--°"
+
+    fun build(
+        cityName: String,
+        snapshot: WeatherSnapshot,
+        settings: WeatherSettings,
+    ): WeatherWidgetContent {
+        val unit = settings.temperatureUnit
+        val current = snapshot.current
+        val today = snapshot.daily.firstOrNull()
+        val feelsLike = "体感 ${UnitFormatter.formatTemperature(current.apparentTemperatureC, unit)}"
+        val range = if (today != null) {
+            val high = UnitFormatter.formatTemperature(today.maxTempC, unit)
+            val low = UnitFormatter.formatTemperature(today.minTempC, unit)
+            "最高 $high / 最低 $low"
+        } else {
+            feelsLike
+        }
+        return WeatherWidgetContent(
+            cityName = cityName,
+            temperature = UnitFormatter.formatTemperature(current.temperatureC, unit),
+            condition = WeatherCodeMapper.describe(current.weatherCode).text,
+            range = range,
+            detail = if (today != null) feelsLike else "",
+        )
+    }
+
+    /** 无城市 / 暂无数据 / 正在加载时的占位内容。 */
+    fun placeholder(cityName: String?, message: String): WeatherWidgetContent = WeatherWidgetContent(
+        cityName = cityName.orEmpty(),
+        temperature = PLACEHOLDER_TEMPERATURE,
+        condition = message,
+        range = "",
+        detail = "",
+    )
+}
