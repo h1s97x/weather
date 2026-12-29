@@ -141,8 +141,13 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
         }
     }
 
-    // 常驻通知内容随当前城市快照与开关同步；关闭开关后立即移除
-    LaunchedEffect(state.settings.ongoingNotification, state.selectedCity?.id, state.snapshot?.fetchedAtMillis) {
+    // 常驻通知内容随当前城市快照、开关与温度单位同步；关闭开关后立即移除
+    LaunchedEffect(
+        state.settings.ongoingNotification,
+        state.settings.temperatureUnit,
+        state.selectedCity?.id,
+        state.snapshot?.fetchedAtMillis,
+    ) {
         if (!state.settings.ongoingNotification) {
             WeatherNotifier.cancel(context)
         } else {
