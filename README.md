@@ -37,6 +37,8 @@ Debug APK 生成在 `app/build/outputs/apk/debug/app-debug.apk`，可用 `adb in
 ./gradlew :app:testDebugUnitTest -PzenkitCommonPath=<zenkit-common 路径>
 ```
 
+真机 / 模拟器验收步骤（通知、小组件、后台刷新、深浅色与无障碍等）见 [docs/manual-verification.md](docs/manual-verification.md)。
+
 ## 权限与隐私
 
 - 网络权限：获取天气、空气质量与城市搜索结果。

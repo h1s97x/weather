@@ -18,6 +18,7 @@ The format is based on Keep a Changelog.
 - Optional ongoing weather notification (off by default): a new settings switch requests `POST_NOTIFICATIONS` on Android 13+, and `WeatherNotifier` keeps a low-importance status notification with the current city temperature, condition, today's high / low and feels-like temperature (formatted by the testable `WeatherNotificationFormatter` with the selected temperature unit); it updates with in-app weather refreshes and is removed immediately when the switch is turned off.
 - Home screen app widget: `WeatherWidgetProvider` (with `goAsync()` and a 9-second timeout) and `WeatherWidgetUpdater` render the selected city temperature, condition, today's high / low and feels-like temperature into a resizable RemoteViews card (`widget_weather.xml`, `weather_widget_info.xml`) that opens the app on tap; it updates with in-app refreshes, JobScheduler background refreshes and the system ~30-minute AppWidget period, with plain text formatted by the testable `WeatherWidgetFormatter`.
 - `TODO.md` with the verified / unverified checklist and backlog.
+- `docs/manual-verification.md` with numbered on-device / emulator acceptance steps for the ongoing notification, home screen widget, background refresh and boot restore, error and stale-cache states, location permission, online search, light / dark visual review, motion and haptics, and accessibility.
 
 ### Changed
 

@@ -5,11 +5,14 @@
 ## 验证环境
 
 - 模拟器：`CnbPocket_API36`（`emulator-5554`，1080×2400 / density 420，Android API 36）
-- 构建：`./gradlew :app:testDebugUnitTest :app:assembleDebug -PzenkitCommonPath=F:/code/h1s97x/zenkit-common --offline`
+- 构建：`./gradlew :app:testDebugUnitTest :app:assembleDebug -PzenkitCommonPath=F:/code/h1s97x/zenkit-common`（不加 `--offline`，以免共享库或新依赖无法解析）
+- 真机 / 模拟器验收步骤：见 [docs/manual-verification.md](docs/manual-verification.md)（常驻通知、桌面小组件、后台刷新与开机恢复、错误态与缓存回退、定位授权、在线搜索、深浅色视觉复核、动效与触感、适配与无障碍、ColorOS 17 真机）
 
-## 未验清单（截至 2026-12-29）
+## 未验清单（截至 2026-12-30）
 
-> 本轮复核在共享主模拟器上进行到一半时，前台被其他会话切到相册并出现输入分发超时 ANR，之后未能继续，故浅色主页已复核，深色与子页面复核仍未完成。
+> 以下「需人工 / 真机」项与通知 / 小组件 / 后台刷新等上机项已按操作顺序整理到 [docs/manual-verification.md](docs/manual-verification.md)，逐条照做并勾选即可。
+>
+> 2026-12-29 复核在共享主模拟器上进行到一半时，前台被其他会话切到相册并出现输入分发超时 ANR，之后未能继续，故浅色主页已复核，深色与子页面复核仍未完成。
 
 ### 界面截图（静态帧，浅色模式）
 
@@ -47,6 +50,10 @@
 - [ ] 系统字体放大 / 小屏 / 横屏 / 折叠屏布局
 - [ ] TalkBack 实际朗读（本轮只补齐了语义标注与代码检查）
 - [ ] 真机 ColorOS 17 上的字体、动效与整机观感
+- [ ] 常驻通知：Android 13+ 权限允许 / 拒绝流程、℉ 切换后刷新、关闭开关即移除（见 `docs/manual-verification.md` 第 1 节）
+- [ ] 桌面小组件：添加 / 空态占位 / 点按回首页 / 缩放 / 随刷新更新（见第 2 节）
+- [ ] 后台刷新与开机恢复：`dumpsys jobscheduler` 中存在 job `32327`、手动触发、重启恢复、无城市跳过（见第 3 节）
+- [ ] 深浅色视觉复核中夜间 / 深色模式页脚可读性（见第 7 节第 5 步）
 
 ### 待排查问题
 
@@ -57,7 +64,7 @@
 - 天气预警、分钟级降水、天气地图（雷达 / 台风 / 晚霞）：未做。v2 范围之外，且现有 Open-Meteo 免费接口不提供预警与雷达 / 台风瓦片，缺可用免费数据源与地图 UI。
 - 潮汐指数：未做。需要潮汐站数据，暂无免费无 Key 数据源，生活指数规则无法本地推算。
 - 多数据源切换：未做。目前只有 Open-Meteo 一个免 Key 数据源；2026-12-29 实测其 `models` 参数可免 Key 取数，但单一模型字段不全（`ecmwf_ifs025` 缺能见度与紫外线，`cma_grapes_global` 只有逐小时、无逐日与降水概率），接入第二家（如 met.no）需新增整套解析与缺项降级策略，并与现有缓存 / 空气质量合并逻辑耦合，暂缓。
-- 英文及其他语言资源：未做。`values/strings.xml` 只覆盖界面文案，领域层文案（WeatherCodeMapper / ChinaAqi / LifeIndex / TimeLabels / WindFormatter / WeatherErrors / WeatherViewModel 等）与 158 个单测断言均为中文硬编码，需先抽象文案提供者并资源化领域层，再补 `values-en`，属于跨层改造。
+- 英文及其他语言资源：未做。`values/strings.xml` 只覆盖界面文案，领域层文案（WeatherCodeMapper / ChinaAqi / LifeIndex / TimeLabels / WindFormatter / WeatherErrors / WeatherViewModel 等）与 188 个单测断言均为中文硬编码，需先抽象文案提供者并资源化领域层，再补 `values-en`，属于跨层改造。
 
 ## 已完成的纯代码待办（2026-12-29）
 
@@ -66,3 +73,15 @@
 - [x] 常驻通知：设置页新增「通知」分组开关（默认关闭），Android 13+ 开关时申请 `POST_NOTIFICATIONS`，通知栏低优先级常驻显示当前城市温度 / 天气 / 今日高低温 / 体感，随应用内刷新更新、关闭即移除；文案由 `WeatherNotificationFormatter` 生成并有单测覆盖。
 - [x] 桌面小组件：`WeatherWidgetProvider` + `WeatherWidgetUpdater` 把当前选中城市的温度 / 天气 / 今日高低温 / 体感写入 RemoteViews（`res/layout/widget_weather.xml`、`res/xml/weather_widget_info.xml`），支持缩放、点按回首页，随应用内刷新、JobScheduler 后台刷新与系统约 30 分钟周期更新；文案由 `WeatherWidgetFormatter` 生成并有单测覆盖。
 - 说明：以上策略性逻辑已由单测覆盖，但常驻通知的权限弹窗、通知栏展示与点击回首页，桌面小组件的桌面宿主渲染 / 缩放 / 点击跳转，以及真实排期触发与开机恢复仍需上机验证。
+
+## 已完成的纯代码待办（2026-12-30 夜间轮次）
+
+- [x] 天气解析容忍空值条目：Open-Meteo 逐小时 / 逐日条目缺必填字段或为 `null` 时跳过该条而不是整份解析失败，`current` 可选字段为 `null` 时回退默认值（`239d8f4`，`OpenMeteoParsersTest` / `WeatherSnapshotJsonTest` 覆盖）。
+- [x] `Retry-After` 极大值溢出修复：超大数值（如 `Long.MAX_VALUE`）封顶到最大退避而不回绕成负数，零或负值不等待（`82f02da`，`RetryingHttpTransportTest` 覆盖）。
+- [x] 夜间浅色天空色板与全部深色天空色板提高页脚不透明度，保证渐变末端「数据来源」可读；新增 `SkyThemeTest`、`WeatherThemeTest` 守护天空与卡片文字对比度（`cae90f7`）。
+- [x] 城市选择归一化空集合保护：`CitySelectionOps.normalize` 在可用城市集合为空时原样返回，默认城市不可用时回退到排序后的首个有效城市（`78c7186`，`CitySelectionTest` 覆盖）。
+- [x] 单测体检：新增 `RoomWeatherCacheStoreTest`（6 项：空缓存、往返与覆盖、按城市删除、损坏 JSON 视为无缓存、DAO 异常与取消透传），补齐 JSON 畸形条目、非对象空气质量与生活指数阈值边界用例；单测总数 188，全部通过。
+
+## 已完成的文档待办
+
+- [x] 真机 / 模拟器验收步骤：新增 [docs/manual-verification.md](docs/manual-verification.md)，按操作顺序覆盖常驻通知、桌面小组件、后台刷新与开机恢复、错误态与缓存回退、定位授权、在线搜索、深浅色视觉复核、动效与触感、适配与无障碍、ColorOS 17 真机与已知 ANR 复核。
