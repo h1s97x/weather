@@ -30,6 +30,7 @@ The format is based on Keep a Changelog.
 
 - Open-Meteo parsing now tolerates `null` entries: hourly / daily rows missing a required field are skipped instead of failing the whole snapshot, and `null` optional fields in `current` fall back to safe defaults (apparent temperature falls back to temperature).
 - `Retry-After` delay calculation no longer overflows for huge values (for example `Long.MAX_VALUE`): it caps at the configured max delay instead of wrapping negative and sleeping 0 ms; zero or negative values sleep nothing.
+- Footer text on night-blue light sky palettes and every dark sky palette now uses higher opacity, keeping the attribution footer readable against the bottom gradient; theme unit tests guard sky and card text contrast in both modes.
 - Hourly "现在" tile now uses the live current condition glyph and day/night flag, no longer showing a night icon before sunrise when the current condition is daytime.
 - AQI number color on light cards is darkened by luminance via `ColorContrast`, and the level badge automatically picks dark or white text.
 - City card gradient ends in a deeper blend of the palette mid tone with a bottom scrim, keeping white info text readable on light daytime palettes.

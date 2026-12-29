@@ -58,7 +58,7 @@ object SkyThemes {
         val onSky = Color.White
         val onSkyMuted = Color.White.copy(alpha = 0.82f)
         val lightFooter = Color(0xFF3E4C63)
-        val darkFooter = Color.White.copy(alpha = 0.72f)
+        val darkFooter = Color.White.copy(alpha = 0.88f)
         return when (mood) {
             SkyMood.CLEAR_DAY -> SkyPalette(
                 top = Color(0xFF2F7FE0), mid = Color(0xFF5FA5F0), bottom = Color(0xFFD6E8FB),
@@ -116,7 +116,7 @@ object SkyThemes {
     private fun darkPaletteFor(mood: SkyMood): SkyPalette {
         val onSky = Color.White
         val onSkyMuted = Color.White.copy(alpha = 0.76f)
-        val footer = Color.White.copy(alpha = 0.62f)
+        val footer = Color.White.copy(alpha = 0.72f)
         return when (mood) {
             SkyMood.CLEAR_DAY -> SkyPalette(
                 top = Color(0xFF081A38), mid = Color(0xFF123163), bottom = Color(0xFF1B4078),
