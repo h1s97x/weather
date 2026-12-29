@@ -92,6 +92,30 @@ class CitySelectionOpsTest {
     }
 
     @Test
+    fun `normalize keeps selection unchanged when no valid ids are provided`() {
+        val original = CitySelection(listOf("beijing", "shanghai"), "shanghai")
+        assertEquals(original, CitySelectionOps.normalize(original, emptySet()))
+        assertEquals(CitySelection(emptyList(), ""), CitySelectionOps.normalize(CitySelection(emptyList(), ""), emptySet()))
+    }
+
+    @Test
+    fun `normalize falls back to sorted valid id when defaults are unavailable`() {
+        val normalized = CitySelectionOps.normalize(
+            CitySelection(listOf("stale"), "stale"),
+            setOf("zurich", "athens", "geo:1"),
+        )
+        assertEquals(listOf("athens"), normalized.savedCityIds)
+        assertEquals("athens", normalized.selectedCityId)
+
+        val onlyCustom = CitySelectionOps.normalize(
+            CitySelection(emptyList(), ""),
+            setOf("geo:1"),
+        )
+        assertEquals(listOf("geo:1"), onlyCustom.savedCityIds)
+        assertEquals("geo:1", onlyCustom.selectedCityId)
+    }
+
+    @Test
     fun `codec round trips ids and handles blank values`() {
         assertEquals("beijing,shanghai,guangzhou", CitySelectionCodec.encodeIds(listOf("beijing", "shanghai", "guangzhou")))
         assertEquals(listOf("beijing", "shanghai"), CitySelectionCodec.decodeIds(" beijing , shanghai ,, beijing "))

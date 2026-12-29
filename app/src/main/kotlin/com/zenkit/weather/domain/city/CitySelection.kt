@@ -18,8 +18,9 @@ data class CitySelection(
  */
 object CitySelectionOps {
 
-    /** 过滤掉已不在内置列表中的城市，并保证至少有一个城市且选中项合法。 */
+    /** 过滤掉已不在内置列表中的城市，并保证至少有一个城市且选中项合法；没有任何可用城市时原样返回。 */
     fun normalize(selection: CitySelection, validIds: Set<String>): CitySelection {
+        if (validIds.isEmpty()) return selection
         val ids = selection.savedCityIds
             .filter { it in validIds }
             .distinct()

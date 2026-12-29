@@ -91,5 +91,41 @@ class WeatherSnapshotJsonTest {
     fun `invalid json throws weather data exception`() {
         assertFailsWith<WeatherDataException> { WeatherSnapshotJson.decode("not-json") }
         assertFailsWith<WeatherDataException> { WeatherSnapshotJson.decode("{}") }
+        assertFailsWith<WeatherDataException> { WeatherSnapshotJson.decode("{") }
+        assertFailsWith<WeatherDataException> { WeatherSnapshotJson.decode("null") }
+    }
+
+    @Test
+    fun `malformed nested entries throw weather data exception`() {
+        val encoded = WeatherSnapshotJson.encode(TestFixtures.sampleSnapshot())
+
+        val missingHourlyTime = org.json.JSONObject(encoded).apply {
+            getJSONArray("hourly").getJSONObject(0).remove("time")
+        }
+        assertFailsWith<WeatherDataException> { WeatherSnapshotJson.decode(missingHourlyTime.toString()) }
+
+        val nullDailyDate = org.json.JSONObject(encoded).apply {
+            getJSONArray("daily").getJSONObject(0).put("date", org.json.JSONObject.NULL)
+        }
+        assertFailsWith<WeatherDataException> { WeatherSnapshotJson.decode(nullDailyDate.toString()) }
+
+        val nonObjectDailyEntry = org.json.JSONObject(encoded).apply {
+            getJSONArray("daily").put("oops")
+        }
+        assertFailsWith<WeatherDataException> { WeatherSnapshotJson.decode(nonObjectDailyEntry.toString()) }
+
+        val missingTimezone = org.json.JSONObject(encoded).apply { remove("timezone") }
+        assertFailsWith<WeatherDataException> { WeatherSnapshotJson.decode(missingTimezone.toString()) }
+    }
+
+    @Test
+    fun `non object air quality is ignored instead of failing decode`() {
+        val withBrokenAirQuality = org.json.JSONObject(WeatherSnapshotJson.encode(TestFixtures.sampleSnapshot()))
+            .put("airQuality", "broken")
+
+        val decoded = WeatherSnapshotJson.decode(withBrokenAirQuality.toString())
+
+        assertEquals(TestFixtures.sampleSnapshot(), decoded)
+        assertNull(decoded.airQuality)
     }
 }
