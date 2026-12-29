@@ -61,6 +61,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -578,15 +579,17 @@ private fun CityCard(
     }
 
     val shape = RoundedCornerShape(24.dp)
+    // 卡片底部不使用天空最浅的末端色：向中段色收一点，再用底部压暗，保证白色信息文字在浅色天空下也清晰
+    val gradientBottom = remember(palette) { lerp(palette.mid, palette.bottom, 0.35f) }
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(142.dp)
             .shadow(8.dp, shape, ambientColor = colors.cardShadow, spotColor = colors.cardShadow)
             .clip(shape)
-            .background(Brush.verticalGradient(listOf(palette.top, palette.mid, palette.bottom)))
+            .background(Brush.verticalGradient(listOf(palette.top, palette.mid, gradientBottom)))
             .border(1.dp, Color.White.copy(alpha = 0.18f), shape)
-            .bouncyClickable(enabled = !editing, pressedScale = 0.975f, onClick = onClick),
+            .bouncyClickable(enabled = !editing, pressedScale = 0.96f, onClick = onClick),
     ) {
         // 右上角柔光
         Canvas(modifier = Modifier.matchParentSize()) {
@@ -605,6 +608,16 @@ private fun CityCard(
                 center = c,
             )
         }
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .background(
+                    Brush.verticalGradient(
+                        0.45f to Color.Transparent,
+                        1f to Color.Black.copy(alpha = if (dark) 0.26f else 0.22f),
+                    ),
+                ),
+        )
         Column(
             modifier = Modifier
                 .fillMaxSize()

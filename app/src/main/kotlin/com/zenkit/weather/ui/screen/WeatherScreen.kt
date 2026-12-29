@@ -101,6 +101,7 @@ import com.zenkit.weather.domain.weather.HourlyStripItem
 import com.zenkit.weather.domain.weather.SunCycle
 import com.zenkit.weather.domain.weather.SunCycleCalculator
 import com.zenkit.weather.domain.weather.WeatherSlices
+import com.zenkit.weather.ui.ColorContrast
 import com.zenkit.weather.ui.SkyMood
 import com.zenkit.weather.ui.SkyPalette
 import com.zenkit.weather.ui.SkyThemes
@@ -571,7 +572,7 @@ private fun LifeCard(items: List<LifeIndex>) {
                         .background(colors.innerTile)
                         .padding(12.dp),
                 ) {
-                    LifeIllustration(kind = item.kind, modifier = Modifier.size(46.dp))
+                    LifeIllustration(kind = item.kind, modifier = Modifier.size(46.dp), dark = colors.isDark)
                     Spacer(Modifier.height(8.dp))
                     Text(text = item.kind.title, fontSize = 12.sp, color = colors.cardMuted)
                     Spacer(Modifier.height(1.dp))
@@ -626,8 +627,13 @@ private fun HourlyCard(snapshot: WeatherSnapshot, tempUnit: TemperatureUnit, tod
                 when (item) {
                     is HourlyStripItem.Hour -> {
                         val hour = item.point
-                        val condition = remember(hour.weatherCode) { WeatherCodeMapper.describe(hour.weatherCode) }
                         val isNow = TimeLabels.hourLabel(hour.time, snapshot.current.time) == "现在"
+                        // “现在”格使用实时观测的天气现象与昼夜，避免整点早于日出/日落时与当前天气图标不一致
+                        val condition = remember(hour.weatherCode, isNow, snapshot.current.weatherCode) {
+                            WeatherCodeMapper.describe(
+                                if (isNow) snapshot.current.weatherCode else hour.weatherCode,
+                            )
+                        }
                         Column(
                             modifier = Modifier
                                 .width(54.dp)
@@ -645,7 +651,7 @@ private fun HourlyCard(snapshot: WeatherSnapshot, tempUnit: TemperatureUnit, tod
                             )
                             WeatherGlyph(
                                 icon = condition.icon,
-                                isDay = hour.isDay,
+                                isDay = if (isNow) snapshot.current.isDay else hour.isDay,
                                 modifier = Modifier.size(30.dp),
                             )
                             Text(
@@ -1035,12 +1041,12 @@ private fun AqiCard(air: AirQualityData?, aqi: AqiInfo?) {
         }
         val levelColor = Color(aqi.colorArgb)
         // 亮黄 / 亮绿直接当文字在浅色卡片上对比度不足：浅色模式压暗一档，徽章文字按底色亮度自动选黑白
-        val numberColor = if (!colors.isDark && levelColor.luminance() > 0.30f) {
-            lerp(levelColor, Color.Black, 0.32f)
+        val numberColor = if (!colors.isDark && ColorContrast.shouldDarkenOnLightCard(aqi.colorArgb)) {
+            Color(ColorContrast.darken(aqi.colorArgb, 0.32f))
         } else {
             levelColor
         }
-        val badgeContent = if (levelColor.luminance() > 0.20f) Color(0xFF1D1D1D) else Color.White
+        val badgeContent = Color(ColorContrast.foregroundOn(aqi.colorArgb))
         Row(verticalAlignment = Alignment.CenterVertically) {
             AnimatedValueText(
                 text = aqi.aqi.toString(),

@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import com.zenkit.weather.domain.life.LifeIndexKind
 
@@ -22,13 +23,14 @@ import com.zenkit.weather.domain.life.LifeIndexKind
 fun LifeIllustration(
     kind: LifeIndexKind,
     modifier: Modifier = Modifier.size(48.dp),
+    dark: Boolean = false,
 ) {
     Canvas(modifier = modifier) {
         val unit = size.minDimension / 100f
         val ox = (size.width - unit * 100f) / 2f
         val oy = (size.height - unit * 100f) / 2f
         fun p(x: Float, y: Float) = Offset(ox + x * unit, oy + y * unit)
-        val painter = LifePainter(unit, ::p)
+        val painter = LifePainter(unit, ::p, dark)
         with(painter) { draw(kind) }
     }
 }
@@ -36,7 +38,12 @@ fun LifeIllustration(
 private class LifePainter(
     private val u: Float,
     private val p: (Float, Float) -> Offset,
+    private val dark: Boolean,
 ) {
+    // 深色模式下把浅色圆形底板压暗，避免在深色卡片上显得刺眼
+    private fun backdrop(color: Color): Color =
+        if (dark) lerp(color, Color(0xFF262C36), 0.6f) else color
+
     fun DrawScope.draw(kind: LifeIndexKind) {
         when (kind) {
             LifeIndexKind.DRESSING -> drawDressing()
@@ -50,7 +57,7 @@ private class LifePainter(
     }
 
     private fun DrawScope.drawDressing() {
-        drawCircle(Color(0xFFFFE7CC), 46f * u, p(50f, 52f))
+        drawCircle(backdrop(Color(0xFFFFE7CC)), 46f * u, p(50f, 52f))
         val coat = Color(0xFFF08A3C)
         val path = Path().apply {
             moveTo(p(34f, 26f).x, p(34f, 26f).y)
@@ -77,7 +84,7 @@ private class LifePainter(
     }
 
     private fun DrawScope.drawSunscreen() {
-        drawCircle(Color(0xFFFFF3D6), 46f * u, p(50f, 52f))
+        drawCircle(backdrop(Color(0xFFFFF3D6)), 46f * u, p(50f, 52f))
         val sun = Color(0xFFFFB300)
         drawCircle(sun, 17f * u, p(38f, 38f))
         for (i in 0 until 8) {
@@ -99,7 +106,7 @@ private class LifePainter(
     }
 
     private fun DrawScope.drawCold() {
-        drawCircle(Color(0xFFE3F0FB), 46f * u, p(50f, 52f))
+        drawCircle(backdrop(Color(0xFFE3F0FB)), 46f * u, p(50f, 52f))
         val red = Color(0xFFE5534B)
         drawRoundRect(Color.White, topLeft = p(40f, 18f), size = Size(20f * u, 56f * u), cornerRadius = CornerRadius(10f * u, 10f * u))
         drawRoundRect(Color(0xFFD5DEE8), topLeft = p(40f, 18f), size = Size(20f * u, 56f * u), cornerRadius = CornerRadius(10f * u, 10f * u), style = Stroke(3.2f * u))
@@ -111,7 +118,7 @@ private class LifePainter(
     }
 
     private fun DrawScope.drawCarWash() {
-        drawCircle(Color(0xFFE4F1F8), 46f * u, p(50f, 52f))
+        drawCircle(backdrop(Color(0xFFE4F1F8)), 46f * u, p(50f, 52f))
         val blue = Color(0xFF4A90E2)
         drawRoundRect(blue, topLeft = p(18f, 52f), size = Size(64f * u, 22f * u), cornerRadius = CornerRadius(8f * u, 8f * u))
         drawRoundRect(Color(0xFF2F6FBF), topLeft = p(30f, 40f), size = Size(38f * u, 16f * u), cornerRadius = CornerRadius(8f * u, 8f * u))
@@ -125,7 +132,7 @@ private class LifePainter(
     }
 
     private fun DrawScope.drawSport() {
-        drawCircle(Color(0xFFE6F4E6), 46f * u, p(50f, 52f))
+        drawCircle(backdrop(Color(0xFFE6F4E6)), 46f * u, p(50f, 52f))
         val green = Color(0xFF43A047)
         drawLine(green, p(30f, 52f), p(70f, 52f), 8f * u, StrokeCap.Round)
         drawRoundRect(Color(0xFF2E7D32), topLeft = p(20f, 34f), size = Size(12f * u, 36f * u), cornerRadius = CornerRadius(5f * u, 5f * u))
@@ -135,7 +142,7 @@ private class LifePainter(
     }
 
     private fun DrawScope.drawFishing() {
-        drawCircle(Color(0xFFE3F1FB), 46f * u, p(50f, 52f))
+        drawCircle(backdrop(Color(0xFFE3F1FB)), 46f * u, p(50f, 52f))
         val blue = Color(0xFF3D8FE0)
         drawOval(blue, topLeft = p(22f, 38f), size = Size(46f * u, 28f * u))
         val tail = Path().apply {
@@ -151,7 +158,7 @@ private class LifePainter(
     }
 
     private fun DrawScope.drawAllergy() {
-        drawCircle(Color(0xFFFCE9F1), 46f * u, p(50f, 52f))
+        drawCircle(backdrop(Color(0xFFFCE9F1)), 46f * u, p(50f, 52f))
         val pink = Color(0xFFEC6FA3)
         val center = p(50f, 44f)
         for (i in 0 until 5) {
