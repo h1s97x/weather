@@ -14,6 +14,7 @@ The format is based on Keep a Changelog.
 - Page transitions between home and city manager / settings / daily detail (home scales down and dims behind sliding subpages), system bar icon appearance adapted per page and dark mode, edge-to-edge layout.
 - `ColorContrastTest` covering WCAG luminance / contrast, channel darkening and automatic foreground selection for all six AQI level colors.
 - HTTP retry with exponential backoff (`RetryingHttpTransport`): retries 429 / 5xx responses and IO failures, honors the `Retry-After` header (capped), fails fast on other 4xx responses, and is wired into the shared transport in `AppContainer`; unit tests cover backoff delays, rate limiting, non-retryable errors and cancellation.
+- Periodic background cache refresh built on system `JobScheduler` (no extra dependency): `WeatherRefreshJobService`, `WeatherRefreshScheduler` and the testable `WeatherBackgroundRefresh` logic force-refresh the selected city's cached weather about once an hour when a network is available, survive reboots (`RECEIVE_BOOT_COMPLETED`, `setPersisted(true)`) and skip when no city is selected.
 - `TODO.md` with the verified / unverified checklist and backlog.
 
 ### Changed

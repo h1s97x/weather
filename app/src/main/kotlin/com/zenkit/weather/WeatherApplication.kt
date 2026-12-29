@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import androidx.room.Room
 import com.zenkit.weather.data.OpenMeteoWeatherRepository
+import com.zenkit.weather.data.background.WeatherRefreshScheduler
 import com.zenkit.weather.data.WeatherCacheStore
 import com.zenkit.weather.data.WeatherRepository
 import com.zenkit.weather.data.local.CityPreferences
@@ -66,4 +67,9 @@ class AppContainer(context: Context) {
 
 class WeatherApplication : Application() {
     val container: AppContainer by lazy { AppContainer(this) }
+
+    override fun onCreate() {
+        super.onCreate()
+        WeatherRefreshScheduler.schedule(this)
+    }
 }
