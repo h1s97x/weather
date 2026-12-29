@@ -20,6 +20,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,6 +34,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -170,6 +172,10 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
 
         val enter = slideInHorizontally(tween(340, easing = FastOutSlowInEasing)) { it / 3 } + fadeIn(tween(240))
         val exit = slideOutHorizontally(tween(300, easing = LinearOutSlowInEasing)) { it / 3 } + fadeOut(tween(200))
+        // 子页面整屏消费空白处点按，避免点穿透到栈底仍在组合中的主页按钮
+        val subpageModifier = Modifier
+            .fillMaxSize()
+            .pointerInput(Unit) { detectTapGestures { } }
 
         AnimatedVisibility(
             visible = screen == Screen.CITIES,
@@ -177,22 +183,24 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
             exit = exit,
             modifier = Modifier.fillMaxSize(),
         ) {
-            CityManagerScreen(
-                state = state,
-                onSelect = { cityId ->
-                    viewModel.selectCity(cityId)
-                    closeCities()
-                },
-                onAddAndSelect = { city ->
-                    viewModel.addAndSelectCity(city)
-                    closeCities()
-                },
-                onRemove = viewModel::removeCity,
-                onPin = viewModel::pinCity,
-                onSearchQueryChange = viewModel::onSearchQueryChange,
-                onClearSearch = viewModel::clearSearch,
-                onBack = { closeCities() },
-            )
+            Box(modifier = subpageModifier) {
+                CityManagerScreen(
+                    state = state,
+                    onSelect = { cityId ->
+                        viewModel.selectCity(cityId)
+                        closeCities()
+                    },
+                    onAddAndSelect = { city ->
+                        viewModel.addAndSelectCity(city)
+                        closeCities()
+                    },
+                    onRemove = viewModel::removeCity,
+                    onPin = viewModel::pinCity,
+                    onSearchQueryChange = viewModel::onSearchQueryChange,
+                    onClearSearch = viewModel::clearSearch,
+                    onBack = { closeCities() },
+                )
+            }
         }
 
         AnimatedVisibility(
@@ -201,14 +209,16 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
             exit = exit,
             modifier = Modifier.fillMaxSize(),
         ) {
-            SettingsScreen(
-                state = state,
-                onTemperatureUnitChange = viewModel::setTemperatureUnit,
-                onWindUnitChange = viewModel::setWindUnit,
-                onVisibilityUnitChange = viewModel::setVisibilityUnit,
-                onUseCurrentLocation = requestLocation,
-                onBack = { screen = Screen.MAIN },
-            )
+            Box(modifier = subpageModifier) {
+                SettingsScreen(
+                    state = state,
+                    onTemperatureUnitChange = viewModel::setTemperatureUnit,
+                    onWindUnitChange = viewModel::setWindUnit,
+                    onVisibilityUnitChange = viewModel::setVisibilityUnit,
+                    onUseCurrentLocation = requestLocation,
+                    onBack = { screen = Screen.MAIN },
+                )
+            }
         }
 
         AnimatedVisibility(
@@ -217,11 +227,13 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
             exit = exit,
             modifier = Modifier.fillMaxSize(),
         ) {
-            DailyDetailScreen(
-                snapshot = state.snapshot,
-                settings = state.settings,
-                onBack = { screen = Screen.MAIN },
-            )
+            Box(modifier = subpageModifier) {
+                DailyDetailScreen(
+                    snapshot = state.snapshot,
+                    settings = state.settings,
+                    onBack = { screen = Screen.MAIN },
+                )
+            }
         }
     }
 
