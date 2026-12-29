@@ -66,6 +66,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -181,11 +182,13 @@ fun CityManagerScreen(
                     },
                     trailingIcon = {
                         if (query.isNotEmpty()) {
+                            val clearLabel = stringResource(R.string.cities_clear_search_desc)
                             Box(
                                 modifier = Modifier
                                     .size(40.dp)
                                     .clip(CircleShape)
-                                    .clickable(onClick = onClearSearch),
+                                    .semantics { contentDescription = clearLabel }
+                                    .clickable(role = Role.Button, onClick = onClearSearch),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
@@ -394,6 +397,7 @@ fun CityManagerScreen(
                     .clickable(
                         interactionSource = fabInteraction,
                         indication = LocalIndication.current,
+                        role = Role.Button,
                     ) {
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         editing = false
@@ -432,6 +436,7 @@ private fun EditToggle(editing: Boolean, onToggle: () -> Unit) {
             .clickable(
                 interactionSource = interaction,
                 indication = LocalIndication.current,
+                role = Role.Button,
             ) {
                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onToggle()

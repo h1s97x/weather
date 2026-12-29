@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -38,6 +39,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -69,11 +72,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -282,6 +286,7 @@ private fun HeaderRow(
     val interaction = remember { MutableInteractionSource() }
     val scale = rememberPressScale(interaction, pressedScale = 0.88f)
     val cityName = state.selectedCity?.name ?: stringResource(R.string.app_name)
+    val moreLabel = stringResource(R.string.action_more)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -319,26 +324,36 @@ private fun HeaderRow(
             }
         }
         Box {
+            // 触控目标 48dp，内部圆形玻璃底 42dp
             Box(
                 modifier = Modifier
-                    .size(42.dp)
+                    .size(48.dp)
                     .graphicsLayer {
                         scaleX = scale
                         scaleY = scale
                     }
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = if (colors.isDark) 0.12f else 0.20f))
-                    .border(1.dp, Color.White.copy(alpha = 0.26f), CircleShape)
+                    .semantics { contentDescription = moreLabel }
                     .clickable(
                         interactionSource = interaction,
                         indication = LocalIndication.current,
+                        role = Role.Button,
                     ) {
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         menuOpen = true
                     },
                 contentAlignment = Alignment.Center,
             ) {
-                MoreDots(color = palette.onSky)
+                Box(
+                    modifier = Modifier
+                        .size(42.dp)
+                        .clip(CircleShape)
+                        .background(Color.White.copy(alpha = if (colors.isDark) 0.12f else 0.20f))
+                        .border(1.dp, Color.White.copy(alpha = 0.26f), CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    MoreDots(color = palette.onSky)
+                }
             }
             DropdownMenu(
                 expanded = menuOpen,
@@ -788,7 +803,7 @@ private fun DailyCard(
                 onList = { lineView = false },
             )
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(4.dp))
         AnimatedContent(
             targetState = lineView,
             transitionSpec = {
@@ -859,27 +874,39 @@ private fun ViewToggle(
         animationSpec = spring(dampingRatio = 0.72f, stiffness = 520f),
         label = "toggleThumb",
     )
+    // 视觉胶囊保持紧凑（32dp），外层 48dp 作为最小触控目标；文字放在可选中层上，读屏可获知“已选中”
     Box(
         modifier = Modifier
-            .clip(ZenKitShapes.Pill)
-            .background(colors.innerTile)
-            .padding(3.dp),
+            .height(48.dp)
+            .selectableGroup(),
+        contentAlignment = Alignment.Center,
     ) {
         Box(
             modifier = Modifier
-                .offset(x = thumbOffset)
-                .width(segmentWidth)
-                .height(26.dp)
-                .shadow(
-                    elevation = 2.dp,
-                    shape = ZenKitShapes.Pill,
-                    ambientColor = colors.accent.copy(alpha = 0.30f),
-                    spotColor = colors.accent.copy(alpha = 0.30f),
-                )
                 .clip(ZenKitShapes.Pill)
-                .background(colors.accent),
-        )
-        Row {
+                .background(colors.innerTile)
+                .padding(3.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .offset(x = thumbOffset)
+                    .width(segmentWidth)
+                    .height(26.dp)
+                    .shadow(
+                        elevation = 2.dp,
+                        shape = ZenKitShapes.Pill,
+                        ambientColor = colors.accent.copy(alpha = 0.30f),
+                        spotColor = colors.accent.copy(alpha = 0.30f),
+                    )
+                    .clip(ZenKitShapes.Pill)
+                    .background(colors.accent),
+            )
+        }
+        Row(
+            modifier = Modifier
+                .matchParentSize()
+                .padding(horizontal = 3.dp),
+        ) {
             listOf(lineLabel to true, listLabel to false).forEach { (label, isLine) ->
                 val selected = lineSelected == isLine
                 val textColor by animateColorAsState(
@@ -889,18 +916,20 @@ private fun ViewToggle(
                 )
                 Box(
                     modifier = Modifier
-                        .width(segmentWidth)
-                        .height(26.dp)
-                        .clip(ZenKitShapes.Pill)
-                        .clickable(
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .selectable(
+                            selected = selected,
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
-                        ) {
-                            if (!selected) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                if (isLine) onLine() else onList()
-                            }
-                        },
+                            role = Role.Tab,
+                            onClick = {
+                                if (!selected) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    if (isLine) onLine() else onList()
+                                }
+                            },
+                        ),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(

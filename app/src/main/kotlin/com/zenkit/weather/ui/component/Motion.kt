@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -67,6 +68,7 @@ fun Modifier.bouncyClickable(
     enabled: Boolean = true,
     pressedScale: Float = 0.96f,
     haptic: HapticFeedbackType? = HapticFeedbackType.TextHandleMove,
+    role: Role? = Role.Button,
     onClick: () -> Unit,
 ): Modifier {
     val interactionSource = remember { MutableInteractionSource() }
@@ -81,6 +83,7 @@ fun Modifier.bouncyClickable(
             interactionSource = interactionSource,
             indication = LocalIndication.current,
             enabled = enabled,
+            role = role,
         ) {
             if (haptic != null) haptics.performHapticFeedback(haptic)
             onClick()

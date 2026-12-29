@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -62,30 +63,39 @@ fun WeatherTopBar(
             .padding(top = 6.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        // 触控目标 48dp，内部圆形玻璃底 40dp
         androidx.compose.foundation.layout.Box(
             modifier = Modifier
-                .size(40.dp)
+                .size(48.dp)
                 .graphicsLayer {
                     scaleX = scale
                     scaleY = scale
                 }
-                .shadow(4.dp, CircleShape, ambientColor = colors.cardShadow, spotColor = colors.cardShadow)
                 .clip(CircleShape)
-                .background(colors.cardElevated)
-                .border(1.dp, colors.cardBorderElevated, CircleShape)
                 .semantics { contentDescription = backLabel }
                 .clickable(
                     interactionSource = interaction,
                     indication = androidx.compose.foundation.LocalIndication.current,
+                    role = Role.Button,
                 ) {
                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                     onBack()
                 },
             contentAlignment = Alignment.Center,
         ) {
-            BackChevron(color = colors.cardText)
+            androidx.compose.foundation.layout.Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .shadow(4.dp, CircleShape, ambientColor = colors.cardShadow, spotColor = colors.cardShadow)
+                    .clip(CircleShape)
+                    .background(colors.cardElevated)
+                    .border(1.dp, colors.cardBorderElevated, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                BackChevron(color = colors.cardText)
+            }
         }
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(8.dp))
         Text(
             text = title,
             modifier = Modifier.weight(1f),

@@ -5,7 +5,6 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,6 +21,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
@@ -35,6 +37,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -289,7 +292,7 @@ private fun OptionRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 7.dp),
+            .padding(vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -299,27 +302,39 @@ private fun OptionRow(
             fontWeight = FontWeight.Medium,
             color = colors.cardText,
         )
+        // 视觉胶囊保持紧凑（36dp），外层 48dp 作为最小触控目标；选项文字位于可选中层，读屏可读出单选状态
         Box(
             modifier = Modifier
-                .clip(ZenKitShapes.Pill)
-                .background(colors.innerTile)
-                .padding(3.dp),
+                .height(48.dp)
+                .selectableGroup(),
+            contentAlignment = Alignment.Center,
         ) {
             Box(
                 modifier = Modifier
-                    .offset(x = thumbOffset)
-                    .width(segmentWidth)
-                    .height(30.dp)
-                    .shadow(
-                        elevation = 2.dp,
-                        shape = ZenKitShapes.Pill,
-                        ambientColor = colors.accent.copy(alpha = 0.30f),
-                        spotColor = colors.accent.copy(alpha = 0.30f),
-                    )
                     .clip(ZenKitShapes.Pill)
-                    .background(colors.accent),
-            )
-            Row {
+                    .background(colors.innerTile)
+                    .padding(3.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .offset(x = thumbOffset)
+                        .width(segmentWidth)
+                        .height(30.dp)
+                        .shadow(
+                            elevation = 2.dp,
+                            shape = ZenKitShapes.Pill,
+                            ambientColor = colors.accent.copy(alpha = 0.30f),
+                            spotColor = colors.accent.copy(alpha = 0.30f),
+                        )
+                        .clip(ZenKitShapes.Pill)
+                        .background(colors.accent),
+                )
+            }
+            Row(
+                modifier = Modifier
+                    .matchParentSize()
+                    .padding(horizontal = 3.dp),
+            ) {
                 options.forEachIndexed { index, text ->
                     val selected = index == selectedIndex
                     val textColor by animateColorAsState(
@@ -329,18 +344,20 @@ private fun OptionRow(
                     )
                     Box(
                         modifier = Modifier
-                            .width(segmentWidth)
-                            .height(30.dp)
-                            .clip(ZenKitShapes.Pill)
-                            .clickable(
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .selectable(
+                                selected = selected,
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null,
-                            ) {
-                                if (!selected) {
-                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    onSelect(index)
-                                }
-                            },
+                                role = Role.RadioButton,
+                                onClick = {
+                                    if (!selected) {
+                                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        onSelect(index)
+                                    }
+                                },
+                            ),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(

@@ -35,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.zenkit.common.designsystem.ZenKitTheme
@@ -154,7 +155,9 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
                     scaleX = mainScale
                     scaleY = mainScale
                     alpha = mainAlpha
-                },
+                }
+                // 子页面打开时主页仍在栈底，对读屏隐藏其内容，避免焦点落到不可见页面
+                .then(if (screen != Screen.MAIN) Modifier.clearAndSetSemantics {} else Modifier),
         ) {
             WeatherScreen(
                 state = state,
