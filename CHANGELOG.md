@@ -38,6 +38,7 @@ The format is based on Keep a Changelog.
 - Wind formatting returns `--` for non-finite speed values instead of rendering `NaN km/h` or an overflowing km/h number, matching how the other unit formatters treat invalid input.
 - City search with a zero or negative limit now returns an empty list instead of throwing `IllegalArgumentException` from `take`.
 - Nearest-city lookup returns `null` for non-finite coordinates instead of picking an arbitrary city, and the UV level label returns `--` for non-finite index values instead of "极高".
+- The "当前位置" city created from the device location now shows `靠近<nearest city name>` (for example `靠近杭州`) as its province instead of the raw `City` data-class string (`靠近City(id=..., name=..., ...)`), so city cards and settings stay readable; the construction moved into the testable `CurrentLocationCity` helper with unit tests.
 - Hourly "现在" tile now uses the live current condition glyph and day/night flag, no longer showing a night icon before sunrise when the current condition is daytime.
 - AQI number color on light cards is darkened by luminance via `ColorContrast`, and the level badge automatically picks dark or white text.
 - City card gradient ends in a deeper blend of the palette mid tone with a bottom scrim, keeping white info text readable on light daytime palettes.

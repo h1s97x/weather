@@ -14,6 +14,7 @@ import com.zenkit.weather.data.location.LocationUnavailableException
 import com.zenkit.weather.data.remote.GeocodingApi
 import com.zenkit.weather.domain.city.CityCatalog
 import com.zenkit.weather.domain.city.CityStoreState
+import com.zenkit.weather.domain.city.CurrentLocationCity
 import com.zenkit.weather.domain.city.NearestCity
 import com.zenkit.weather.domain.model.City
 import com.zenkit.weather.domain.model.TemperatureUnit
@@ -207,15 +208,7 @@ class WeatherViewModel(
             try {
                 val point = locationProvider.currentLocation()
                 val nearest = NearestCity.find(point.latitude, point.longitude)
-                val city = City(
-                    id = CURRENT_LOCATION_ID,
-                    name = "当前位置",
-                    province = nearest?.let { "靠近$it" } ?: "",
-                    pinyin = "",
-                    initials = "",
-                    latitude = point.latitude,
-                    longitude = point.longitude,
-                )
+                val city = CurrentLocationCity.create(point.latitude, point.longitude, nearest)
                 cityPreferences.updateLocationCity(city)
                 _uiState.update {
                     it.copy(
@@ -297,7 +290,7 @@ class WeatherViewModel(
     }
 
     companion object {
-        const val CURRENT_LOCATION_ID = "current_location"
+        const val CURRENT_LOCATION_ID = CurrentLocationCity.ID
         private const val SEARCH_DEBOUNCE_MS = 350L
 
         fun factory(
