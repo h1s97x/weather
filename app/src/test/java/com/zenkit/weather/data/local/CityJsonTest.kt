@@ -35,6 +35,8 @@ class CityJsonTest {
               {"id": "", "name": "缺 id", "latitude": 30.0, "longitude": 120.0},
               {"id": "geo:2", "name": "", "latitude": 30.0, "longitude": 120.0},
               {"id": "geo:3", "name": "缺经度", "latitude": 30.0},
+              {"id": "geo:4", "name": "溢出纬度", "latitude": 1e400, "longitude": 120.0},
+              {"id": "geo:5", "name": "溢出经度", "latitude": 30.0, "longitude": 1e400},
               "not-an-object"
             ]
         """.trimIndent()

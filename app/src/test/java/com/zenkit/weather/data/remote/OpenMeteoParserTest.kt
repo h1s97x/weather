@@ -220,6 +220,55 @@ class OpenMeteoParserTest {
     }
 
     @Test
+    fun `non-finite numbers are skipped or fall back to defaults`() {
+        val json = """
+            {
+              "current": {
+                "time": "2026-12-28T15:00",
+                "temperature_2m": 4.0,
+                "apparent_temperature": 1e400,
+                "wind_speed_10m": 1e400,
+                "weather_code": 0
+              },
+              "hourly": {
+                "time": ["2026-12-28T15:00", "2026-12-28T16:00"],
+                "temperature_2m": [1.0, 1e400],
+                "weather_code": [0, 1],
+                "precipitation_probability": [10, 20]
+              },
+              "daily": {
+                "time": ["2026-12-28", "2026-12-29"],
+                "weather_code": [0, 1],
+                "temperature_2m_max": [1e400, 5.0],
+                "temperature_2m_min": [-1.0, -2.0],
+                "uv_index_max": [1e400, 2.0]
+              }
+            }
+        """.trimIndent()
+
+        val snapshot = OpenMeteoParser.parse(json, fetchedAtMillis = 1L)
+
+        assertEquals(4.0, snapshot.current.apparentTemperatureC)
+        assertEquals(0.0, snapshot.current.windSpeedKmh)
+        assertEquals(listOf("2026-12-28T15:00"), snapshot.hourly.map { it.time })
+        assertEquals(10, snapshot.hourly.first().precipitationProbability)
+        assertEquals(listOf("2026-12-29"), snapshot.daily.map { it.date })
+        assertEquals(2.0, snapshot.daily.first().uvIndexMax)
+    }
+
+    @Test
+    fun `non-finite current temperature throws weather data exception`() {
+        val json = """
+            {
+              "current": {"time": "2026-12-28T15:00", "temperature_2m": 1e400, "weather_code": 0},
+              "hourly": {"time": [], "temperature_2m": [], "weather_code": []},
+              "daily": {"time": [], "weather_code": [], "temperature_2m_max": [], "temperature_2m_min": []}
+            }
+        """.trimIndent()
+        assertFailsWith<WeatherDataException> { OpenMeteoParser.parse(json, 1L) }
+    }
+
+    @Test
     fun `hourly missing required array throws weather data exception`() {
         val json = """
             {

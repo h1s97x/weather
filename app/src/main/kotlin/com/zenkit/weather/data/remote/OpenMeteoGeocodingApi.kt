@@ -57,7 +57,7 @@ object OpenMeteoGeocodingParser {
             if (!o.has("latitude") || !o.has("longitude")) continue
             val latitude = o.optDouble("latitude", Double.NaN)
             val longitude = o.optDouble("longitude", Double.NaN)
-            if (latitude.isNaN() || longitude.isNaN()) continue
+            if (!latitude.isFinite() || !longitude.isFinite()) continue
             val admin1 = o.optString("admin1", "").trim()
             val country = o.optString("country", "").trim()
             val province = admin1.ifEmpty { country }

@@ -6,6 +6,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class WeatherSnapshotJsonTest {
 
@@ -18,6 +19,17 @@ class WeatherSnapshotJsonTest {
         assertEquals(original, decoded)
         assertNull(decoded.hourly[1].precipitationProbability)
         assertNull(decoded.daily[1].uvIndexMax)
+    }
+
+    @Test
+    fun `non-finite cached numbers decode as null`() {
+        val encoded = WeatherSnapshotJson.encode(TestFixtures.sampleSnapshot())
+        val patched = encoded.replace("\"pressureHpa\":1019.5", "\"pressureHpa\":1e400")
+        assertTrue(patched != encoded, encoded)
+
+        val decoded = WeatherSnapshotJson.decode(patched)
+
+        assertNull(decoded.current.pressureHpa)
     }
 
     @Test

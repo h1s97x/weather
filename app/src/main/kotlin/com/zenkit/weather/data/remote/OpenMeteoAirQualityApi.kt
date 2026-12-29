@@ -70,7 +70,7 @@ object OpenMeteoAirQualityParser {
 }
 
 private fun org.json.JSONObject.optNullableDouble(key: String): Double? =
-    if (!has(key) || isNull(key)) null else optDouble(key).takeUnless { it.isNaN() }
+    if (!has(key) || isNull(key)) null else optDouble(key).takeIf { it.isFinite() }
 
 private fun org.json.JSONObject.optNullableInt(key: String): Int? =
     if (!has(key) || isNull(key)) null else optInt(key)

@@ -107,6 +107,8 @@ class OpenMeteoGeocodingApiTest {
                 {"id": 0, "name": "无效", "latitude": 1.0, "longitude": 2.0},
                 {"id": 10, "name": "  ", "latitude": 1.0, "longitude": 2.0},
                 {"id": 11, "name": "无坐标"},
+                {"id": 13, "name": "溢出纬度", "latitude": 1e400, "longitude": 120.0},
+                {"id": 14, "name": "溢出经度", "latitude": 30.0, "longitude": -1e400},
                 {"id": 12, "name": "有效城市", "latitude": 30.0, "longitude": 120.0, "country": "中国"}
               ]
             }

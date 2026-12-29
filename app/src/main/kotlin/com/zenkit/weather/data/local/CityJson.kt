@@ -37,7 +37,7 @@ object CityJson {
             val name = o.optString("name", "")
             val lat = o.optDouble("latitude", Double.NaN)
             val lon = o.optDouble("longitude", Double.NaN)
-            if (id.isEmpty() || name.isEmpty() || lat.isNaN() || lon.isNaN()) continue
+            if (id.isEmpty() || name.isEmpty() || !lat.isFinite() || !lon.isFinite()) continue
             cities += City(
                 id = id,
                 name = name,

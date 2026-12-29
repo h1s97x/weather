@@ -51,7 +51,8 @@ object OpenMeteoParser {
     }
 
     private fun parseCurrent(o: JSONObject): CurrentWeather {
-        val temperature = o.getDouble("temperature_2m")
+        val temperature = o.optNullableDouble("temperature_2m")
+            ?: throw WeatherDataException("缺少有效的当前温度")
         return CurrentWeather(
             time = o.getString("time"),
             temperatureC = temperature,
@@ -130,13 +131,13 @@ object OpenMeteoParser {
 }
 
 private fun JSONObject.optNullableDouble(key: String): Double? =
-    if (!has(key) || isNull(key)) null else optDouble(key).takeUnless { it.isNaN() }
+    if (!has(key) || isNull(key)) null else optDouble(key).takeIf { it.isFinite() }
 
 private fun JSONObject.optNullableInt(key: String): Int? =
     if (!has(key) || isNull(key)) null else optInt(key).takeUnless { opt(key) == null }
 
 private fun JSONArray.optNullableDouble(index: Int): Double? =
-    if (index >= length() || isNull(index)) null else optDouble(index).takeUnless { it.isNaN() }
+    if (index >= length() || isNull(index)) null else optDouble(index).takeIf { it.isFinite() }
 
 private fun JSONArray.optNullableInt(index: Int): Int? =
     if (index >= length() || isNull(index)) null else optInt(index).takeUnless { this.opt(index) == null }

@@ -84,6 +84,16 @@ class OpenMeteoAirQualityApiTest {
     }
 
     @Test
+    fun `non-finite pollutant values are treated as missing`() {
+        val air = OpenMeteoAirQualityParser.parse(
+            """{"current":{"time":"2026-12-28T15:00","pm2_5":1e400,"pm10":45.2,"us_aqi":52}}""",
+        )
+        assertNull(air.pm25)
+        assertEquals(45.2, air.pm10)
+        assertEquals(52, air.usAqi)
+    }
+
+    @Test
     fun `parser rejects error object and missing current block`() {
         val error = assertFailsWith<WeatherDataException> {
             OpenMeteoAirQualityParser.parse("""{"error":true,"reason":"Latitude must be in range"}""")

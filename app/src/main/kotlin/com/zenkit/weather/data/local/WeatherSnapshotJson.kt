@@ -176,7 +176,7 @@ private fun JSONObject.putNullable(key: String, value: Any?) {
 }
 
 private fun JSONObject.optNullableDouble(key: String): Double? =
-    if (!has(key) || isNull(key)) null else optDouble(key).takeUnless { it.isNaN() }
+    if (!has(key) || isNull(key)) null else optDouble(key).takeIf { it.isFinite() }
 
 private fun JSONObject.optNullableInt(key: String): Int? =
     if (!has(key) || isNull(key)) null else optInt(key)
