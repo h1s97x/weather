@@ -53,7 +53,10 @@ class RetryingHttpTransport(
     internal fun delayMillisFor(attempt: Int, error: Throwable): Long {
         val retryAfterSeconds = (error as? HttpStatusException)?.retryAfterSeconds
         if (retryAfterSeconds != null) {
-            return (retryAfterSeconds * 1_000L).coerceIn(0L, maxDelayMillis)
+            // 先判断是否超过上限再换算毫秒，避免超大 Retry-After 乘 1000 溢出成负数后变成 0 等待
+            if (retryAfterSeconds <= 0L) return 0L
+            val maxSeconds = maxDelayMillis / 1_000L
+            return if (retryAfterSeconds > maxSeconds) maxDelayMillis else retryAfterSeconds * 1_000L
         }
         val exponential = initialDelayMillis.toDouble() * multiplier.pow(attempt - 1)
         return exponential.coerceAtMost(maxDelayMillis.toDouble()).toLong()

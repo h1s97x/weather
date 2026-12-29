@@ -91,6 +91,46 @@ class RetryingHttpTransportTest {
     }
 
     @Test
+    fun `huge Retry-After is capped without overflowing`() = runBlocking {
+        val fake = FakeTransport().apply {
+            outcomes += { throw HttpStatusException(429, retryAfterSeconds = Long.MAX_VALUE) }
+            outcomes += { "ok" }
+        }
+        val sleeps = mutableListOf<Long>()
+        val result = transport(fake, maxDelayMillis = 10_000L, sleeps = sleeps).get("https://example.test/a")
+
+        assertEquals("ok", result)
+        assertEquals(listOf(10_000L), sleeps)
+    }
+
+    @Test
+    fun `zero or negative Retry-After sleeps nothing`() = runBlocking {
+        val fake = FakeTransport().apply {
+            outcomes += { throw HttpStatusException(429, retryAfterSeconds = 0L) }
+            outcomes += { throw HttpStatusException(429, retryAfterSeconds = -5L) }
+            outcomes += { "ok" }
+        }
+        val sleeps = mutableListOf<Long>()
+        val result = transport(fake, sleeps = sleeps).get("https://example.test/a")
+
+        assertEquals("ok", result)
+        assertEquals(3, fake.calls)
+        assertEquals(listOf(0L, 0L), sleeps)
+    }
+
+    @Test
+    fun `Retry-After smaller than max delay is used verbatim even below one second cap`() = runBlocking {
+        val fake = FakeTransport().apply {
+            outcomes += { throw HttpStatusException(429, retryAfterSeconds = 5L) }
+            outcomes += { "ok" }
+        }
+        val sleeps = mutableListOf<Long>()
+        transport(fake, maxDelayMillis = 5_500L, sleeps = sleeps).get("https://example.test/a")
+
+        assertEquals(listOf(5_000L), sleeps)
+    }
+
+    @Test
     fun `backoff is capped by max delay`() = runBlocking {
         val fake = FakeTransport().apply {
             repeat(4) { outcomes += { throw HttpStatusException(502) } }
@@ -193,5 +233,14 @@ class RetryingHttpTransportTest {
         assertIs<CancellationException>(error)
         assertEquals(1, fake.calls)
         assertTrue(sleeps.isEmpty())
+    }
+
+    @Test
+    fun `invalid retry configuration is rejected at construction`() {
+        val fake = FakeTransport()
+        assertFailsWith<IllegalArgumentException> { RetryingHttpTransport(fake, maxAttempts = 0) }
+        assertFailsWith<IllegalArgumentException> { RetryingHttpTransport(fake, initialDelayMillis = -1L) }
+        assertFailsWith<IllegalArgumentException> { RetryingHttpTransport(fake, multiplier = 0.5) }
+        assertFailsWith<IllegalArgumentException> { RetryingHttpTransport(fake, maxDelayMillis = -1L) }
     }
 }
