@@ -116,4 +116,119 @@ class OpenMeteoParserTest {
             OpenMeteoParser.parse("""{"current":{}}""", 1L)
         }
     }
+
+    @Test
+    fun `null entries in hourly and daily arrays are skipped`() {
+        val json = """
+            {
+              "current": {"time": "2026-12-28T15:00", "temperature_2m": 1.0, "weather_code": 0},
+              "hourly": {
+                "time": ["2026-12-28T14:00", "2026-12-28T15:00", "2026-12-28T16:00"],
+                "temperature_2m": [0.5, null, 2.0],
+                "weather_code": [0, 1, 2],
+                "is_day": [null, 1, 1]
+              },
+              "daily": {
+                "time": ["2026-12-28", "2026-12-29", "2026-12-30"],
+                "weather_code": [0, 1, 2],
+                "temperature_2m_max": [3.0, null, 5.0],
+                "temperature_2m_min": [-4.0, -3.0, -2.0]
+              }
+            }
+        """.trimIndent()
+        val snapshot = OpenMeteoParser.parse(json, fetchedAtMillis = 1L)
+
+        assertEquals(listOf("2026-12-28T14:00", "2026-12-28T16:00"), snapshot.hourly.map { it.time })
+        assertEquals(listOf(0.5, 2.0), snapshot.hourly.map { it.temperatureC })
+        assertTrue(snapshot.hourly.first().isDay)
+        assertEquals(listOf("2026-12-28", "2026-12-30"), snapshot.daily.map { it.date })
+        assertEquals(listOf(3.0, 5.0), snapshot.daily.map { it.maxTempC })
+    }
+
+    @Test
+    fun `null current optional fields fall back to defaults`() {
+        val json = """
+            {
+              "current": {
+                "time": "2026-12-28T15:00",
+                "temperature_2m": 4.0,
+                "apparent_temperature": null,
+                "relative_humidity_2m": null,
+                "weather_code": 1,
+                "is_day": null,
+                "precipitation": null,
+                "wind_speed_10m": null,
+                "wind_direction_10m": null
+              },
+              "hourly": {"time": [], "temperature_2m": [], "weather_code": []},
+              "daily": {"time": [], "weather_code": [], "temperature_2m_max": [], "temperature_2m_min": []}
+            }
+        """.trimIndent()
+        val current = OpenMeteoParser.parse(json, fetchedAtMillis = 1L).current
+
+        assertEquals(4.0, current.apparentTemperatureC)
+        assertEquals(0, current.humidityPercent)
+        assertTrue(current.isDay)
+        assertEquals(0.0, current.precipitationMm)
+        assertEquals(0.0, current.windSpeedKmh)
+        assertEquals(0, current.windDirectionDegrees)
+    }
+
+    @Test
+    fun `optional arrays shorter than required arrays default safely`() {
+        val json = """
+            {
+              "current": {"time": "2026-12-28T15:00", "temperature_2m": 1.0, "weather_code": 0},
+              "hourly": {
+                "time": ["2026-12-28T15:00", "2026-12-28T16:00"],
+                "temperature_2m": [1.0, 2.0],
+                "weather_code": [0, 1],
+                "precipitation_probability": [10],
+                "is_day": []
+              },
+              "daily": {
+                "time": ["2026-12-28", "2026-12-29"],
+                "weather_code": [0, 1],
+                "temperature_2m_max": [3.0, 4.0],
+                "temperature_2m_min": [-1.0, 0.0],
+                "sunrise": ["2026-12-28T07:35"],
+                "uv_index_max": [2.0]
+              }
+            }
+        """.trimIndent()
+        val snapshot = OpenMeteoParser.parse(json, fetchedAtMillis = 1L)
+
+        assertEquals(listOf(10, null), snapshot.hourly.map { it.precipitationProbability })
+        assertTrue(snapshot.hourly.all { it.isDay })
+        assertEquals("2026-12-28T07:35", snapshot.daily.first().sunrise)
+        assertNull(snapshot.daily.last().sunrise)
+        assertEquals(2.0, snapshot.daily.first().uvIndexMax)
+        assertNull(snapshot.daily.last().uvIndexMax)
+        assertNull(snapshot.daily.first().windSpeedMaxKmh)
+    }
+
+    @Test
+    fun `current missing required temperature throws weather data exception`() {
+        val json = """
+            {
+              "current": {"time": "2026-12-28T15:00", "weather_code": 0},
+              "hourly": {"time": [], "temperature_2m": [], "weather_code": []},
+              "daily": {"time": [], "weather_code": [], "temperature_2m_max": [], "temperature_2m_min": []}
+            }
+        """.trimIndent()
+        assertFailsWith<WeatherDataException> { OpenMeteoParser.parse(json, 1L) }
+    }
+
+    @Test
+    fun `hourly missing required array throws weather data exception`() {
+        val json = """
+            {
+              "current": {"time": "2026-12-28T15:00", "temperature_2m": 1.0, "weather_code": 0},
+              "hourly": {"time": ["2026-12-28T15:00"], "weather_code": [0]},
+              "daily": {"time": [], "weather_code": [], "temperature_2m_max": [], "temperature_2m_min": []}
+            }
+        """.trimIndent()
+        val error = assertFailsWith<WeatherDataException> { OpenMeteoParser.parse(json, 1L) }
+        assertTrue(error.message!!.contains("hourly.temperature_2m"))
+    }
 }

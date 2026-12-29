@@ -50,19 +50,22 @@ object OpenMeteoParser {
         }
     }
 
-    private fun parseCurrent(o: JSONObject): CurrentWeather = CurrentWeather(
-        time = o.getString("time"),
-        temperatureC = o.getDouble("temperature_2m"),
-        apparentTemperatureC = o.optDouble("apparent_temperature", o.getDouble("temperature_2m")),
-        humidityPercent = o.optInt("relative_humidity_2m", 0),
-        weatherCode = o.getInt("weather_code"),
-        isDay = o.optInt("is_day", 1) == 1,
-        precipitationMm = o.optDouble("precipitation", 0.0),
-        windSpeedKmh = o.optDouble("wind_speed_10m", 0.0),
-        windDirectionDegrees = o.optInt("wind_direction_10m", 0),
-        pressureHpa = o.optNullableDouble("surface_pressure"),
-        visibilityMeters = o.optNullableDouble("visibility"),
-    )
+    private fun parseCurrent(o: JSONObject): CurrentWeather {
+        val temperature = o.getDouble("temperature_2m")
+        return CurrentWeather(
+            time = o.getString("time"),
+            temperatureC = temperature,
+            apparentTemperatureC = o.optNullableDouble("apparent_temperature") ?: temperature,
+            humidityPercent = o.optNullableInt("relative_humidity_2m") ?: 0,
+            weatherCode = o.getInt("weather_code"),
+            isDay = o.optNullableInt("is_day")?.let { it == 1 } ?: true,
+            precipitationMm = o.optNullableDouble("precipitation") ?: 0.0,
+            windSpeedKmh = o.optNullableDouble("wind_speed_10m") ?: 0.0,
+            windDirectionDegrees = o.optNullableInt("wind_direction_10m") ?: 0,
+            pressureHpa = o.optNullableDouble("surface_pressure"),
+            visibilityMeters = o.optNullableDouble("visibility"),
+        )
+    }
 
     private fun parseHourly(o: JSONObject): List<HourlyPoint> {
         val times = o.optJSONArray("time") ?: throw WeatherDataException("缺少 hourly.time")
@@ -71,14 +74,22 @@ object OpenMeteoParser {
         val probs = o.optJSONArray("precipitation_probability")
         val isDay = o.optJSONArray("is_day")
         val count = minOf(times.length(), temps.length(), codes.length())
-        return (0 until count).map { i ->
-            HourlyPoint(
-                time = times.getString(i),
-                temperatureC = temps.getDouble(i),
-                weatherCode = codes.getInt(i),
-                precipitationProbability = probs?.optNullableInt(i),
-                isDay = isDay?.optInt(i, 1)?.let { it == 1 } ?: true,
-            )
+        return buildList {
+            // 单个时次缺关键字段时跳过该条，保留其余有效数据，避免整次解析失败
+            for (i in 0 until count) {
+                val time = times.optNullableString(i) ?: continue
+                val temperature = temps.optNullableDouble(i) ?: continue
+                val weatherCode = codes.optNullableInt(i) ?: continue
+                add(
+                    HourlyPoint(
+                        time = time,
+                        temperatureC = temperature,
+                        weatherCode = weatherCode,
+                        precipitationProbability = probs?.optNullableInt(i),
+                        isDay = isDay?.optNullableInt(i)?.let { it == 1 } ?: true,
+                    ),
+                )
+            }
         }
     }
 
@@ -93,24 +104,36 @@ object OpenMeteoParser {
         val sunsets = o.optJSONArray("sunset")
         val uvs = o.optJSONArray("uv_index_max")
         val count = minOf(dates.length(), codes.length(), maxTemps.length(), minTemps.length())
-        return (0 until count).map { i ->
-            DailyPoint(
-                date = dates.getString(i),
-                weatherCode = codes.getInt(i),
-                maxTempC = maxTemps.getDouble(i),
-                minTempC = minTemps.getDouble(i),
-                precipitationProbabilityMax = probs?.optNullableInt(i),
-                windSpeedMaxKmh = winds?.optNullableDouble(i),
-                sunrise = sunrises?.optNullableString(i),
-                sunset = sunsets?.optNullableString(i),
-                uvIndexMax = uvs?.optNullableDouble(i),
-            )
+        return buildList {
+            // 单日缺关键字段时跳过该天，其余日期照常展示
+            for (i in 0 until count) {
+                val date = dates.optNullableString(i) ?: continue
+                val weatherCode = codes.optNullableInt(i) ?: continue
+                val maxTemp = maxTemps.optNullableDouble(i) ?: continue
+                val minTemp = minTemps.optNullableDouble(i) ?: continue
+                add(
+                    DailyPoint(
+                        date = date,
+                        weatherCode = weatherCode,
+                        maxTempC = maxTemp,
+                        minTempC = minTemp,
+                        precipitationProbabilityMax = probs?.optNullableInt(i),
+                        windSpeedMaxKmh = winds?.optNullableDouble(i),
+                        sunrise = sunrises?.optNullableString(i),
+                        sunset = sunsets?.optNullableString(i),
+                        uvIndexMax = uvs?.optNullableDouble(i),
+                    ),
+                )
+            }
         }
     }
 }
 
 private fun JSONObject.optNullableDouble(key: String): Double? =
     if (!has(key) || isNull(key)) null else optDouble(key).takeUnless { it.isNaN() }
+
+private fun JSONObject.optNullableInt(key: String): Int? =
+    if (!has(key) || isNull(key)) null else optInt(key).takeUnless { opt(key) == null }
 
 private fun JSONArray.optNullableDouble(index: Int): Double? =
     if (index >= length() || isNull(index)) null else optDouble(index).takeUnless { it.isNaN() }

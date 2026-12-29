@@ -28,6 +28,7 @@ The format is based on Keep a Changelog.
 
 ### Fixed
 
+- Open-Meteo parsing now tolerates `null` entries: hourly / daily rows missing a required field are skipped instead of failing the whole snapshot, and `null` optional fields in `current` fall back to safe defaults (apparent temperature falls back to temperature).
 - Hourly "现在" tile now uses the live current condition glyph and day/night flag, no longer showing a night icon before sunrise when the current condition is daytime.
 - AQI number color on light cards is darkened by luminance via `ColorContrast`, and the level badge automatically picks dark or white text.
 - City card gradient ends in a deeper blend of the palette mid tone with a bottom scrim, keeping white info text readable on light daytime palettes.
