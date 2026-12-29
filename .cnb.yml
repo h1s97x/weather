@@ -5,6 +5,21 @@
 
 main:
   push:
+    # 推送 main 触发：通过 JitPack 坐标解析 zenkit-common，编译并运行单元测试
+    # 构建环境见 ci/android.Dockerfile
+    - name: build-and-test
+      docker:
+        build:
+          dockerfile: ./ci/android.Dockerfile
+      volumes:
+        - gradle:/root/.gradle:copy-on-write
+      stages:
+        - name: build and unit test
+          script: |
+            set -e
+            chmod +x ./gradlew
+            ./gradlew :app:testDebugUnitTest :app:assembleDebug \
+              --no-daemon --console=plain
     # push 到 main 后自动同步到 GitHub（h1s97x/weather）
     # 凭据（GITHUB_USERNAME / GITHUB_TOKEN）存放在密钥仓库 secret-env，通过 imports 引用
     - name: sync-to-github
