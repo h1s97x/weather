@@ -125,10 +125,12 @@ class WeatherBackgroundRefreshTest {
     }
 
     @Test
-    fun `cancellation is propagated instead of being swallowed`() = runBlocking {
-        val repository = FakeRepository().apply { result = { throw CancellationException("cancelled") } }
-        val refresh = WeatherBackgroundRefresh(repository) { beijing }
+    fun `cancellation is propagated instead of being swallowed`() {
+        runBlocking {
+            val repository = FakeRepository().apply { result = { throw CancellationException("cancelled") } }
+            val refresh = WeatherBackgroundRefresh(repository) { beijing }
 
-        assertFailsWith<CancellationException> { refresh.refreshSelectedCity() }
+            assertFailsWith<CancellationException> { refresh.refreshSelectedCity() }
+        }
     }
 }
