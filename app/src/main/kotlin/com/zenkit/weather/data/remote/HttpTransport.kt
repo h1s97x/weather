@@ -13,7 +13,12 @@ interface HttpTransport {
     suspend fun get(url: String): String
 }
 
-class HttpStatusException(val statusCode: Int, body: String? = null) : IOException("HTTP $statusCode")
+class HttpStatusException(
+    val statusCode: Int,
+    body: String? = null,
+    /** 服务端通过 Retry-After 响应头给出的建议等待秒数（仅解析纯数字形式）。 */
+    val retryAfterSeconds: Long? = null,
+) : IOException("HTTP $statusCode")
 
 class UrlConnectionHttpTransport(
     private val connectTimeoutMs: Int = 10_000,
@@ -35,7 +40,10 @@ class UrlConnectionHttpTransport(
                 val body = runCatching {
                     connection.errorStream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
                 }.getOrNull()
-                throw HttpStatusException(code, body)
+                val retryAfter = runCatching {
+                    connection.getHeaderField("Retry-After")?.trim()?.toLongOrNull()?.takeIf { it >= 0 }
+                }.getOrNull()
+                throw HttpStatusException(code, body, retryAfter)
             }
             connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
         } finally {

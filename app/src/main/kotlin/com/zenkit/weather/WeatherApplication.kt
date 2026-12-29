@@ -20,6 +20,7 @@ import com.zenkit.weather.data.remote.HttpTransport
 import com.zenkit.weather.data.remote.OpenMeteoAirQualityApi
 import com.zenkit.weather.data.remote.OpenMeteoApi
 import com.zenkit.weather.data.remote.OpenMeteoGeocodingApi
+import com.zenkit.weather.data.remote.RetryingHttpTransport
 import com.zenkit.weather.data.remote.UrlConnectionHttpTransport
 import com.zenkit.weather.data.remote.WeatherApi
 
@@ -34,7 +35,9 @@ class AppContainer(context: Context) {
         Room.databaseBuilder(appContext, WeatherDatabase::class.java, "weather.db").build()
     }
 
-    private val httpTransport: HttpTransport by lazy { UrlConnectionHttpTransport(userAgent = "ZenKitWeather/0.2 (Android)") }
+    private val httpTransport: HttpTransport by lazy {
+        RetryingHttpTransport(UrlConnectionHttpTransport(userAgent = "ZenKitWeather/0.2 (Android)"))
+    }
 
     private val weatherApi: WeatherApi by lazy { OpenMeteoApi(httpTransport) }
 
