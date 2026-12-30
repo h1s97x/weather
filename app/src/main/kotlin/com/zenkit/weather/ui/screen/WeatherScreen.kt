@@ -144,6 +144,9 @@ fun WeatherScreen(
     val palette = remember(current?.weatherCode, current?.isDay, dark) {
         if (current != null) SkyThemes.paletteFor(current.weatherCode, current.isDay, dark) else SkyThemes.paletteFor(SkyMood.CLEAR_DAY, dark)
     }
+    val mood = remember(current?.weatherCode, current?.isDay) {
+        if (current != null) SkyThemes.moodFor(current.weatherCode, current.isDay) else SkyMood.CLEAR_DAY
+    }
     // 城市切换 / 天气变化 / 昼夜切换时，天空渐变平滑过渡
     val skyTop by animateColorAsState(palette.top, tween(durationMillis = 750, easing = FastOutSlowInEasing), label = "skyTop")
     val skyMid by animateColorAsState(palette.mid, tween(durationMillis = 750, easing = FastOutSlowInEasing), label = "skyMid")
@@ -170,7 +173,7 @@ fun WeatherScreen(
     val revealKey = "${state.selectedCity?.id}|${snapshot?.current?.time?.take(13)}"
 
     Box(modifier = Modifier.fillMaxSize()) {
-        SkyBackdrop(palette = animatedPalette, modifier = Modifier.fillMaxSize())
+        SkyBackdrop(palette = animatedPalette, modifier = Modifier.fillMaxSize(), mood = mood)
         PullToRefreshBox(
             isRefreshing = state.isRefreshing,
             onRefresh = onRefresh,
@@ -459,6 +462,9 @@ private fun CurrentBlock(
     val aqiText = aqi?.let { stringResource(R.string.label_air_quality_short, it.levelName, it.aqi) }
     val updatedText = stringResource(R.string.label_updated_at, TimeLabels.clockLabel(current.time)) +
         if (state.fromCache) " · " + stringResource(R.string.label_cached) else ""
+    val feelsLike = UnitFormatter.formatTemperature(current.apparentTemperatureC, tempUnit)
+    val humidity = stringResource(R.string.unit_percent, current.humidityPercent)
+    val wind = UnitFormatter.formatWind(current.windSpeedKmh, current.windDirectionDegrees, state.settings.windUnit)
 
     // 温度变化（刷新 / 切换城市 / 切换单位）时数字平滑滚动
     val tempTarget = if (current.temperatureC.isFinite()) current.temperatureC.toFloat() else 0f
@@ -471,27 +477,29 @@ private fun CurrentBlock(
         if (current.temperatureC.isFinite()) animatedTemp.toDouble() else Double.NaN,
         tempUnit,
     )
+    val glassAlpha = if (colors.isDark) 0.10f else 0.16f
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 2.dp, bottom = 4.dp),
+            .padding(top = 0.dp, bottom = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             WeatherGlyph(
                 icon = condition.icon,
                 isDay = current.isDay,
-                modifier = Modifier.size(78.dp),
+                modifier = Modifier.size(86.dp),
+                animated = true,
             )
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(6.dp))
             Text(
                 text = tempText,
                 style = TextStyle(
-                    fontSize = 92.sp,
-                    lineHeight = 98.sp,
+                    fontSize = 96.sp,
+                    lineHeight = 102.sp,
                     fontWeight = FontWeight.Light,
-                    letterSpacing = (-2).sp,
+                    letterSpacing = (-2.5).sp,
                     color = palette.onSky,
                     shadow = Shadow(
                         color = Color.Black.copy(alpha = 0.16f),
@@ -502,36 +510,33 @@ private fun CurrentBlock(
                 maxLines = 1,
             )
         }
+        Text(
+            text = condition.text,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = palette.onSky,
+            maxLines = 1,
+        )
+        Spacer(Modifier.height(3.dp))
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp),
-            horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
         ) {
-            Text(
-                text = condition.text,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = palette.onSky,
-                maxLines = 1,
-            )
             if (highLow != null) {
-                Spacer(Modifier.width(8.dp))
                 Text(
                     text = highLow,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
-                    color = palette.onSky,
+                    color = palette.onSkyMuted,
                     maxLines = 1,
                 )
             }
             if (aqiText != null) {
-                Spacer(Modifier.width(8.dp))
+                if (highLow != null) Spacer(Modifier.width(8.dp))
                 Box(
                     modifier = Modifier
                         .clip(ZenKitShapes.Pill)
-                        .background(Color.White.copy(alpha = 0.20f))
+                        .background(Color.White.copy(alpha = glassAlpha + 0.06f))
                         .padding(horizontal = 10.dp, vertical = 4.dp),
                 ) {
                     Text(
@@ -544,7 +549,52 @@ private fun CurrentBlock(
                 }
             }
         }
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(12.dp))
+        // 主信息卡：体感 / 湿度 / 风，系统天气式三列玻璃信息条
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(22.dp))
+                .background(Color.White.copy(alpha = glassAlpha))
+                .border(1.dp, Color.White.copy(alpha = 0.22f), RoundedCornerShape(22.dp))
+                .padding(vertical = 11.dp, horizontal = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            HeroMetric(
+                label = stringResource(R.string.label_feels_like),
+                value = feelsLike,
+                labelColor = palette.onSkyMuted,
+                valueColor = palette.onSky,
+                modifier = Modifier.weight(1f),
+            )
+            Box(
+                modifier = Modifier
+                    .width(1.dp)
+                    .height(28.dp)
+                    .background(Color.White.copy(alpha = 0.20f)),
+            )
+            HeroMetric(
+                label = stringResource(R.string.label_humidity),
+                value = humidity,
+                labelColor = palette.onSkyMuted,
+                valueColor = palette.onSky,
+                modifier = Modifier.weight(1f),
+            )
+            Box(
+                modifier = Modifier
+                    .width(1.dp)
+                    .height(28.dp)
+                    .background(Color.White.copy(alpha = 0.20f)),
+            )
+            HeroMetric(
+                label = stringResource(R.string.label_wind),
+                value = wind,
+                labelColor = palette.onSkyMuted,
+                valueColor = palette.onSky,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        Spacer(Modifier.height(8.dp))
         Text(
             text = updatedText,
             fontSize = 12.sp,
@@ -559,6 +609,37 @@ private fun CurrentBlock(
                 strokeWidth = 2.dp,
             )
         }
+    }
+}
+
+@Composable
+private fun HeroMetric(
+    label: String,
+    value: String,
+    labelColor: Color,
+    valueColor: Color,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.padding(horizontal = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            text = label,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Medium,
+            color = labelColor,
+            maxLines = 1,
+        )
+        Spacer(Modifier.height(3.dp))
+        Text(
+            text = value,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = valueColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
