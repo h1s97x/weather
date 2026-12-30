@@ -100,6 +100,7 @@ import com.zenkit.weather.domain.model.DailyPoint
 import com.zenkit.weather.domain.model.TemperatureUnit
 import com.zenkit.weather.domain.model.WeatherSettings
 import com.zenkit.weather.domain.model.WeatherSnapshot
+import com.zenkit.weather.domain.weather.HourlyChart
 import com.zenkit.weather.domain.weather.HourlyStrip
 import com.zenkit.weather.domain.weather.HourlyStripItem
 import com.zenkit.weather.domain.weather.SunCycle
@@ -115,6 +116,7 @@ import com.zenkit.weather.ui.WeatherUiState
 import com.zenkit.weather.ui.component.AnimatedValueText
 import com.zenkit.weather.ui.component.AqiScaleBar
 import com.zenkit.weather.ui.component.DailyLineChart
+import com.zenkit.weather.ui.component.HourlyCurveChart
 import com.zenkit.weather.ui.component.LifeIllustration
 import com.zenkit.weather.ui.component.RevealOnEnter
 import com.zenkit.weather.ui.component.SkyBackdrop
@@ -708,10 +710,21 @@ private fun HourlyCard(snapshot: WeatherSnapshot, tempUnit: TemperatureUnit, tod
             count = 24,
         )
     }
-    if (items.isEmpty()) return
+    val chart = remember(snapshot) {
+        HourlyChart.build(
+            hourly = snapshot.hourly,
+            currentTimeIso = snapshot.current.time,
+            count = 24,
+        )
+    }
+    if (items.isEmpty() && chart == null) return
     WeatherCard {
         CardTitle(stringResource(R.string.section_hourly))
-        Spacer(Modifier.height(10.dp))
+        if (chart != null) {
+            Spacer(Modifier.height(10.dp))
+            HourlyCurveChart(data = chart)
+            Spacer(Modifier.height(8.dp))
+        }
         LazyRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             items(
                 items = items,
@@ -905,6 +918,7 @@ private fun DailyCard(
                     lowColor = colors.chartLow,
                     labelColor = colors.cardText,
                     pointRingColor = colors.cardElevated,
+                    rangeTrackColor = colors.track,
                 )
             } else {
                 DailyList(days = listDays, todayDate = todayDate, tempUnit = tempUnit)

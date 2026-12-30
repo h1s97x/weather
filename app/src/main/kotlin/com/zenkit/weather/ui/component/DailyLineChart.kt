@@ -17,7 +17,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -42,6 +44,7 @@ import kotlin.math.roundToInt
 
 /**
  * 多日预报折线视图：最高温（橙）/ 最低温（蓝）双折线（平滑曲线 + 最高温下方渐变填充）
+ * + 每日气温范围条（蓝→橙渐变，归一化到整段预报的最低温..最高温）
  * + 每日天气图标、高低温数字与日期；昨天及更早的数据用虚线与半透明展示。
  * 数据或单位变化时折线自左向右生长。
  */
@@ -55,6 +58,7 @@ fun DailyLineChart(
     lowColor: Color = Color(0xFF4A90E2),
     labelColor: Color = Color(0xFF1B2430),
     pointRingColor: Color = Color.White,
+    rangeTrackColor: Color = labelColor.copy(alpha = 0.12f),
 ) {
     if (days.isEmpty()) return
     val today = todayDateIso.take(10)
@@ -67,7 +71,7 @@ fun DailyLineChart(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .height(218.dp),
+            .height(242.dp),
     ) {
         val density = LocalDensity.current
         val widthPx = with(density) { maxWidth.toPx() }
@@ -78,7 +82,7 @@ fun DailyLineChart(
         val minTemp = days.minOf { it.minTempC }
         val range = (maxTemp - minTemp).coerceAtLeast(1.0)
         val topPad = with(density) { 30.dp.toPx() }
-        val bottomPad = with(density) { 86.dp.toPx() }
+        val bottomPad = with(density) { 110.dp.toPx() }
         val chartHeight = (heightPx - topPad - bottomPad).coerceAtLeast(1f)
         fun yFor(temp: Double): Float = topPad + ((maxTemp - temp) / range).toFloat() * chartHeight
 
@@ -88,8 +92,13 @@ fun DailyLineChart(
 
         val labelWidthPx = with(density) { 44.dp.toPx() }
         val iconPx = with(density) { 24.dp.toPx() }
-        val iconTop = heightPx - with(density) { 52.dp.toPx() }
+        val iconTop = heightPx - with(density) { 54.dp.toPx() }
         val dayLabelTop = heightPx - with(density) { 24.dp.toPx() }
+        val rangeBarHeight = with(density) { 6.dp.toPx() }
+        val rangeBarTop = heightPx - with(density) { 70.dp.toPx() }
+        val rangeBarPad = with(density) { 10.dp.toPx() }
+        val rangeBarWidth = (step - rangeBarPad * 2f).coerceAtLeast(4f)
+        val minRangePx = with(density) { 5.dp.toPx() }
         val textOffsetTop = with(density) { 26.dp.toPx() }
         val textOffsetBottom = with(density) { 8.dp.toPx() }
         val textHeight = with(density) { 16.dp.toPx() }
@@ -99,6 +108,40 @@ fun DailyLineChart(
 
         Canvas(modifier = Modifier.fillMaxSize()) {
             clipRect(right = widthPx * p) {
+                // 每日气温范围条：整段预报最低温..最高温映射到同一轨道，便于横向比较
+                days.forEachIndexed { i, day ->
+                    val cx = step * (i + 0.5f)
+                    val trackLeft = cx - rangeBarWidth / 2f
+                    val barRadius = CornerRadius(rangeBarHeight / 2f, rangeBarHeight / 2f)
+                    val past = isPast(day.date)
+                    drawRoundRect(
+                        color = rangeTrackColor.copy(alpha = if (past) 0.5f else 1f),
+                        topLeft = Offset(trackLeft, rangeBarTop),
+                        size = Size(rangeBarWidth, rangeBarHeight),
+                        cornerRadius = barRadius,
+                    )
+                    val lowFraction = ((day.minTempC - minTemp) / range).toFloat().coerceIn(0f, 1f)
+                    val highFraction = ((day.maxTempC - minTemp) / range).toFloat().coerceIn(0f, 1f)
+                    val left = trackLeft + rangeBarWidth * lowFraction
+                    var right = trackLeft + rangeBarWidth * highFraction
+                    if (right - left < minRangePx) {
+                        right = (left + minRangePx).coerceAtMost(trackLeft + rangeBarWidth)
+                    }
+                    if (right - left > 1f) {
+                        drawRoundRect(
+                            brush = Brush.horizontalGradient(
+                                colors = listOf(lowColor, highColor),
+                                startX = trackLeft,
+                                endX = trackLeft + rangeBarWidth,
+                            ),
+                            topLeft = Offset(left, rangeBarTop),
+                            size = Size(right - left, rangeBarHeight),
+                            cornerRadius = barRadius,
+                            alpha = if (past) 0.45f else 1f,
+                        )
+                    }
+                }
+
                 // 最高温曲线下方渐变填充，增加层次
                 val area = smoothPath(highPoints)
                 area.lineTo(highPoints.last().x, chartBottom)
@@ -160,7 +203,7 @@ fun DailyLineChart(
                 val lowText = UnitFormatter.formatTemperature(day.minTempC, tempUnit)
                 val highTop = (highPoints[i].y - textOffsetTop).coerceAtLeast(0f)
                 val lowTop = (lowPoints[i].y + textOffsetBottom)
-                    .coerceAtMost(iconTop - textHeight - with(density) { 4.dp.toPx() })
+                    .coerceAtMost(rangeBarTop - textHeight - with(density) { 3.dp.toPx() })
                 val dayLabel = if (day.date == today) "今天" else TimeLabels.dayLabel(day.date, today)
 
                 Text(
