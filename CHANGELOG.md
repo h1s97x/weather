@@ -4,6 +4,19 @@ All notable changes to Weather will be documented in this file.
 
 The format is based on Keep a Changelog.
 
+## [0.0.4] - 2026-12-31
+
+### Added
+
+- Domain-layer text provider: `WeatherTextKey` enum (enum name equals the string resource name, with a Simplified Chinese fallback), the `WeatherTexts` interface, `DefaultWeatherTexts` (pure JVM Chinese fallback), `AndroidWeatherTexts` (resolves the current language) and `rememberWeatherTexts()`; the new `WeatherTextKeyTest` checks enum / resource name parity, the Chinese fallback and placeholder parity across locales.
+- Domain texts are now string resources for all nine locales (154 new keys, default strings 152 -> 306): weather condition names, AQI level names and advice, life index titles / conclusions / suggestions (7 kinds), time labels and weekdays, wind direction and Beaufort scale, UV level and day length, error and location messages, ongoing notification and home screen widget lines, plus the Beaufort option in settings.
+- `TimeLabels.isCurrentHour` replaces the comparison against the "现在" literal, and location failures now carry a `WeatherTextKey` reason instead of a hardcoded message.
+
+### Changed
+
+- Domain calculators, formatters and the view model take an optional trailing `texts: WeatherTexts = DefaultWeatherTexts`, so the 262 existing Chinese unit-test assertions stay unchanged; 265 unit tests in total, all passing.
+- 版本号步进至 `0.0.4`（`VERSION_NAME=0.0.4`，`VERSION_CODE=4`）。
+
 ## [0.0.3] - 2026-12-31
 
 ### Added
