@@ -8,7 +8,7 @@
 - 构建：`./gradlew :app:testDebugUnitTest :app:assembleDebug -PzenkitCommonPath=F:/code/h1s97x/zenkit-common`（不加 `--offline`，以免共享库或新依赖无法解析）
 - 真机 / 模拟器验收步骤：见 [docs/manual-verification.md](docs/manual-verification.md)（常驻通知、桌面小组件、后台刷新与开机恢复、错误态与缓存回退、定位授权、在线搜索、深浅色视觉复核、动效与触感、适配与无障碍、ColorOS 17 真机）
 
-## 未验清单（截至 2026-12-30）
+## 未验清单（截至 2026-12-31）
 
 > 以下「需人工 / 真机」项与通知 / 小组件 / 后台刷新等上机项已按操作顺序整理到 [docs/manual-verification.md](docs/manual-verification.md)，逐条照做并勾选即可。
 >
@@ -58,6 +58,7 @@
 - [ ] 动态天气首屏：晴昼 / 晴夜 / 多云 / 阴 / 雨 / 雪 / 雷 / 雾背景动效切换与图标动效、主信息卡（大字温度 + 玻璃指标卡）排版与深浅色可读性（见 `docs/manual-verification.md` 第 12 节）
 - [ ] 逐小时曲线与 7 日气温范围条：24 小时温度曲线 / 降水柱、每 6 小时刻度、「现在」虚线与当前温度标记、数据与逐小时条一致；7 日范围条位置与高低温对应、昨天淡化与列表切换（见 `docs/manual-verification.md` 第 13 节）
 - [ ] 天气提醒与通知权限引导：Android 13+ 开关 / 授权弹窗允许与拒绝、权限提示与「授权通知」「系统设置」入口、从系统设置返回刷新状态、降雨 / 高温 / 低温 / AQI 阈值触发、冷却期不重复、条件消失取消、关闭开关清除、后台任务触发检查、多语言通知文案（见 `docs/manual-verification.md` 第 14 节）
+- [ ] 月相与污染物分指数：日出日落卡片的月相图标 / 名称 / 照亮比例 / 月出月落时刻、月出月落缺失时显示 `--`、逐日详情月相行、AQI 卡片各污染物 IAQI 数值与配色（见 `docs/manual-verification.md` 第 15 节）
 
 ### 待排查问题
 
@@ -107,6 +108,13 @@
 - [x] 补齐测试：新增 `WeatherAlertEvaluatorTest`（10 项）、`WeatherAlertPlannerTest`（6 项）、`AlertStateCodecTest`（4 项）、`HourlyChartTest`（6 项），扩展 `SettingsPreferencesTest` 覆盖天气提醒开关；单测总数 253，全部通过；`assembleDebug` 与 `ktlintCheck` 通过。
 - [x] 多语言：新增天气提醒 / 权限引导 16 个字符串 key，默认简体中文与其余 8 个语种目录同步补齐并通过 `StringResourcesLocalizationTest`。下拉刷新与 8 语种界面已在上一轮完成，本轮复核保留。
 - 说明：动态背景与图标动效的实际观感、逐小时曲线 / 范围条在真机上的绘制与排版、通知权限弹窗 / 系统设置跳转、提醒触发与冷却 / 取消 / 后台检查仍需上机验证（见 `docs/manual-verification.md` 第 12–14 节）。
+
+## 已完成的纯代码待办（2026-12-31 竞品对标第二轮）
+
+- [x] 日出日落与月相：接入 Open-Meteo `moonrise` / `moonset` / `moon_phase`（实测 0 新月、0.25 上弦、0.5 满月、0.75 下弦，月出月落可能为 `null`），数据层、缓存与界面全链路打通；首屏日出日落卡片与逐日详情展示月相、照亮比例与月出月落（`da4c976`、`0e4979e`）。
+- [x] 空气质量详情：新增 `ChinaAqi.readings()` 分指数列表，卡片逐污染物显示 IAQI 与等级色，整体 AQI 复用同一计算（`3441ac6`）。
+- [x] 补齐测试：新增 `MoonPhaseTest`，扩展解析 / 缓存 / AQI 用例；单测总数 262，全部通过；`assembleDebug` 与 `ktlintCheck` 通过。
+- 说明：月相图标绘制、分指数配色与九种语言文案的真实观感仍需上机验证（见 `docs/manual-verification.md` 第 15 节）；领域层文案资源化、多数据源、官方预警 / 分钟级降水 / 雷达 / 台风、潮汐指数仍按上方后续计划暂缓。
 
 ## 已完成的文档待办
 
