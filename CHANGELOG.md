@@ -4,7 +4,7 @@ All notable changes to Weather will be documented in this file.
 
 The format is based on Keep a Changelog.
 
-## [Unreleased]
+## [0.0.2] - 2026-12-30
 
 ### Added
 
@@ -28,6 +28,7 @@ The format is based on Keep a Changelog.
 
 ### Changed
 
+- 版本号步进至 `0.0.2`（`VERSION_NAME=0.0.2`，`VERSION_CODE=2`）。
 - Home hero block reworked: large animated condition glyph beside the oversized current temperature, condition and high / low plus AQI pill, and a glass metrics card with feels-like temperature, humidity and wind (unit-aware) separated by dividers; sky background now receives the current weather mood and animated glyphs are used on the home hero.
 - Notification settings now share one permission flow for ongoing notification and weather alerts: granting permission turns on the requested switch, denying keeps it off, and Android 13+ permission guidance stays visible until granted.
 - Home screen visual polish: large temperature typography with glass card hierarchy, animated sky gradient transitions between cities / weather / day-night, smooth temperature rolling, spring-animated line/list toggle, line chart draw-in, AQI scale marker animation, press feedback and haptics on card buttons, pull-to-refresh haptic, skeleton loading and offline error state.
