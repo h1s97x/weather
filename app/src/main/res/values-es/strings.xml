@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tiempo</string>
+    <string name="header_tagline">Tiempo</string>
+
+    <!-- Acciones comunes -->
+    <string name="action_refresh">Actualizar</string>
+    <string name="action_refreshing">Actualizando…</string>
+    <string name="action_manage_cities">Ciudades</string>
+    <string name="action_settings">Ajustes</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="action_back">Volver</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_add">Añadir</string>
+    <string name="action_added">Añadida</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_done">Listo</string>
+    <string name="action_more">Más</string>
+    <string name="action_about">Acerca de Tiempo</string>
+    <string name="banner_stale">No se pudo actualizar; mostrando datos en caché: %1$s</string>
+
+    <!-- Inicio -->
+    <string name="loading_weather">Obteniendo el tiempo…</string>
+    <string name="refreshing_weather">Actualizando…</string>
+    <string name="empty_no_data">No hay datos del tiempo</string>
+    <string name="label_temperature">Temperatura</string>
+    <string name="label_feels_like">Sensación térmica</string>
+    <string name="label_humidity">Humedad</string>
+    <string name="label_wind">Viento</string>
+    <string name="label_pressure">Presión</string>
+    <string name="label_visibility">Visibilidad</string>
+    <string name="label_precipitation">Precipitación</string>
+    <string name="label_uv">Índice UV</string>
+    <string name="label_precip_probability">Probabilidad de lluvia</string>
+    <string name="label_sunrise">Amanecer</string>
+    <string name="label_sunset">Atardecer</string>
+    <string name="label_high">Máxima</string>
+    <string name="label_low">Mínima</string>
+    <string name="label_yesterday">Ayer</string>
+    <string name="label_today">Hoy</string>
+    <string name="label_today_high_low">Máx. %1$s / Mín. %2$s</string>
+    <string name="label_precip_probability_value">Probabilidad de precipitación %1$d%%</string>
+    <string name="label_updated_at">Actualizado %1$s</string>
+    <string name="label_cached">Datos en caché</string>
+    <string name="label_now">Ahora</string>
+    <string name="label_air_quality_short">Aire %1$s %2$d</string>
+    <string name="label_cold_risk">Resfriado %1$s</string>
+    <string name="section_hourly">Pronóstico por horas</string>
+    <string name="section_life">Consejos diarios</string>
+    <string name="section_daily">Pronóstico diario</string>
+    <string name="section_details">Indicadores detallados</string>
+    <string name="section_aqi">Calidad del aire</string>
+    <string name="section_sun">Amanecer y atardecer</string>
+    <string name="daily_view_line">Gráfico</string>
+    <string name="daily_view_list">Lista</string>
+    <string name="daily_view_detail">Ver detalles</string>
+    <string name="aqi_empty">No hay datos de calidad del aire</string>
+    <string name="aqi_primary_pollutant">Contaminante principal: %1$s</string>
+    <string name="sun_day_length">Duración del día %1$s</string>
+    <string name="unit_percent">%1$d%%</string>
+    <string name="unit_hpa">%1$d hPa</string>
+    <string name="unit_mm">%1$s mm</string>
+    <string name="unit_kmh">%1$s km/h</string>
+    <string name="attribution">Datos meteorológicos de Open-Meteo, solo como referencia</string>
+    <string name="attribution_license">Uso no comercial · CC BY 4.0</string>
+
+    <!-- Gestión de ciudades -->
+    <string name="cities_title">Gestionar ciudades</string>
+    <string name="cities_saved">Ciudades añadidas</string>
+    <string name="cities_add_title">Añadir ciudad</string>
+    <string name="cities_search_placeholder">Buscar ciudad o pinyin, p. ej. 北京 / beijing / bj</string>
+    <string name="cities_search_empty">No se encontraron ciudades</string>
+    <string name="cities_search_hint">Escribe un nombre de ciudad o pinyin para buscar</string>
+    <string name="cities_section_builtin">Ciudades integradas</string>
+    <string name="cities_section_online">Búsqueda en línea (Open-Meteo)</string>
+    <string name="cities_searching">Buscando…</string>
+    <string name="cities_online_failed">Error de búsqueda en línea: %1$s</string>
+    <string name="cities_online_empty">No se encontraron más ciudades en línea</string>
+    <string name="cities_current">Actual</string>
+    <string name="cities_pin">Fijar arriba</string>
+    <string name="cities_pinned">Fijada</string>
+    <string name="cities_located">Ubicación</string>
+    <string name="cities_remove_last_hint">Conserva al menos una ciudad</string>
+    <string name="cities_delete_desc">Eliminar %1$s</string>
+    <string name="cities_switch_desc">Cambiar a %1$s</string>
+    <string name="cities_add_city_desc">Añadir ciudad</string>
+    <string name="cities_clear_search_desc">Borrar búsqueda</string>
+
+    <!-- Detalle diario -->
+    <string name="daily_detail_title">Pronóstico diario</string>
+    <string name="detail_wind_max">Viento máximo</string>
+    <string name="detail_uv">Índice UV</string>
+    <string name="detail_precip_prob">Probabilidad de precipitación %1$d%%</string>
+    <string name="detail_sunrise_sunset">Amanecer %1$s · Atardecer %2$s</string>
+
+    <!-- Ajustes -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_units">Unidades</string>
+    <string name="settings_temperature">Temperatura</string>
+    <string name="settings_wind">Viento</string>
+    <string name="settings_visibility">Visibilidad</string>
+    <string name="settings_pressure">Presión</string>
+    <string name="settings_pressure_fixed">Fijo hPa</string>
+    <string name="settings_wind_beaufort">Escala Beaufort</string>
+    <string name="settings_location">Ubicación</string>
+    <string name="settings_location_city">Ciudad de ubicación</string>
+    <string name="settings_location_desc">Usa la ubicación del sistema (sin servicios de Google) para obtener tus coordenadas y muestra “Ubicación actual” en el inicio y en la gestión de ciudades.</string>
+    <string name="settings_use_location">Usar ubicación actual</string>
+    <string name="settings_relocating">Ubicando…</string>
+    <string name="settings_location_added">Añadida: %1$s</string>
+    <string name="settings_about">Acerca de Tiempo</string>
+    <string name="settings_about_app">Nombre de la app</string>
+    <string name="settings_about_version">Versión</string>
+    <string name="settings_about_source">Fuente de datos</string>
+    <string name="settings_about_source_value">Open-Meteo (pronóstico, calidad del aire, geocodificación)</string>
+    <string name="settings_about_disclaimer">Aviso legal</string>
+    <string name="settings_about_disclaimer_value">Los datos meteorológicos provienen de Open-Meteo y son solo de referencia</string>
+    <string name="settings_privacy">Privacidad</string>
+    <string name="settings_privacy_body">Esta app no tiene cuentas, anuncios, análisis ni informes de fallos. Solo lee la ubicación del sistema cuando pulsas “Usar ubicación actual”, para consultar el tiempo de esas coordenadas en Open-Meteo. Las ciudades añadidas, la caché y los ajustes se guardan solo en este dispositivo.</string>
+    <string name="settings_notification">Notificaciones</string>
+    <string name="settings_ongoing_title">Notificación fija</string>
+    <string name="settings_ongoing_desc">Muestra siempre la temperatura de la ciudad actual y el tiempo de hoy en la barra de notificaciones y se actualiza con las actualizaciones de la app; se elimina al desactivarla.</string>
+    <string name="notification_channel_name">Tiempo fijo</string>
+    <string name="notification_channel_desc">Muestra el tiempo de la ciudad seleccionada de forma permanente en la barra de notificaciones</string>
+
+    <!-- Widget de pantalla de inicio -->
+    <string name="widget_description">Muestra la temperatura, el tiempo y las máximas/mínimas de hoy de la ciudad seleccionada</string>
+    <string name="widget_loading">Obteniendo el tiempo…</string>
+    <string name="widget_empty_city">Abre la app para elegir una ciudad</string>
+    <string name="widget_unavailable">Sin datos del tiempo; toca para abrir la app</string>
+    <string name="widget_temperature_placeholder">--°</string>
+
+    <string name="uv_level_low">Bajo</string>
+    <string name="uv_level_moderate">Moderado</string>
+    <string name="uv_level_high">Alto</string>
+    <string name="uv_level_very_high">Muy alto</string>
+    <string name="uv_level_extreme">Extremo</string>
+    <string name="error_generic">No se pudo obtener el tiempo. Inténtalo más tarde</string>
+</resources>

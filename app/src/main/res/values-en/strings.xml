@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weather</string>
+    <string name="header_tagline">Weather</string>
+
+    <!-- Common actions -->
+    <string name="action_refresh">Refresh</string>
+    <string name="action_refreshing">Refreshing…</string>
+    <string name="action_manage_cities">Cities</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_back">Back</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_add">Add</string>
+    <string name="action_added">Added</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_done">Done</string>
+    <string name="action_more">More</string>
+    <string name="action_about">About Weather</string>
+    <string name="banner_stale">Unable to update; showing cached data: %1$s</string>
+
+    <!-- Home -->
+    <string name="loading_weather">Loading weather…</string>
+    <string name="refreshing_weather">Refreshing…</string>
+    <string name="empty_no_data">No weather data</string>
+    <string name="label_temperature">Temperature</string>
+    <string name="label_feels_like">Feels like</string>
+    <string name="label_humidity">Humidity</string>
+    <string name="label_wind">Wind</string>
+    <string name="label_pressure">Pressure</string>
+    <string name="label_visibility">Visibility</string>
+    <string name="label_precipitation">Precipitation</string>
+    <string name="label_uv">UV index</string>
+    <string name="label_precip_probability">Precipitation chance</string>
+    <string name="label_sunrise">Sunrise</string>
+    <string name="label_sunset">Sunset</string>
+    <string name="label_high">High</string>
+    <string name="label_low">Low</string>
+    <string name="label_yesterday">Yesterday</string>
+    <string name="label_today">Today</string>
+    <string name="label_today_high_low">High %1$s / Low %2$s</string>
+    <string name="label_precip_probability_value">Chance of precipitation %1$d%%</string>
+    <string name="label_updated_at">Updated %1$s</string>
+    <string name="label_cached">Cached data</string>
+    <string name="label_now">Now</string>
+    <string name="label_air_quality_short">AQI %1$s %2$d</string>
+    <string name="label_cold_risk">Cold risk %1$s</string>
+    <string name="section_hourly">Hourly forecast</string>
+    <string name="section_life">Lifestyle advice</string>
+    <string name="section_daily">Daily forecast</string>
+    <string name="section_details">Details</string>
+    <string name="section_aqi">Air quality</string>
+    <string name="section_sun">Sunrise and sunset</string>
+    <string name="daily_view_line">Chart</string>
+    <string name="daily_view_list">List</string>
+    <string name="daily_view_detail">View details</string>
+    <string name="aqi_empty">No air quality data</string>
+    <string name="aqi_primary_pollutant">Primary pollutant: %1$s</string>
+    <string name="sun_day_length">Daylight %1$s</string>
+    <string name="unit_percent">%1$d%%</string>
+    <string name="unit_hpa">%1$d hPa</string>
+    <string name="unit_mm">%1$s mm</string>
+    <string name="unit_kmh">%1$s km/h</string>
+    <string name="attribution">Weather data provided by Open-Meteo, for reference only</string>
+    <string name="attribution_license">Non-commercial use · CC BY 4.0</string>
+
+    <!-- City manager -->
+    <string name="cities_title">Manage cities</string>
+    <string name="cities_saved">Saved cities</string>
+    <string name="cities_add_title">Add city</string>
+    <string name="cities_search_placeholder">Search city name or pinyin, e.g. Beijing / beijing / bj</string>
+    <string name="cities_search_empty">No matching cities</string>
+    <string name="cities_search_hint">Enter a city name or pinyin to search</string>
+    <string name="cities_section_builtin">Built-in cities</string>
+    <string name="cities_section_online">Online search (Open-Meteo)</string>
+    <string name="cities_searching">Searching…</string>
+    <string name="cities_online_failed">Online search failed: %1$s</string>
+    <string name="cities_online_empty">No more online cities found</string>
+    <string name="cities_current">Current</string>
+    <string name="cities_pin">Pin to top</string>
+    <string name="cities_pinned">Pinned</string>
+    <string name="cities_located">Location</string>
+    <string name="cities_remove_last_hint">Keep at least one city</string>
+    <string name="cities_delete_desc">Delete %1$s</string>
+    <string name="cities_switch_desc">Switch to %1$s</string>
+    <string name="cities_add_city_desc">Add city</string>
+    <string name="cities_clear_search_desc">Clear search</string>
+
+    <!-- Daily detail -->
+    <string name="daily_detail_title">Daily forecast</string>
+    <string name="detail_wind_max">Max wind</string>
+    <string name="detail_uv">UV index</string>
+    <string name="detail_precip_prob">Chance of precipitation %1$d%%</string>
+    <string name="detail_sunrise_sunset">Sunrise %1$s · Sunset %2$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_units">Units</string>
+    <string name="settings_temperature">Temperature</string>
+    <string name="settings_wind">Wind</string>
+    <string name="settings_visibility">Visibility</string>
+    <string name="settings_pressure">Pressure</string>
+    <string name="settings_pressure_fixed">Fixed hPa</string>
+    <string name="settings_wind_beaufort">Beaufort scale</string>
+    <string name="settings_location">Location</string>
+    <string name="settings_location_city">Location city</string>
+    <string name="settings_location_desc">Uses system location (no Google services) to get your coordinates and shows “Current location” on the home screen and in the city manager.</string>
+    <string name="settings_use_location">Use current location</string>
+    <string name="settings_relocating">Locating…</string>
+    <string name="settings_location_added">Added: %1$s</string>
+    <string name="settings_about">About Weather</string>
+    <string name="settings_about_app">App name</string>
+    <string name="settings_about_version">Version</string>
+    <string name="settings_about_source">Data source</string>
+    <string name="settings_about_source_value">Open-Meteo (forecasts, air quality, geocoding)</string>
+    <string name="settings_about_disclaimer">Disclaimer</string>
+    <string name="settings_about_disclaimer_value">Weather data comes from Open-Meteo and is for reference only</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_privacy_body">This app has no accounts, ads, analytics or crash reporting. System location is read only when you tap “Use current location”, to query the weather for those coordinates from Open-Meteo. Saved cities, cache and settings stay on this device.</string>
+    <string name="settings_notification">Notifications</string>
+    <string name="settings_ongoing_title">Ongoing notification</string>
+    <string name="settings_ongoing_desc">Keeps the current city temperature and today’s weather in the notification shade, updated with in-app refreshes; removed immediately when turned off.</string>
+    <string name="notification_channel_name">Ongoing weather</string>
+    <string name="notification_channel_desc">Shows the weather of the selected city in the notification shade</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_description">Shows the temperature, weather and today’s high / low of the selected city</string>
+    <string name="widget_loading">Loading weather…</string>
+    <string name="widget_empty_city">Open the app to choose a city</string>
+    <string name="widget_unavailable">No weather yet, tap to open the app</string>
+    <string name="widget_temperature_placeholder">--°</string>
+
+    <string name="uv_level_low">Low</string>
+    <string name="uv_level_moderate">Moderate</string>
+    <string name="uv_level_high">High</string>
+    <string name="uv_level_very_high">Very high</string>
+    <string name="uv_level_extreme">Extreme</string>
+    <string name="error_generic">Failed to load weather, please try again later</string>
+</resources>

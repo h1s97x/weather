@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Météo</string>
+    <string name="header_tagline">Météo</string>
+
+    <!-- Actions courantes -->
+    <string name="action_refresh">Actualiser</string>
+    <string name="action_refreshing">Actualisation…</string>
+    <string name="action_manage_cities">Villes</string>
+    <string name="action_settings">Paramètres</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="action_back">Retour</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_add">Ajouter</string>
+    <string name="action_added">Ajoutée</string>
+    <string name="action_edit">Modifier</string>
+    <string name="action_done">Terminé</string>
+    <string name="action_more">Plus</string>
+    <string name="action_about">À propos de Météo</string>
+    <string name="banner_stale">Impossible d’actualiser, affichage des données en cache : %1$s</string>
+
+    <!-- Accueil -->
+    <string name="loading_weather">Chargement de la météo…</string>
+    <string name="refreshing_weather">Actualisation…</string>
+    <string name="empty_no_data">Aucune donnée météo</string>
+    <string name="label_temperature">Température</string>
+    <string name="label_feels_like">Température ressentie</string>
+    <string name="label_humidity">Humidité</string>
+    <string name="label_wind">Vent</string>
+    <string name="label_pressure">Pression</string>
+    <string name="label_visibility">Visibilité</string>
+    <string name="label_precipitation">Précipitations</string>
+    <string name="label_uv">Indice UV</string>
+    <string name="label_precip_probability">Risque de précipitations</string>
+    <string name="label_sunrise">Lever du soleil</string>
+    <string name="label_sunset">Coucher du soleil</string>
+    <string name="label_high">Max</string>
+    <string name="label_low">Min</string>
+    <string name="label_yesterday">Hier</string>
+    <string name="label_today">Aujourd’hui</string>
+    <string name="label_today_high_low">Max %1$s / Min %2$s</string>
+    <string name="label_precip_probability_value">Risque de précipitations %1$d%%</string>
+    <string name="label_updated_at">Mis à jour %1$s</string>
+    <string name="label_cached">Données en cache</string>
+    <string name="label_now">Maintenant</string>
+    <string name="label_air_quality_short">Air %1$s %2$d</string>
+    <string name="label_cold_risk">Rhume %1$s</string>
+    <string name="section_hourly">Prévisions horaires</string>
+    <string name="section_life">Conseils quotidiens</string>
+    <string name="section_daily">Prévisions sur plusieurs jours</string>
+    <string name="section_details">Indicateurs détaillés</string>
+    <string name="section_aqi">Qualité de l’air</string>
+    <string name="section_sun">Lever et coucher du soleil</string>
+    <string name="daily_view_line">Courbe</string>
+    <string name="daily_view_list">Liste</string>
+    <string name="daily_view_detail">Voir les détails</string>
+    <string name="aqi_empty">Aucune donnée sur la qualité de l’air</string>
+    <string name="aqi_primary_pollutant">Polluant principal : %1$s</string>
+    <string name="sun_day_length">Durée du jour %1$s</string>
+    <string name="unit_percent">%1$d%%</string>
+    <string name="unit_hpa">%1$d hPa</string>
+    <string name="unit_mm">%1$s mm</string>
+    <string name="unit_kmh">%1$s km/h</string>
+    <string name="attribution">Données météo fournies par Open-Meteo, à titre indicatif</string>
+    <string name="attribution_license">Usage non commercial · CC BY 4.0</string>
+
+    <!-- Gestion des villes -->
+    <string name="cities_title">Gérer les villes</string>
+    <string name="cities_saved">Villes ajoutées</string>
+    <string name="cities_add_title">Ajouter une ville</string>
+    <string name="cities_search_placeholder">Rechercher une ville ou son pinyin, ex. 北京 / beijing / bj</string>
+    <string name="cities_search_empty">Aucune ville correspondante</string>
+    <string name="cities_search_hint">Saisissez un nom de ville ou un pinyin pour rechercher</string>
+    <string name="cities_section_builtin">Villes intégrées</string>
+    <string name="cities_section_online">Recherche en ligne (Open-Meteo)</string>
+    <string name="cities_searching">Recherche…</string>
+    <string name="cities_online_failed">Échec de la recherche en ligne : %1$s</string>
+    <string name="cities_online_empty">Aucune autre ville en ligne trouvée</string>
+    <string name="cities_current">Actuelle</string>
+    <string name="cities_pin">Épingler en haut</string>
+    <string name="cities_pinned">Épinglée</string>
+    <string name="cities_located">Localisation</string>
+    <string name="cities_remove_last_hint">Conservez au moins une ville</string>
+    <string name="cities_delete_desc">Supprimer %1$s</string>
+    <string name="cities_switch_desc">Passer à %1$s</string>
+    <string name="cities_add_city_desc">Ajouter une ville</string>
+    <string name="cities_clear_search_desc">Effacer la recherche</string>
+
+    <!-- Détail journalier -->
+    <string name="daily_detail_title">Prévisions sur plusieurs jours</string>
+    <string name="detail_wind_max">Vent maximal</string>
+    <string name="detail_uv">Indice UV</string>
+    <string name="detail_precip_prob">Risque de précipitations %1$d%%</string>
+    <string name="detail_sunrise_sunset">Lever %1$s · Coucher %2$s</string>
+
+    <!-- Paramètres -->
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_units">Unités</string>
+    <string name="settings_temperature">Température</string>
+    <string name="settings_wind">Vent</string>
+    <string name="settings_visibility">Visibilité</string>
+    <string name="settings_pressure">Pression</string>
+    <string name="settings_pressure_fixed">hPa fixe</string>
+    <string name="settings_wind_beaufort">Échelle de Beaufort</string>
+    <string name="settings_location">Localisation</string>
+    <string name="settings_location_city">Ville de localisation</string>
+    <string name="settings_location_desc">Utilise la localisation du système (sans services Google) pour obtenir vos coordonnées et affiche « Position actuelle » sur l’accueil et la gestion des villes.</string>
+    <string name="settings_use_location">Utiliser la position actuelle</string>
+    <string name="settings_relocating">Localisation…</string>
+    <string name="settings_location_added">Ajoutée : %1$s</string>
+    <string name="settings_about">À propos de Météo</string>
+    <string name="settings_about_app">Nom de l’application</string>
+    <string name="settings_about_version">Version</string>
+    <string name="settings_about_source">Source des données</string>
+    <string name="settings_about_source_value">Open-Meteo (prévisions, qualité de l’air, géocodage)</string>
+    <string name="settings_about_disclaimer">Avertissement</string>
+    <string name="settings_about_disclaimer_value">Les données météo proviennent d’Open-Meteo et sont fournies à titre indicatif</string>
+    <string name="settings_privacy">Confidentialité</string>
+    <string name="settings_privacy_body">Cette application n’a ni compte, ni publicité, ni statistiques, ni rapport de plantage. La localisation système n’est lue que lorsque vous touchez « Utiliser la position actuelle », pour interroger la météo de ces coordonnées auprès d’Open-Meteo. Les villes ajoutées, le cache et les paramètres restent sur cet appareil.</string>
+    <string name="settings_notification">Notifications</string>
+    <string name="settings_ongoing_title">Notification permanente</string>
+    <string name="settings_ongoing_desc">Affiche en permanence la température de la ville actuelle et la météo du jour dans la barre de notifications, mise à jour avec les actualisations de l’application ; supprimée dès la désactivation.</string>
+    <string name="notification_channel_name">Météo permanente</string>
+    <string name="notification_channel_desc">Affiche en permanence la météo de la ville sélectionnée dans la barre de notifications</string>
+
+    <!-- Widget d’écran d’accueil -->
+    <string name="widget_description">Affiche la température, la météo et les max/min du jour de la ville sélectionnée</string>
+    <string name="widget_loading">Chargement de la météo…</string>
+    <string name="widget_empty_city">Ouvrez l’application pour choisir une ville</string>
+    <string name="widget_unavailable">Aucune météo, touchez pour ouvrir l’application</string>
+    <string name="widget_temperature_placeholder">--°</string>
+
+    <string name="uv_level_low">Faible</string>
+    <string name="uv_level_moderate">Modéré</string>
+    <string name="uv_level_high">Élevé</string>
+    <string name="uv_level_very_high">Très élevé</string>
+    <string name="uv_level_extreme">Extrême</string>
+    <string name="error_generic">Impossible de charger la météo, réessayez plus tard</string>
+</resources>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">날씨</string>
+    <string name="header_tagline">날씨</string>
+
+    <!-- 공통 작업 -->
+    <string name="action_refresh">새로고침</string>
+    <string name="action_refreshing">새로고침 중…</string>
+    <string name="action_manage_cities">도시</string>
+    <string name="action_settings">설정</string>
+    <string name="action_retry">다시 시도</string>
+    <string name="action_back">뒤로</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_add">추가</string>
+    <string name="action_added">추가됨</string>
+    <string name="action_edit">편집</string>
+    <string name="action_done">완료</string>
+    <string name="action_more">더보기</string>
+    <string name="action_about">날씨 정보</string>
+    <string name="banner_stale">업데이트할 수 없어 캐시 데이터를 표시합니다: %1$s</string>
+
+    <!-- 홈 -->
+    <string name="loading_weather">날씨를 불러오는 중…</string>
+    <string name="refreshing_weather">새로고침 중…</string>
+    <string name="empty_no_data">날씨 데이터가 없습니다</string>
+    <string name="label_temperature">기온</string>
+    <string name="label_feels_like">체감 온도</string>
+    <string name="label_humidity">습도</string>
+    <string name="label_wind">풍향·풍력</string>
+    <string name="label_pressure">기압</string>
+    <string name="label_visibility">가시거리</string>
+    <string name="label_precipitation">강수량</string>
+    <string name="label_uv">자외선</string>
+    <string name="label_precip_probability">강수 확률</string>
+    <string name="label_sunrise">일출</string>
+    <string name="label_sunset">일몰</string>
+    <string name="label_high">최고</string>
+    <string name="label_low">최저</string>
+    <string name="label_yesterday">어제</string>
+    <string name="label_today">오늘</string>
+    <string name="label_today_high_low">최고 %1$s / 최저 %2$s</string>
+    <string name="label_precip_probability_value">강수 확률 %1$d%%</string>
+    <string name="label_updated_at">%1$s 업데이트</string>
+    <string name="label_cached">캐시 데이터</string>
+    <string name="label_now">지금</string>
+    <string name="label_air_quality_short">공기%1$s %2$d</string>
+    <string name="label_cold_risk">감기%1$s</string>
+    <string name="section_hourly">시간별 예보</string>
+    <string name="section_life">생활 지수</string>
+    <string name="section_daily">일별 예보</string>
+    <string name="section_details">상세 지표</string>
+    <string name="section_aqi">대기질</string>
+    <string name="section_sun">일출·일몰</string>
+    <string name="daily_view_line">꺾은선</string>
+    <string name="daily_view_list">목록</string>
+    <string name="daily_view_detail">자세히 보기</string>
+    <string name="aqi_empty">대기질 데이터가 없습니다</string>
+    <string name="aqi_primary_pollutant">주요 오염물질: %1$s</string>
+    <string name="sun_day_length">낮 길이 %1$s</string>
+    <string name="unit_percent">%1$d%%</string>
+    <string name="unit_hpa">%1$d hPa</string>
+    <string name="unit_mm">%1$s mm</string>
+    <string name="unit_kmh">%1$s km/h</string>
+    <string name="attribution">날씨 데이터는 Open-Meteo 제공, 참고용</string>
+    <string name="attribution_license">비상업적 사용 · CC BY 4.0</string>
+
+    <!-- 도시 관리 -->
+    <string name="cities_title">도시 관리</string>
+    <string name="cities_saved">추가한 도시</string>
+    <string name="cities_add_title">도시 추가</string>
+    <string name="cities_search_placeholder">도시 이름 또는 병음 검색, 예: 北京 / beijing / bj</string>
+    <string name="cities_search_empty">일치하는 도시가 없습니다</string>
+    <string name="cities_search_hint">도시 이름이나 병음을 입력하여 검색</string>
+    <string name="cities_section_builtin">기본 제공 도시</string>
+    <string name="cities_section_online">온라인 검색(Open-Meteo)</string>
+    <string name="cities_searching">검색 중…</string>
+    <string name="cities_online_failed">온라인 검색 실패: %1$s</string>
+    <string name="cities_online_empty">더 이상 온라인 도시가 없습니다</string>
+    <string name="cities_current">현재</string>
+    <string name="cities_pin">고정</string>
+    <string name="cities_pinned">관심</string>
+    <string name="cities_located">위치</string>
+    <string name="cities_remove_last_hint">도시를 하나 이상 남겨 두세요</string>
+    <string name="cities_delete_desc">%1$s 삭제</string>
+    <string name="cities_switch_desc">%1$s로 전환</string>
+    <string name="cities_add_city_desc">도시 추가</string>
+    <string name="cities_clear_search_desc">검색 지우기</string>
+
+    <!-- 일별 상세 -->
+    <string name="daily_detail_title">일별 예보</string>
+    <string name="detail_wind_max">최대 풍속</string>
+    <string name="detail_uv">자외선</string>
+    <string name="detail_precip_prob">강수 확률 %1$d%%</string>
+    <string name="detail_sunrise_sunset">일출 %1$s · 일몰 %2$s</string>
+
+    <!-- 설정 -->
+    <string name="settings_title">설정</string>
+    <string name="settings_units">단위</string>
+    <string name="settings_temperature">기온</string>
+    <string name="settings_wind">풍력</string>
+    <string name="settings_visibility">가시거리</string>
+    <string name="settings_pressure">기압</string>
+    <string name="settings_pressure_fixed">고정 hPa</string>
+    <string name="settings_wind_beaufort">보퍼트 풍력 계급</string>
+    <string name="settings_location">위치</string>
+    <string name="settings_location_city">위치 도시</string>
+    <string name="settings_location_desc">시스템 위치(Google 서비스 불필요)로 현재 좌표를 가져와 홈과 도시 관리에 “현재 위치”를 표시합니다.</string>
+    <string name="settings_use_location">현재 위치 사용</string>
+    <string name="settings_relocating">위치 확인 중…</string>
+    <string name="settings_location_added">추가됨: %1$s</string>
+    <string name="settings_about">날씨 정보</string>
+    <string name="settings_about_app">앱 이름</string>
+    <string name="settings_about_version">버전</string>
+    <string name="settings_about_source">데이터 출처</string>
+    <string name="settings_about_source_value">Open-Meteo(일기예보, 대기질, 지오코딩)</string>
+    <string name="settings_about_disclaimer">면책 조항</string>
+    <string name="settings_about_disclaimer_value">날씨 데이터는 Open-Meteo에서 제공하며 참고용입니다</string>
+    <string name="settings_privacy">개인정보 처리방침</string>
+    <string name="settings_privacy_body">이 앱은 계정, 광고, 분석, 오류 보고를 사용하지 않습니다. “현재 위치 사용”을 탭할 때만 시스템 위치를 읽어 Open-Meteo에 해당 좌표의 날씨를 조회합니다. 추가한 도시, 캐시, 설정은 기기 내에만 저장됩니다.</string>
+    <string name="settings_notification">알림</string>
+    <string name="settings_ongoing_title">상시 알림</string>
+    <string name="settings_ongoing_desc">알림 창에 현재 도시의 기온과 오늘 날씨를 항상 표시하며 앱 내 날씨 새로고침과 함께 업데이트됩니다. 끄면 즉시 제거됩니다.</string>
+    <string name="notification_channel_name">상시 날씨</string>
+    <string name="notification_channel_desc">알림 창에 선택한 도시의 날씨를 항상 표시합니다</string>
+
+    <!-- 홈 화면 위젯 -->
+    <string name="widget_description">선택한 도시의 기온, 날씨, 오늘의 최고/최저 기온을 표시합니다</string>
+    <string name="widget_loading">날씨를 불러오는 중…</string>
+    <string name="widget_empty_city">앱을 열어 도시를 선택하세요</string>
+    <string name="widget_unavailable">날씨가 없습니다. 탭하여 앱 열기</string>
+    <string name="widget_temperature_placeholder">--°</string>
+
+    <string name="uv_level_low">낮음</string>
+    <string name="uv_level_moderate">보통</string>
+    <string name="uv_level_high">높음</string>
+    <string name="uv_level_very_high">매우 높음</string>
+    <string name="uv_level_extreme">극도로 높음</string>
+    <string name="error_generic">날씨를 불러오지 못했습니다. 잠시 후 다시 시도하세요</string>
+</resources>

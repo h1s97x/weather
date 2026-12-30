@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">天気</string>
+    <string name="header_tagline">天気</string>
+
+    <!-- 共通操作 -->
+    <string name="action_refresh">更新</string>
+    <string name="action_refreshing">更新中…</string>
+    <string name="action_manage_cities">都市</string>
+    <string name="action_settings">設定</string>
+    <string name="action_retry">再試行</string>
+    <string name="action_back">戻る</string>
+    <string name="action_delete">削除</string>
+    <string name="action_add">追加</string>
+    <string name="action_added">追加済み</string>
+    <string name="action_edit">編集</string>
+    <string name="action_done">完了</string>
+    <string name="action_more">その他</string>
+    <string name="action_about">天気について</string>
+    <string name="banner_stale">更新できません。キャッシュデータを表示しています：%1$s</string>
+
+    <!-- ホーム -->
+    <string name="loading_weather">天気を取得中…</string>
+    <string name="refreshing_weather">更新中…</string>
+    <string name="empty_no_data">天気データがありません</string>
+    <string name="label_temperature">気温</string>
+    <string name="label_feels_like">体感温度</string>
+    <string name="label_humidity">湿度</string>
+    <string name="label_wind">風向・風力</string>
+    <string name="label_pressure">気圧</string>
+    <string name="label_visibility">視界</string>
+    <string name="label_precipitation">降水量</string>
+    <string name="label_uv">紫外線</string>
+    <string name="label_precip_probability">降水確率</string>
+    <string name="label_sunrise">日の出</string>
+    <string name="label_sunset">日の入り</string>
+    <string name="label_high">最高</string>
+    <string name="label_low">最低</string>
+    <string name="label_yesterday">昨日</string>
+    <string name="label_today">今日</string>
+    <string name="label_today_high_low">最高 %1$s / 最低 %2$s</string>
+    <string name="label_precip_probability_value">降水確率 %1$d%%</string>
+    <string name="label_updated_at">%1$s 更新</string>
+    <string name="label_cached">キャッシュデータ</string>
+    <string name="label_now">現在</string>
+    <string name="label_air_quality_short">空気%1$s %2$d</string>
+    <string name="label_cold_risk">風邪%1$s</string>
+    <string name="section_hourly">1時間ごとの予報</string>
+    <string name="section_life">生活アドバイス</string>
+    <string name="section_daily">日別予報</string>
+    <string name="section_details">詳細指標</string>
+    <string name="section_aqi">大気質</string>
+    <string name="section_sun">日の出・日の入り</string>
+    <string name="daily_view_line">折れ線</string>
+    <string name="daily_view_list">リスト</string>
+    <string name="daily_view_detail">詳細を見る</string>
+    <string name="aqi_empty">大気質データがありません</string>
+    <string name="aqi_primary_pollutant">主な汚染物質：%1$s</string>
+    <string name="sun_day_length">昼の長さ %1$s</string>
+    <string name="unit_percent">%1$d%%</string>
+    <string name="unit_hpa">%1$d hPa</string>
+    <string name="unit_mm">%1$s mm</string>
+    <string name="unit_kmh">%1$s km/h</string>
+    <string name="attribution">天気データは Open-Meteo 提供、参考情報です</string>
+    <string name="attribution_license">非営利利用 · CC BY 4.0</string>
+
+    <!-- 都市管理 -->
+    <string name="cities_title">都市の管理</string>
+    <string name="cities_saved">追加済みの都市</string>
+    <string name="cities_add_title">都市を追加</string>
+    <string name="cities_search_placeholder">都市名またはピンインで検索（例：北京 / beijing / bj）</string>
+    <string name="cities_search_empty">一致する都市が見つかりません</string>
+    <string name="cities_search_hint">都市名またはピンインを入力して検索</string>
+    <string name="cities_section_builtin">内蔵都市</string>
+    <string name="cities_section_online">オンライン検索（Open-Meteo）</string>
+    <string name="cities_searching">検索中…</string>
+    <string name="cities_online_failed">オンライン検索に失敗しました：%1$s</string>
+    <string name="cities_online_empty">これ以上のオンライン都市は見つかりません</string>
+    <string name="cities_current">現在</string>
+    <string name="cities_pin">ピン留め</string>
+    <string name="cities_pinned">お気に入り</string>
+    <string name="cities_located">現在地</string>
+    <string name="cities_remove_last_hint">少なくとも 1 つの都市を残してください</string>
+    <string name="cities_delete_desc">%1$s を削除</string>
+    <string name="cities_switch_desc">%1$s に切り替え</string>
+    <string name="cities_add_city_desc">都市を追加</string>
+    <string name="cities_clear_search_desc">検索をクリア</string>
+
+    <!-- 日別詳細 -->
+    <string name="daily_detail_title">日別予報</string>
+    <string name="detail_wind_max">最大風速</string>
+    <string name="detail_uv">紫外線</string>
+    <string name="detail_precip_prob">降水確率 %1$d%%</string>
+    <string name="detail_sunrise_sunset">日の出 %1$s · 日の入り %2$s</string>
+
+    <!-- 設定 -->
+    <string name="settings_title">設定</string>
+    <string name="settings_units">単位</string>
+    <string name="settings_temperature">気温</string>
+    <string name="settings_wind">風力</string>
+    <string name="settings_visibility">視界</string>
+    <string name="settings_pressure">気圧</string>
+    <string name="settings_pressure_fixed">hPa 固定</string>
+    <string name="settings_wind_beaufort">ビューフォート風力階級</string>
+    <string name="settings_location">位置情報</string>
+    <string name="settings_location_city">現在地の都市</string>
+    <string name="settings_location_desc">システムの位置情報（Google サービス不要）で現在の座標を取得し、ホームと都市管理に「現在地」を表示します。</string>
+    <string name="settings_use_location">現在地を使用</string>
+    <string name="settings_relocating">位置情報を取得中…</string>
+    <string name="settings_location_added">追加しました：%1$s</string>
+    <string name="settings_about">天気について</string>
+    <string name="settings_about_app">アプリ名</string>
+    <string name="settings_about_version">バージョン</string>
+    <string name="settings_about_source">データソース</string>
+    <string name="settings_about_source_value">Open-Meteo（天気予報、大気質、ジオコーディング）</string>
+    <string name="settings_about_disclaimer">免責事項</string>
+    <string name="settings_about_disclaimer_value">天気データは Open-Meteo 提供、参考情報です</string>
+    <string name="settings_privacy">プライバシー</string>
+    <string name="settings_privacy_body">本アプリはアカウント、広告、分析、クラッシュ報告を使用しません。「現在地を使用」をタップしたときのみシステムの位置情報を読み取り、Open-Meteo にその座標の天気を問い合わせます。追加した都市、キャッシュ、設定は端末内にのみ保存されます。</string>
+    <string name="settings_notification">通知</string>
+    <string name="settings_ongoing_title">常駐通知</string>
+    <string name="settings_ongoing_desc">通知シェードに現在の都市の気温と今日の天気を常時表示し、アプリ内の天気更新に合わせて更新します。オフにするとすぐに削除されます。</string>
+    <string name="notification_channel_name">常駐天気</string>
+    <string name="notification_channel_desc">通知シェードに選択中の都市の天気を常時表示します</string>
+
+    <!-- ホーム画面ウィジェット -->
+    <string name="widget_description">選択中の都市の気温、天気、今日の最高・最低気温を表示します</string>
+    <string name="widget_loading">天気を取得中…</string>
+    <string name="widget_empty_city">アプリを開いて都市を選択してください</string>
+    <string name="widget_unavailable">天気がありません。タップしてアプリを開く</string>
+    <string name="widget_temperature_placeholder">--°</string>
+
+    <string name="uv_level_low">弱い</string>
+    <string name="uv_level_moderate">中程度</string>
+    <string name="uv_level_high">強い</string>
+    <string name="uv_level_very_high">非常に強い</string>
+    <string name="uv_level_extreme">極端に強い</string>
+    <string name="error_generic">天気の取得に失敗しました。しばらくしてから再試行してください</string>
+</resources>

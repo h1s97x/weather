@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Погода</string>
+    <string name="header_tagline">Погода</string>
+
+    <!-- Общие действия -->
+    <string name="action_refresh">Обновить</string>
+    <string name="action_refreshing">Обновление…</string>
+    <string name="action_manage_cities">Города</string>
+    <string name="action_settings">Настройки</string>
+    <string name="action_retry">Повторить</string>
+    <string name="action_back">Назад</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_add">Добавить</string>
+    <string name="action_added">Добавлен</string>
+    <string name="action_edit">Изменить</string>
+    <string name="action_done">Готово</string>
+    <string name="action_more">Ещё</string>
+    <string name="action_about">О приложении</string>
+    <string name="banner_stale">Не удалось обновить, показаны кэшированные данные: %1$s</string>
+
+    <!-- Главный экран -->
+    <string name="loading_weather">Загрузка погоды…</string>
+    <string name="refreshing_weather">Обновление…</string>
+    <string name="empty_no_data">Нет данных о погоде</string>
+    <string name="label_temperature">Температура</string>
+    <string name="label_feels_like">Ощущается как</string>
+    <string name="label_humidity">Влажность</string>
+    <string name="label_wind">Ветер</string>
+    <string name="label_pressure">Давление</string>
+    <string name="label_visibility">Видимость</string>
+    <string name="label_precipitation">Осадки</string>
+    <string name="label_uv">УФ-индекс</string>
+    <string name="label_precip_probability">Вероятность осадков</string>
+    <string name="label_sunrise">Восход</string>
+    <string name="label_sunset">Закат</string>
+    <string name="label_high">Макс.</string>
+    <string name="label_low">Мин.</string>
+    <string name="label_yesterday">Вчера</string>
+    <string name="label_today">Сегодня</string>
+    <string name="label_today_high_low">Макс. %1$s / мин. %2$s</string>
+    <string name="label_precip_probability_value">Вероятность осадков %1$d%%</string>
+    <string name="label_updated_at">Обновлено %1$s</string>
+    <string name="label_cached">Кэшированные данные</string>
+    <string name="label_now">Сейчас</string>
+    <string name="label_air_quality_short">Воздух %1$s %2$d</string>
+    <string name="label_cold_risk">Простуда %1$s</string>
+    <string name="section_hourly">Почасовой прогноз</string>
+    <string name="section_life">Советы на день</string>
+    <string name="section_daily">Прогноз на несколько дней</string>
+    <string name="section_details">Подробные показатели</string>
+    <string name="section_aqi">Качество воздуха</string>
+    <string name="section_sun">Восход и закат</string>
+    <string name="daily_view_line">График</string>
+    <string name="daily_view_list">Список</string>
+    <string name="daily_view_detail">Подробнее</string>
+    <string name="aqi_empty">Нет данных о качестве воздуха</string>
+    <string name="aqi_primary_pollutant">Основной загрязнитель: %1$s</string>
+    <string name="sun_day_length">Долгота дня %1$s</string>
+    <string name="unit_percent">%1$d%%</string>
+    <string name="unit_hpa">%1$d hPa</string>
+    <string name="unit_mm">%1$s mm</string>
+    <string name="unit_kmh">%1$s km/h</string>
+    <string name="attribution">Данные о погоде предоставлены Open-Meteo, только для справки</string>
+    <string name="attribution_license">Некоммерческое использование · CC BY 4.0</string>
+
+    <!-- Управление городами -->
+    <string name="cities_title">Управление городами</string>
+    <string name="cities_saved">Добавленные города</string>
+    <string name="cities_add_title">Добавить город</string>
+    <string name="cities_search_placeholder">Поиск города или пиньиня, например 北京 / beijing / bj</string>
+    <string name="cities_search_empty">Подходящие города не найдены</string>
+    <string name="cities_search_hint">Введите название города или пиньинь для поиска</string>
+    <string name="cities_section_builtin">Встроенные города</string>
+    <string name="cities_section_online">Онлайн-поиск (Open-Meteo)</string>
+    <string name="cities_searching">Поиск…</string>
+    <string name="cities_online_failed">Ошибка онлайн-поиска: %1$s</string>
+    <string name="cities_online_empty">Другие онлайн-города не найдены</string>
+    <string name="cities_current">Текущий</string>
+    <string name="cities_pin">Закрепить сверху</string>
+    <string name="cities_pinned">Закреплён</string>
+    <string name="cities_located">Геопозиция</string>
+    <string name="cities_remove_last_hint">Оставьте хотя бы один город</string>
+    <string name="cities_delete_desc">Удалить %1$s</string>
+    <string name="cities_switch_desc">Перейти к %1$s</string>
+    <string name="cities_add_city_desc">Добавить город</string>
+    <string name="cities_clear_search_desc">Очистить поиск</string>
+
+    <!-- Детали дня -->
+    <string name="daily_detail_title">Прогноз на несколько дней</string>
+    <string name="detail_wind_max">Макс. ветер</string>
+    <string name="detail_uv">УФ-индекс</string>
+    <string name="detail_precip_prob">Вероятность осадков %1$d%%</string>
+    <string name="detail_sunrise_sunset">Восход %1$s · Закат %2$s</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_units">Единицы</string>
+    <string name="settings_temperature">Температура</string>
+    <string name="settings_wind">Ветер</string>
+    <string name="settings_visibility">Видимость</string>
+    <string name="settings_pressure">Давление</string>
+    <string name="settings_pressure_fixed">Фиксировано hPa</string>
+    <string name="settings_wind_beaufort">Шкала Бофорта</string>
+    <string name="settings_location">Геопозиция</string>
+    <string name="settings_location_city">Город по геопозиции</string>
+    <string name="settings_location_desc">Использует системную геолокацию (без сервисов Google), чтобы получить текущие координаты, и показывает «Текущее место» на главном экране и в управлении городами.</string>
+    <string name="settings_use_location">Использовать текущее место</string>
+    <string name="settings_relocating">Определение…</string>
+    <string name="settings_location_added">Добавлено: %1$s</string>
+    <string name="settings_about">О приложении</string>
+    <string name="settings_about_app">Название приложения</string>
+    <string name="settings_about_version">Версия</string>
+    <string name="settings_about_source">Источник данных</string>
+    <string name="settings_about_source_value">Open-Meteo (прогноз, качество воздуха, геокодирование)</string>
+    <string name="settings_about_disclaimer">Отказ от ответственности</string>
+    <string name="settings_about_disclaimer_value">Данные о погоде предоставлены Open-Meteo, только для справки</string>
+    <string name="settings_privacy">Конфиденциальность</string>
+    <string name="settings_privacy_body">В приложении нет аккаунтов, рекламы, аналитики и отчётов о сбоях. Системная геолокация считывается только при нажатии «Использовать текущее место» для запроса погоды по этим координатам в Open-Meteo. Добавленные города, кэш и настройки хранятся только на устройстве.</string>
+    <string name="settings_notification">Уведомления</string>
+    <string name="settings_ongoing_title">Постоянное уведомление</string>
+    <string name="settings_ongoing_desc">Постоянно показывает в панели уведомлений температуру текущего города и погоду на сегодня, обновляется вместе с обновлением погоды в приложении; при отключении сразу удаляется.</string>
+    <string name="notification_channel_name">Постоянная погода</string>
+    <string name="notification_channel_desc">Постоянно показывает погоду выбранного города в панели уведомлений</string>
+
+    <!-- Виджет главного экрана -->
+    <string name="widget_description">Показывает температуру, погоду и сегодняшние максимум/минимум выбранного города</string>
+    <string name="widget_loading">Загрузка погоды…</string>
+    <string name="widget_empty_city">Откройте приложение и выберите город</string>
+    <string name="widget_unavailable">Нет погоды, нажмите, чтобы открыть приложение</string>
+    <string name="widget_temperature_placeholder">--°</string>
+
+    <string name="uv_level_low">Низкий</string>
+    <string name="uv_level_moderate">Умеренный</string>
+    <string name="uv_level_high">Высокий</string>
+    <string name="uv_level_very_high">Очень высокий</string>
+    <string name="uv_level_extreme">Экстремальный</string>
+    <string name="error_generic">Не удалось получить погоду, повторите позже</string>
+</resources>

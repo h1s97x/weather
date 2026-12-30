@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wetter</string>
+    <string name="header_tagline">Wetter</string>
+
+    <!-- Allgemeine Aktionen -->
+    <string name="action_refresh">Aktualisieren</string>
+    <string name="action_refreshing">Aktualisiere…</string>
+    <string name="action_manage_cities">Städte</string>
+    <string name="action_settings">Einstellungen</string>
+    <string name="action_retry">Erneut versuchen</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_add">Hinzufügen</string>
+    <string name="action_added">Hinzugefügt</string>
+    <string name="action_edit">Bearbeiten</string>
+    <string name="action_done">Fertig</string>
+    <string name="action_more">Mehr</string>
+    <string name="action_about">Über Wetter</string>
+    <string name="banner_stale">Aktualisierung fehlgeschlagen, zeige Cache-Daten: %1$s</string>
+
+    <!-- Startseite -->
+    <string name="loading_weather">Wetter wird geladen…</string>
+    <string name="refreshing_weather">Aktualisiere…</string>
+    <string name="empty_no_data">Keine Wetterdaten</string>
+    <string name="label_temperature">Temperatur</string>
+    <string name="label_feels_like">Gefühlte Temperatur</string>
+    <string name="label_humidity">Luftfeuchtigkeit</string>
+    <string name="label_wind">Wind</string>
+    <string name="label_pressure">Luftdruck</string>
+    <string name="label_visibility">Sichtweite</string>
+    <string name="label_precipitation">Niederschlag</string>
+    <string name="label_uv">UV-Index</string>
+    <string name="label_precip_probability">Niederschlagswahrscheinlichkeit</string>
+    <string name="label_sunrise">Sonnenaufgang</string>
+    <string name="label_sunset">Sonnenuntergang</string>
+    <string name="label_high">Max.</string>
+    <string name="label_low">Min.</string>
+    <string name="label_yesterday">Gestern</string>
+    <string name="label_today">Heute</string>
+    <string name="label_today_high_low">Max. %1$s / Min. %2$s</string>
+    <string name="label_precip_probability_value">Niederschlagswahrscheinlichkeit %1$d%%</string>
+    <string name="label_updated_at">Aktualisiert %1$s</string>
+    <string name="label_cached">Cache-Daten</string>
+    <string name="label_now">Jetzt</string>
+    <string name="label_air_quality_short">Luft%1$s %2$d</string>
+    <string name="label_cold_risk">Erkältung %1$s</string>
+    <string name="section_hourly">Stündliche Vorhersage</string>
+    <string name="section_life">Alltagstipps</string>
+    <string name="section_daily">Mehrtagesvorhersage</string>
+    <string name="section_details">Detaillierte Werte</string>
+    <string name="section_aqi">Luftqualität</string>
+    <string name="section_sun">Sonnenauf- und -untergang</string>
+    <string name="daily_view_line">Diagramm</string>
+    <string name="daily_view_list">Liste</string>
+    <string name="daily_view_detail">Details ansehen</string>
+    <string name="aqi_empty">Keine Luftqualitätsdaten</string>
+    <string name="aqi_primary_pollutant">Hauptschadstoff: %1$s</string>
+    <string name="sun_day_length">Tageslänge %1$s</string>
+    <string name="unit_percent">%1$d%%</string>
+    <string name="unit_hpa">%1$d hPa</string>
+    <string name="unit_mm">%1$s mm</string>
+    <string name="unit_kmh">%1$s km/h</string>
+    <string name="attribution">Wetterdaten von Open-Meteo, nur zur Orientierung</string>
+    <string name="attribution_license">Nicht kommerziell · CC BY 4.0</string>
+
+    <!-- Städteverwaltung -->
+    <string name="cities_title">Städte verwalten</string>
+    <string name="cities_saved">Hinzugefügte Städte</string>
+    <string name="cities_add_title">Stadt hinzufügen</string>
+    <string name="cities_search_placeholder">Stadtname oder Pinyin suchen, z. B. 北京 / beijing / bj</string>
+    <string name="cities_search_empty">Keine passenden Städte gefunden</string>
+    <string name="cities_search_hint">Stadtnamen oder Pinyin eingeben, um zu suchen</string>
+    <string name="cities_section_builtin">Integrierte Städte</string>
+    <string name="cities_section_online">Online-Suche (Open-Meteo)</string>
+    <string name="cities_searching">Suche…</string>
+    <string name="cities_online_failed">Online-Suche fehlgeschlagen: %1$s</string>
+    <string name="cities_online_empty">Keine weiteren Online-Städte gefunden</string>
+    <string name="cities_current">Aktuell</string>
+    <string name="cities_pin">Oben anheften</string>
+    <string name="cities_pinned">Angeheftet</string>
+    <string name="cities_located">Standort</string>
+    <string name="cities_remove_last_hint">Mindestens eine Stadt behalten</string>
+    <string name="cities_delete_desc">%1$s löschen</string>
+    <string name="cities_switch_desc">Zu %1$s wechseln</string>
+    <string name="cities_add_city_desc">Stadt hinzufügen</string>
+    <string name="cities_clear_search_desc">Suche leeren</string>
+
+    <!-- Tagesdetails -->
+    <string name="daily_detail_title">Mehrtagesvorhersage</string>
+    <string name="detail_wind_max">Max. Wind</string>
+    <string name="detail_uv">UV-Index</string>
+    <string name="detail_precip_prob">Niederschlagswahrscheinlichkeit %1$d%%</string>
+    <string name="detail_sunrise_sunset">Sonnenaufgang %1$s · Sonnenuntergang %2$s</string>
+
+    <!-- Einstellungen -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_units">Einheiten</string>
+    <string name="settings_temperature">Temperatur</string>
+    <string name="settings_wind">Wind</string>
+    <string name="settings_visibility">Sichtweite</string>
+    <string name="settings_pressure">Luftdruck</string>
+    <string name="settings_pressure_fixed">Fest hPa</string>
+    <string name="settings_wind_beaufort">Beaufort-Skala</string>
+    <string name="settings_location">Standort</string>
+    <string name="settings_location_city">Standortstadt</string>
+    <string name="settings_location_desc">Nutzt den Systemstandort (ohne Google-Dienste), um die aktuellen Koordinaten zu ermitteln, und zeigt „Aktueller Standort“ auf der Startseite und in der Städteverwaltung.</string>
+    <string name="settings_use_location">Aktuellen Standort verwenden</string>
+    <string name="settings_relocating">Ortung…</string>
+    <string name="settings_location_added">Hinzugefügt: %1$s</string>
+    <string name="settings_about">Über Wetter</string>
+    <string name="settings_about_app">App-Name</string>
+    <string name="settings_about_version">Version</string>
+    <string name="settings_about_source">Datenquelle</string>
+    <string name="settings_about_source_value">Open-Meteo (Vorhersage, Luftqualität, Geokodierung)</string>
+    <string name="settings_about_disclaimer">Haftungsausschluss</string>
+    <string name="settings_about_disclaimer_value">Wetterdaten stammen von Open-Meteo und dienen nur zur Orientierung</string>
+    <string name="settings_privacy">Datenschutz</string>
+    <string name="settings_privacy_body">Diese App hat keine Konten, Werbung, Analyse- oder Absturzberichte. Der Systemstandort wird nur gelesen, wenn du „Aktuellen Standort verwenden“ tippst, um bei Open-Meteo das Wetter für diese Koordinaten abzufragen. Gespeicherte Städte, Cache und Einstellungen bleiben auf diesem Gerät.</string>
+    <string name="settings_notification">Benachrichtigungen</string>
+    <string name="settings_ongoing_title">Dauerbenachrichtigung</string>
+    <string name="settings_ongoing_desc">Zeigt dauerhaft die Temperatur der aktuellen Stadt und das heutige Wetter in der Benachrichtigungsleiste an, aktualisiert bei Aktualisierungen in der App; wird beim Ausschalten sofort entfernt.</string>
+    <string name="notification_channel_name">Dauerwetter</string>
+    <string name="notification_channel_desc">Zeigt dauerhaft das Wetter der ausgewählten Stadt in der Benachrichtigungsleiste an</string>
+
+    <!-- Startbildschirm-Widget -->
+    <string name="widget_description">Zeigt Temperatur, Wetter und heutiges Hoch/Tief der ausgewählten Stadt an</string>
+    <string name="widget_loading">Wetter wird geladen…</string>
+    <string name="widget_empty_city">App öffnen und Stadt auswählen</string>
+    <string name="widget_unavailable">Kein Wetter, tippen zum Öffnen der App</string>
+    <string name="widget_temperature_placeholder">--°</string>
+
+    <string name="uv_level_low">Niedrig</string>
+    <string name="uv_level_moderate">Mäßig</string>
+    <string name="uv_level_high">Hoch</string>
+    <string name="uv_level_very_high">Sehr hoch</string>
+    <string name="uv_level_extreme">Extrem</string>
+    <string name="error_generic">Wetter konnte nicht geladen werden, bitte später erneut versuchen</string>
+</resources>
