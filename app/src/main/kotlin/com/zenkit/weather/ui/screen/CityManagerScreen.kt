@@ -559,7 +559,7 @@ private fun CityCard(
             if (aqi != null) {
                 texts.text(WeatherTextKey.CITY_CARD_AIR_PATTERN, aqi.levelName, aqi.aqi)
             } else {
-                LifeIndexCalculator.compute(snapshot, null)
+                LifeIndexCalculator.compute(snapshot, null, texts)
                     .firstOrNull { it.kind == LifeIndexKind.COLD }
                     ?.summary
             }

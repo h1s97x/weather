@@ -232,7 +232,7 @@ fun WeatherScreen(
                             }
                         }
                         item(key = "life") {
-                            val lifeItems = remember(snapshot, aqi) { LifeIndexCalculator.compute(snapshot, aqi) }
+                            val lifeItems = remember(snapshot, aqi, texts) { LifeIndexCalculator.compute(snapshot, aqi, texts) }
                             RevealOnEnter(key = "life|$revealKey", index = 1) { LifeCard(lifeItems) }
                         }
                         item(key = "hourly") {
@@ -670,6 +670,7 @@ private fun CardTitle(text: String, modifier: Modifier = Modifier) {
 private fun LifeCard(items: List<LifeIndex>) {
     if (items.isEmpty()) return
     val colors = WeatherTheme.colors
+    val texts = rememberWeatherTexts()
     WeatherCard {
         CardTitle(stringResource(R.string.section_life))
         Spacer(Modifier.height(12.dp))
@@ -685,7 +686,7 @@ private fun LifeCard(items: List<LifeIndex>) {
                 ) {
                     LifeIllustration(kind = item.kind, modifier = Modifier.size(46.dp), dark = colors.isDark)
                     Spacer(Modifier.height(8.dp))
-                    Text(text = item.kind.title, fontSize = 12.sp, color = colors.cardMuted)
+                    Text(text = texts.text(item.kind.titleKey), fontSize = 12.sp, color = colors.cardMuted)
                     Spacer(Modifier.height(1.dp))
                     Text(
                         text = item.summary,
