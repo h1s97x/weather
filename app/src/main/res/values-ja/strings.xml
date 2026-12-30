@@ -329,4 +329,11 @@
     <string name="label_wind_gust">突風</string>
     <string name="label_dew_point">露点</string>
     <string name="label_cloud_cover">雲量</string>
+
+    <string name="precip_nowcast_dry">今後2時間は降水なし</string>
+    <string name="precip_nowcast_now_stopping_pattern">降水あり、約%1$d分後に弱まるか止む見込み</string>
+    <string name="precip_nowcast_now_long">降水あり、今後2時間続く見込み</string>
+    <string name="precip_nowcast_later_pattern">約%1$d分後に降水の見込み</string>
+
+    <string name="section_precip_nowcast">今後2時間の降水</string>
 </resources>

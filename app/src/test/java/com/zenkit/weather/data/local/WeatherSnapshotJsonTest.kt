@@ -2,6 +2,7 @@ package com.zenkit.weather.data.local
 
 import com.zenkit.weather.TestFixtures
 import com.zenkit.weather.data.WeatherDataException
+import com.zenkit.weather.domain.model.MinutelyPoint
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -106,6 +107,25 @@ class WeatherSnapshotJsonTest {
     }
 
     @Test
+    fun `round trip preserves minutely points`() {
+        val base = TestFixtures.sampleSnapshot(fetchedAtMillis = 789L)
+        val original = base.copy(
+            minutely = listOf(
+                MinutelyPoint("2026-12-28T15:00", 0.5, 60),
+                MinutelyPoint("2026-12-28T15:15", 0.0, null),
+            ),
+        )
+
+        val decoded = WeatherSnapshotJson.decode(WeatherSnapshotJson.encode(original))
+
+        assertEquals(original, decoded)
+        assertEquals(2, decoded.minutely.size)
+        assertEquals(0.5, decoded.minutely[0].precipitationMm)
+        assertEquals(60, decoded.minutely[0].precipitationProbability)
+        assertNull(decoded.minutely[1].precipitationProbability)
+    }
+
+    @Test
     fun `v1 cache json without new fields decodes with nulls`() {
         val v1 = """
             {
@@ -138,6 +158,7 @@ class WeatherSnapshotJsonTest {
         assertNull(decoded.current.dewPointC)
         assertNull(decoded.current.cloudCoverPercent)
         assertNull(decoded.airQuality)
+        assertTrue(decoded.minutely.isEmpty())
     }
 
     @Test

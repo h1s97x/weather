@@ -161,6 +161,62 @@ class OpenMeteoParserTest {
     }
 
     @Test
+    fun `parses minutely_15 from current time and caps at eight steps`() {
+        val json = """
+            {
+              "current": {"time": "2026-12-28T15:00", "temperature_2m": 1.0, "weather_code": 0},
+              "hourly": {"time": [], "temperature_2m": [], "weather_code": []},
+              "daily": {"time": [], "weather_code": [], "temperature_2m_max": [], "temperature_2m_min": []},
+              "minutely_15": {
+                "time": ["2026-12-28T14:45", "2026-12-28T15:00", "2026-12-28T15:15", "2026-12-28T15:30", "2026-12-28T15:45", "2026-12-28T16:00", "2026-12-28T16:15", "2026-12-28T16:30", "2026-12-28T16:45", "2026-12-28T17:00", "2026-12-28T17:15", "2026-12-28T17:30"],
+                "precipitation": [0.4, 0.5, 0.2, 0.0, 0.1, 0.3, 0.0, 0.0, 0.6, 0.7, 0.8, 0.9],
+                "precipitation_probability": [5, null, 25, 35, 45, 55, 65, 75, 85, 95, 99, 100]
+              }
+            }
+        """.trimIndent()
+
+        val minutely = OpenMeteoParser.parse(json, fetchedAtMillis = 1L).minutely
+
+        assertEquals(8, minutely.size)
+        assertEquals("2026-12-28T15:00", minutely.first().time)
+        assertEquals(0.5, minutely.first().precipitationMm)
+        assertNull(minutely.first().precipitationProbability)
+        assertEquals(25, minutely[1].precipitationProbability)
+        assertEquals("2026-12-28T16:45", minutely.last().time)
+        assertEquals(0.6, minutely.last().precipitationMm)
+        assertEquals(85, minutely.last().precipitationProbability)
+    }
+
+    @Test
+    fun `minutely_15 entries with null values are skipped`() {
+        val json = """
+            {
+              "current": {"time": "2026-12-28T15:00", "temperature_2m": 1.0, "weather_code": 0},
+              "hourly": {"time": [], "temperature_2m": [], "weather_code": []},
+              "daily": {"time": [], "weather_code": [], "temperature_2m_max": [], "temperature_2m_min": []},
+              "minutely_15": {
+                "time": ["2026-12-28T15:00", null, "2026-12-28T15:15", "2026-12-28T15:30"],
+                "precipitation": [null, 0.4, 0.0, 0.2],
+                "precipitation_probability": [10, 20, null, 30]
+              }
+            }
+        """.trimIndent()
+
+        val minutely = OpenMeteoParser.parse(json, fetchedAtMillis = 1L).minutely
+
+        assertEquals(listOf("2026-12-28T15:15", "2026-12-28T15:30"), minutely.map { it.time })
+        assertNull(minutely.first().precipitationProbability)
+        assertEquals(0.2, minutely.last().precipitationMm)
+        assertEquals(30, minutely.last().precipitationProbability)
+    }
+
+    @Test
+    fun `missing minutely_15 block yields empty list`() {
+        val snapshot = OpenMeteoParser.parse(TestFixtures.SAMPLE_JSON, fetchedAtMillis = 1L)
+        assertTrue(snapshot.minutely.isEmpty())
+    }
+
+    @Test
     fun `api error payload throws weather data exception with reason`() {
         val json = """{"error":true,"reason":"Latitude must be in range of -90 to 90"}"""
         val error = assertFailsWith<WeatherDataException> { OpenMeteoParser.parse(json, 1L) }

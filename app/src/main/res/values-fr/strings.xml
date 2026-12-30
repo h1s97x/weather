@@ -329,4 +329,11 @@
     <string name="label_wind_gust">Rafales</string>
     <string name="label_dew_point">Point de rosée</string>
     <string name="label_cloud_cover">Couverture nuageuse</string>
+
+    <string name="precip_nowcast_dry">Aucune précipitation dans les 2 prochaines heures</string>
+    <string name="precip_nowcast_now_stopping_pattern">Pluie en cours, faiblissant ou cessant dans environ %1$d min</string>
+    <string name="precip_nowcast_now_long">Pluie en cours, susceptible de durer 2 heures</string>
+    <string name="precip_nowcast_later_pattern">Précipitations prévues dans environ %1$d min</string>
+
+    <string name="section_precip_nowcast">Précipitations, 2 prochaines heures</string>
 </resources>

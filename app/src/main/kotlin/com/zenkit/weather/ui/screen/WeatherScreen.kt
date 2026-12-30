@@ -98,6 +98,7 @@ import com.zenkit.weather.domain.mapping.WeatherCodeMapper
 import com.zenkit.weather.domain.model.AirQualityData
 import com.zenkit.weather.domain.model.CurrentWeather
 import com.zenkit.weather.domain.model.DailyPoint
+import com.zenkit.weather.domain.model.MinutelyPoint
 import com.zenkit.weather.domain.model.TemperatureUnit
 import com.zenkit.weather.domain.model.WeatherSettings
 import com.zenkit.weather.domain.model.WeatherSnapshot
@@ -105,6 +106,7 @@ import com.zenkit.weather.domain.weather.HourlyChart
 import com.zenkit.weather.domain.weather.HourlyStrip
 import com.zenkit.weather.domain.weather.HourlyStripItem
 import com.zenkit.weather.domain.weather.MoonPhaseCalculator
+import com.zenkit.weather.domain.weather.PrecipNowcastCalculator
 import com.zenkit.weather.domain.weather.SunCycle
 import com.zenkit.weather.domain.weather.SunCycleCalculator
 import com.zenkit.weather.domain.weather.WeatherSlices
@@ -231,17 +233,24 @@ fun WeatherScreen(
                                 CurrentBlock(snapshot, state, animatedPalette, today, aqi)
                             }
                         }
+                        if (snapshot.minutely.isNotEmpty()) {
+                            item(key = "precip") {
+                                RevealOnEnter(key = "precip|$revealKey", index = 1) {
+                                    PrecipNowcastCard(snapshot.minutely, snapshot.current.time)
+                                }
+                            }
+                        }
                         item(key = "life") {
                             val lifeItems = remember(snapshot, aqi, texts) { LifeIndexCalculator.compute(snapshot, aqi, texts) }
-                            RevealOnEnter(key = "life|$revealKey", index = 1) { LifeCard(lifeItems) }
+                            RevealOnEnter(key = "life|$revealKey", index = 2) { LifeCard(lifeItems) }
                         }
                         item(key = "hourly") {
-                            RevealOnEnter(key = "hourly|$revealKey", index = 2) {
+                            RevealOnEnter(key = "hourly|$revealKey", index = 3) {
                                 HourlyCard(snapshot, state.settings.temperatureUnit, today)
                             }
                         }
                         item(key = "daily") {
-                            RevealOnEnter(key = "daily|$revealKey", index = 3) {
+                            RevealOnEnter(key = "daily|$revealKey", index = 4) {
                                 DailyCard(
                                     snapshot = snapshot,
                                     tempUnit = state.settings.temperatureUnit,
@@ -251,10 +260,10 @@ fun WeatherScreen(
                             }
                         }
                         item(key = "aqi") {
-                            RevealOnEnter(key = "aqi|$revealKey", index = 4) { AqiCard(snapshot.airQuality, aqi) }
+                            RevealOnEnter(key = "aqi|$revealKey", index = 5) { AqiCard(snapshot.airQuality, aqi) }
                         }
                         item(key = "metrics") {
-                            RevealOnEnter(key = "metrics|$revealKey", index = 5) {
+                            RevealOnEnter(key = "metrics|$revealKey", index = 6) {
                                 MetricsCard(snapshot, state.settings, today)
                             }
                         }
@@ -266,7 +275,7 @@ fun WeatherScreen(
                                 it.moonPhase != null || it.moonrise != null || it.moonset != null
                             } == true
                             if (cycle != null || hasMoon) {
-                                RevealOnEnter(key = "sun|$revealKey", index = 6) { SunCard(cycle, today) }
+                                RevealOnEnter(key = "sun|$revealKey", index = 7) { SunCard(cycle, today) }
                             }
                         }
                         item(key = "footer") { Footer(snapshot, state.fromCache, animatedPalette) }
@@ -702,6 +711,72 @@ private fun LifeCard(items: List<LifeIndex>) {
                         color = colors.cardMuted,
                         maxLines = 4,
                         overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PrecipNowcastCard(minutely: List<MinutelyPoint>, nowIso: String) {
+    val colors = WeatherTheme.colors
+    val texts = rememberWeatherTexts()
+    val nowcast = remember(minutely, nowIso, texts) {
+        PrecipNowcastCalculator.compute(minutely, nowIso, texts)
+    }
+    if (nowcast == null) return
+    val maxBarHeight = 56.dp
+    val minBarHeight = 8.dp
+    val dryBarHeight = 3.dp
+    WeatherCard {
+        CardTitle(stringResource(R.string.section_precip_nowcast))
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = nowcast.summary,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Medium,
+            color = colors.cardText,
+        )
+        Spacer(Modifier.height(10.dp))
+        Row(modifier = Modifier.fillMaxWidth()) {
+            nowcast.steps.forEachIndexed { index, step ->
+                Column(
+                    modifier = Modifier.weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(maxBarHeight),
+                        contentAlignment = Alignment.BottomCenter,
+                    ) {
+                        val wet = step.level > 0f
+                        val barHeight = if (wet) {
+                            minBarHeight + (maxBarHeight - minBarHeight) * step.level
+                        } else {
+                            dryBarHeight
+                        }
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth(0.56f)
+                                .height(barHeight)
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(if (wet) colors.rainHint else colors.rainHint.copy(alpha = 0.2f)),
+                        )
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    val label = when {
+                        index == 0 -> stringResource(R.string.label_now)
+                        index % 2 == 0 -> TimeLabels.clockLabel(step.timeIso)
+                        else -> ""
+                    }
+                    Text(
+                        text = label,
+                        fontSize = 10.sp,
+                        color = colors.cardMuted,
+                        maxLines = 1,
+                        overflow = TextOverflow.Clip,
                     )
                 }
             }

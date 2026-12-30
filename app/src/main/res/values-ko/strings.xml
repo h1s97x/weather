@@ -329,4 +329,11 @@
     <string name="label_wind_gust">돌풍</string>
     <string name="label_dew_point">이슬점</string>
     <string name="label_cloud_cover">구름량</string>
+
+    <string name="precip_nowcast_dry">향후 2시간 강수 없음</string>
+    <string name="precip_nowcast_now_stopping_pattern">현재 강수 중, 약 %1$d분 후 약해지거나 그침</string>
+    <string name="precip_nowcast_now_long">현재 강수 중, 향후 2시간 지속 가능</string>
+    <string name="precip_nowcast_later_pattern">약 %1$d분 후 강수 시작 예상</string>
+
+    <string name="section_precip_nowcast">향후 2시간 강수</string>
 </resources>

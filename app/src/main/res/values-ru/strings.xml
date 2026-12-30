@@ -329,4 +329,11 @@
     <string name="label_wind_gust">Порывы ветра</string>
     <string name="label_dew_point">Точка росы</string>
     <string name="label_cloud_cover">Облачность</string>
+
+    <string name="precip_nowcast_dry">В ближайшие 2 часа осадков не ожидается</string>
+    <string name="precip_nowcast_now_stopping_pattern">Сейчас идёт дождь, ослабеет или прекратится примерно через %1$d мин</string>
+    <string name="precip_nowcast_now_long">Сейчас идёт дождь, возможно, продлится 2 часа</string>
+    <string name="precip_nowcast_later_pattern">Осадки ожидаются примерно через %1$d мин</string>
+
+    <string name="section_precip_nowcast">Осадки на ближайшие 2 часа</string>
 </resources>

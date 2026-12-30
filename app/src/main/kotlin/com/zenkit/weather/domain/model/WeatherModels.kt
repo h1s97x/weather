@@ -57,6 +57,15 @@ data class DailyPoint(
 )
 
 /**
+ * 15 分钟降水临近预报点（Open-Meteo minutely_15），precipitationMm 为该 15 分钟区间的降水量（mm）。
+ */
+data class MinutelyPoint(
+    val time: String,
+    val precipitationMm: Double,
+    val precipitationProbability: Int? = null,
+)
+
+/**
  * 空气质量（Open-Meteo Air Quality API current 块），浓度单位 μg/m³。
  */
 data class AirQualityData(
@@ -82,4 +91,6 @@ data class WeatherSnapshot(
     val daily: List<DailyPoint>,
     val fetchedAtMillis: Long,
     val airQuality: AirQualityData? = null,
+    /** 未来 2 小时 15 分钟降水临近预报（当前时刻起最多 8 个时次）；旧缓存可能为空。 */
+    val minutely: List<MinutelyPoint> = emptyList(),
 )

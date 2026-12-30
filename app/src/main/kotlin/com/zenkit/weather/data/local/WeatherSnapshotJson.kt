@@ -5,6 +5,7 @@ import com.zenkit.weather.domain.model.AirQualityData
 import com.zenkit.weather.domain.model.CurrentWeather
 import com.zenkit.weather.domain.model.DailyPoint
 import com.zenkit.weather.domain.model.HourlyPoint
+import com.zenkit.weather.domain.model.MinutelyPoint
 import com.zenkit.weather.domain.model.WeatherSnapshot
 import org.json.JSONArray
 import org.json.JSONException
@@ -12,7 +13,7 @@ import org.json.JSONObject
 
 /**
  * 缓存快照的 JSON 编解码（org.json），与 Open-Meteo 原始响应解耦，便于缓存结构演进。
- * 新增字段（能见度、空气质量、月相、阵风、露点、云量）均按可选读取，兼容 v1 旧缓存。
+ * 新增字段（能见度、空气质量、月相、阵风、露点、云量、15 分钟临近预报）均按可选读取，兼容 v1 旧缓存。
  */
 object WeatherSnapshotJson {
 
@@ -101,6 +102,23 @@ object WeatherSnapshotJson {
                 },
             )
         }
+
+        if (snapshot.minutely.isNotEmpty()) {
+            root.put(
+                "minutely",
+                JSONArray().apply {
+                    snapshot.minutely.forEach { m ->
+                        put(
+                            JSONObject().apply {
+                                put("time", m.time)
+                                put("precipitationMm", m.precipitationMm)
+                                putNullable("precipitationProbability", m.precipitationProbability)
+                            },
+                        )
+                    }
+                },
+            )
+        }
         return root.toString()
     }
 
@@ -170,6 +188,16 @@ object WeatherSnapshotJson {
                     europeanAqi = a.optNullableInt("europeanAqi"),
                 )
             }
+            val minutely = root.optJSONArray("minutely")?.let { arr ->
+                (0 until arr.length()).map { i ->
+                    val o = arr.getJSONObject(i)
+                    MinutelyPoint(
+                        time = o.getString("time"),
+                        precipitationMm = o.getDouble("precipitationMm"),
+                        precipitationProbability = o.optNullableInt("precipitationProbability"),
+                    )
+                }
+            }.orEmpty()
             return WeatherSnapshot(
                 timezone = root.getString("timezone"),
                 utcOffsetSeconds = root.getInt("utcOffsetSeconds"),
@@ -178,6 +206,7 @@ object WeatherSnapshotJson {
                 daily = daily,
                 fetchedAtMillis = root.getLong("fetchedAtMillis"),
                 airQuality = airQuality,
+                minutely = minutely,
             )
         } catch (e: JSONException) {
             throw WeatherDataException("缓存数据损坏：${e.message}", e)

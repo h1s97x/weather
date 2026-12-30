@@ -329,4 +329,11 @@
     <string name="label_wind_gust">Böen</string>
     <string name="label_dew_point">Taupunkt</string>
     <string name="label_cloud_cover">Bewölkung</string>
+
+    <string name="precip_nowcast_dry">Kein Niederschlag in den nächsten 2 Stunden</string>
+    <string name="precip_nowcast_now_stopping_pattern">Derzeit Regen, schwächer oder endet in etwa %1$d Min.</string>
+    <string name="precip_nowcast_now_long">Derzeit Regen, wahrscheinlich die nächsten 2 Stunden anhaltend</string>
+    <string name="precip_nowcast_later_pattern">Niederschlag in etwa %1$d Min. erwartet</string>
+
+    <string name="section_precip_nowcast">Niederschlag, nächste 2 Stunden</string>
 </resources>

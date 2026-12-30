@@ -173,6 +173,10 @@ enum class WeatherTextKey(@StringRes val resId: Int, val zh: String) {
     LIFE_ALLERGY_MEDIUM_DETAIL(R.string.life_allergy_medium_detail, "空气较干燥，敏感人群注意保湿，减少长时间户外停留。"),
     LIFE_ALLERGY_LESS_SUMMARY(R.string.life_allergy_less_summary, "少发过敏"),
     LIFE_ALLERGY_LESS_DETAIL(R.string.life_allergy_less_detail, "湿度适中，过敏原不易扩散，过敏发生几率较低。"),
+    PRECIP_NOWCAST_DRY(R.string.precip_nowcast_dry, "未来 2 小时无降水"),
+    PRECIP_NOWCAST_NOW_STOPPING_PATTERN(R.string.precip_nowcast_now_stopping_pattern, "正在降水，预计约 %1\$d 分钟后减弱或停止"),
+    PRECIP_NOWCAST_NOW_LONG(R.string.precip_nowcast_now_long, "正在降水，未来 2 小时可能持续"),
+    PRECIP_NOWCAST_LATER_PATTERN(R.string.precip_nowcast_later_pattern, "预计约 %1\$d 分钟后开始降水"),
 }
 
 /**

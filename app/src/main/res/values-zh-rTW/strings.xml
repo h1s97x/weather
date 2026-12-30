@@ -329,4 +329,11 @@
     <string name="label_wind_gust">陣風</string>
     <string name="label_dew_point">露點</string>
     <string name="label_cloud_cover">雲量</string>
+
+    <string name="precip_nowcast_dry">未來 2 小時無降水</string>
+    <string name="precip_nowcast_now_stopping_pattern">正在降水，預計約 %1$d 分鐘後減弱或停止</string>
+    <string name="precip_nowcast_now_long">正在降水，未來 2 小時可能持續</string>
+    <string name="precip_nowcast_later_pattern">預計約 %1$d 分鐘後開始降水</string>
+
+    <string name="section_precip_nowcast">未來 2 小時降水</string>
 </resources>

@@ -4,6 +4,7 @@ import com.zenkit.weather.data.WeatherDataException
 import com.zenkit.weather.domain.model.CurrentWeather
 import com.zenkit.weather.domain.model.DailyPoint
 import com.zenkit.weather.domain.model.HourlyPoint
+import com.zenkit.weather.domain.model.MinutelyPoint
 import com.zenkit.weather.domain.model.WeatherSnapshot
 import org.json.JSONArray
 import org.json.JSONException
@@ -15,6 +16,10 @@ import org.json.JSONObject
  * 响应结构参考：https://open-meteo.com/en/docs （2026-12 实测字段）
  */
 object OpenMeteoParser {
+
+    /** 临近预报最多保留当前时刻起未来 2 小时（8 个 15 分钟时次）。 */
+    const val NOWCAST_STEPS = 8
+    private const val NOWCAST_TIME_LENGTH = 16
 
     fun parse(json: String, fetchedAtMillis: Long): WeatherSnapshot {
         try {
@@ -37,6 +42,10 @@ object OpenMeteoParser {
                 ?: throw WeatherDataException("缺少 daily 字段")
             val daily = parseDaily(dailyJson)
 
+            val minutely = root.optJSONObject("minutely_15")
+                ?.let { parseMinutely(it, current.time) }
+                ?: emptyList()
+
             return WeatherSnapshot(
                 timezone = timezone,
                 utcOffsetSeconds = utcOffsetSeconds,
@@ -44,6 +53,7 @@ object OpenMeteoParser {
                 hourly = hourly,
                 daily = daily,
                 fetchedAtMillis = fetchedAtMillis,
+                minutely = minutely,
             )
         } catch (e: JSONException) {
             throw WeatherDataException("天气数据格式异常：${e.message}", e)
@@ -134,6 +144,30 @@ object OpenMeteoParser {
                         moonPhase = moonPhases?.optNullableDouble(i)?.let { fraction ->
                             ((fraction % 1.0) + 1.0) % 1.0
                         },
+                    ),
+                )
+            }
+        }
+    }
+
+    private fun parseMinutely(o: JSONObject, nowIso: String): List<MinutelyPoint> {
+        val times = o.optJSONArray("time") ?: return emptyList()
+        val amounts = o.optJSONArray("precipitation") ?: return emptyList()
+        val probs = o.optJSONArray("precipitation_probability")
+        val count = minOf(times.length(), amounts.length())
+        val now = nowIso.take(NOWCAST_TIME_LENGTH)
+        return buildList {
+            for (i in 0 until count) {
+                if (size >= NOWCAST_STEPS) break
+                val time = times.optNullableString(i) ?: continue
+                // ISO 本地时间字符串可直接按字典序比较：只保留当前时刻及之后的 15 分钟时次
+                if (time.take(NOWCAST_TIME_LENGTH) < now) continue
+                val amount = amounts.optNullableDouble(i) ?: continue
+                add(
+                    MinutelyPoint(
+                        time = time,
+                        precipitationMm = amount,
+                        precipitationProbability = probs?.optNullableInt(i),
                     ),
                 )
             }
