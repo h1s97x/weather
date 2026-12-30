@@ -46,7 +46,8 @@ object AqiForecastCalculator {
     ): AqiForecast? {
         if (air == null || air.hourly.isEmpty()) return null
         val now = TimeLabels.parseDateTime(nowIso) ?: return null
-        val samples = air.hourly.mapNotNull { point -> sample(point, texts) }
+        // 先按时间升序排列，保证同值峰值取最早时次（不依赖输入顺序）
+        val samples = air.hourly.mapNotNull { point -> sample(point, texts) }.sortedWith(compareBy { it.at })
         if (samples.isEmpty()) return null
         val windowEnd = now.plusHours(WINDOW_HOURS)
         val windowPeak = samples
