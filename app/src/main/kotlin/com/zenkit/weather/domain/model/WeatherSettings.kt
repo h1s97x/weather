@@ -27,4 +27,6 @@ data class WeatherSettings(
     val visibilityUnit: VisibilityUnit = VisibilityUnit.KILOMETER,
     /** 是否在通知栏常驻显示当前城市天气（默认关闭）。 */
     val ongoingNotification: Boolean = false,
+    /** 是否开启本地阈值提醒（降雨 / 高温 / 低温 / 空气质量，默认关闭）。 */
+    val weatherAlertsEnabled: Boolean = false,
 )

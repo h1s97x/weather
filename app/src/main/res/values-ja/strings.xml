@@ -122,6 +122,22 @@
     <string name="settings_ongoing_desc">通知シェードに現在の都市の気温と今日の天気を常時表示し、アプリ内の天気更新に合わせて更新します。オフにするとすぐに削除されます。</string>
     <string name="notification_channel_name">常駐天気</string>
     <string name="notification_channel_desc">通知シェードに選択中の都市の天気を常時表示します</string>
+    <string name="settings_alerts_title">天気アラート</string>
+    <string name="settings_alerts_desc">雨・高温・低温・大気質がローカルしきい値に達したときに通知します。約1時間ごとにバックグラウンドで確認します。</string>
+    <string name="settings_alerts_permission_hint">天気アラートと常駐通知を受け取るには通知権限が必要です。許可するか、システム設定で有効にしてください。</string>
+    <string name="settings_alerts_grant">通知を許可</string>
+    <string name="settings_alerts_open_settings">システム設定</string>
+    <string name="notification_alert_channel_name">天気アラート</string>
+    <string name="notification_alert_channel_desc">雨・気温・大気質のローカルしきい値アラート</string>
+    <string name="alert_rain_title">降雨アラート</string>
+    <string name="alert_rain_now_message">現在雨が降っています。外出時は傘をお持ちください。</string>
+    <string name="alert_rain_upcoming_message">%1$s 前後の降水確率は %2$d%% です。外出時は傘をお持ちください。</string>
+    <string name="alert_heat_title">高温アラート</string>
+    <string name="alert_heat_message">今日の最高気温は %1$d°C の見込みです。熱中症に注意し、こまめに水分補給をしてください。</string>
+    <string name="alert_cold_title">低温アラート</string>
+    <string name="alert_cold_message">今日の最低気温は %1$d°C の見込みです。防寒と風邪予防に注意してください。</string>
+    <string name="alert_air_title">大気質アラート</string>
+    <string name="alert_air_message">現在の大気質指数は %1$d です。屋外での活動を控え、敏感な方は対策を取ってください。</string>
 
     <!-- ホーム画面ウィジェット -->
     <string name="widget_description">選択中の都市の気温、天気、今日の最高・最低気温を表示します</string>

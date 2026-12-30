@@ -122,6 +122,22 @@
     <string name="settings_ongoing_desc">Affiche en permanence la température de la ville actuelle et la météo du jour dans la barre de notifications, mise à jour avec les actualisations de l’application ; supprimée dès la désactivation.</string>
     <string name="notification_channel_name">Météo permanente</string>
     <string name="notification_channel_desc">Affiche en permanence la météo de la ville sélectionnée dans la barre de notifications</string>
+    <string name="settings_alerts_title">Alertes météo</string>
+    <string name="settings_alerts_desc">Notifie lorsque la pluie, les températures élevées/basses ou la qualité de l’air dépassent un seuil local ; vérifié en arrière-plan environ une fois par heure.</string>
+    <string name="settings_alerts_permission_hint">L’autorisation de notifications est nécessaire pour les alertes météo et la notification permanente. Accordez-la ou activez-la dans les paramètres système.</string>
+    <string name="settings_alerts_grant">Autoriser les notifications</string>
+    <string name="settings_alerts_open_settings">Paramètres système</string>
+    <string name="notification_alert_channel_name">Alertes météo</string>
+    <string name="notification_alert_channel_desc">Alertes par seuils locaux de pluie, température et qualité de l’air</string>
+    <string name="alert_rain_title">Alerte pluie</string>
+    <string name="alert_rain_now_message">Il pleut actuellement. Prenez un parapluie en sortant.</string>
+    <string name="alert_rain_upcoming_message">La probabilité de précipitations est de %2$d%% vers %1$s. Prenez un parapluie en sortant.</string>
+    <string name="alert_heat_title">Alerte chaleur</string>
+    <string name="alert_heat_message">La maximale du jour pourrait atteindre %1$d°C. Protégez-vous de la chaleur et hydratez-vous.</string>
+    <string name="alert_cold_title">Alerte froid</string>
+    <string name="alert_cold_message">La minimale du jour pourrait descendre à %1$d°C. Couvrez-vous et prévenez les rhumes.</string>
+    <string name="alert_air_title">Alerte qualité de l’air</string>
+    <string name="alert_air_message">L’indice de qualité de l’air est de %1$d. Limitez les activités en plein air et prenez des précautions si vous êtes sensible.</string>
 
     <!-- Widget d’écran d’accueil -->
     <string name="widget_description">Affiche la température, la météo et les max/min du jour de la ville sélectionnée</string>

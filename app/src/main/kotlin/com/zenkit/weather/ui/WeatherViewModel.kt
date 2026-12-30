@@ -50,7 +50,7 @@ class WeatherViewModel(
         }
         viewModelScope.launch {
             settingsPreferences.settings.collect { settings ->
-                _uiState.update { it.copy(settings = settings) }
+                _uiState.update { it.copy(settings = settings, settingsLoaded = true) }
             }
         }
     }
@@ -199,6 +199,10 @@ class WeatherViewModel(
 
     fun setOngoingNotification(enabled: Boolean) {
         viewModelScope.launch { settingsPreferences.setOngoingNotification(enabled) }
+    }
+
+    fun setWeatherAlertsEnabled(enabled: Boolean) {
+        viewModelScope.launch { settingsPreferences.setWeatherAlertsEnabled(enabled) }
     }
 
     /** 已获得定位权限后调用：取当前位置并保存为「当前位置」城市。 */

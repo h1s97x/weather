@@ -18,6 +18,7 @@ class SettingsPreferencesTest {
     private val windKey = stringPreferencesKey("wind_unit")
     private val visibilityKey = stringPreferencesKey("visibility_unit")
     private val notificationKey = booleanPreferencesKey("ongoing_notification_enabled")
+    private val alertsKey = booleanPreferencesKey("weather_alerts_enabled")
 
     @Test
     fun `defaults to celsius beaufort kilometer and notification off`() {
@@ -35,15 +36,20 @@ class SettingsPreferencesTest {
             prefs.setWindUnit(WindUnit.KMH)
             prefs.setVisibilityUnit(VisibilityUnit.MILE)
             prefs.setOngoingNotification(true)
+            prefs.setWeatherAlertsEnabled(true)
 
             val settings = prefs.settings.first()
             assertEquals(TemperatureUnit.FAHRENHEIT, settings.temperatureUnit)
             assertEquals(WindUnit.KMH, settings.windUnit)
             assertEquals(VisibilityUnit.MILE, settings.visibilityUnit)
             assertEquals(true, settings.ongoingNotification)
+            assertEquals(true, settings.weatherAlertsEnabled)
 
             prefs.setOngoingNotification(false)
-            assertEquals(false, prefs.settings.first().ongoingNotification)
+            prefs.setWeatherAlertsEnabled(false)
+            val updated = prefs.settings.first()
+            assertEquals(false, updated.ongoingNotification)
+            assertEquals(false, updated.weatherAlertsEnabled)
         }
     }
 
@@ -56,6 +62,7 @@ class SettingsPreferencesTest {
                     windKey to "knots",
                     visibilityKey to "",
                     notificationKey to true,
+                    alertsKey to true,
                 ),
             )
 
@@ -65,6 +72,7 @@ class SettingsPreferencesTest {
             assertEquals(WindUnit.BEAUFORT, settings.windUnit)
             assertEquals(VisibilityUnit.KILOMETER, settings.visibilityUnit)
             assertEquals(true, settings.ongoingNotification)
+            assertEquals(true, settings.weatherAlertsEnabled)
         }
     }
 

@@ -122,6 +122,22 @@
     <string name="settings_ongoing_desc">Zeigt dauerhaft die Temperatur der aktuellen Stadt und das heutige Wetter in der Benachrichtigungsleiste an, aktualisiert bei Aktualisierungen in der App; wird beim Ausschalten sofort entfernt.</string>
     <string name="notification_channel_name">Dauerwetter</string>
     <string name="notification_channel_desc">Zeigt dauerhaft das Wetter der ausgewählten Stadt in der Benachrichtigungsleiste an</string>
+    <string name="settings_alerts_title">Wetterwarnungen</string>
+    <string name="settings_alerts_desc">Benachrichtigt, wenn Regen, hohe/niedrige Temperaturen oder Luftqualität einen lokalen Schwellenwert erreichen; wird etwa stündlich im Hintergrund geprüft.</string>
+    <string name="settings_alerts_permission_hint">Für Wetterwarnungen und die Dauerbenachrichtigung ist die Benachrichtigungsberechtigung erforderlich. Bitte erteilen Sie sie oder aktivieren Sie sie in den Systemeinstellungen.</string>
+    <string name="settings_alerts_grant">Benachrichtigungen erlauben</string>
+    <string name="settings_alerts_open_settings">Systemeinstellungen</string>
+    <string name="notification_alert_channel_name">Wetterwarnungen</string>
+    <string name="notification_alert_channel_desc">Lokale Schwellenwertwarnungen für Regen, Temperatur und Luftqualität</string>
+    <string name="alert_rain_title">Regenwarnung</string>
+    <string name="alert_rain_now_message">Es regnet gerade. Nehmen Sie beim Hinausgehen einen Schirm mit.</string>
+    <string name="alert_rain_upcoming_message">Die Niederschlagswahrscheinlichkeit beträgt gegen %1$s %2$d%%. Nehmen Sie beim Hinausgehen einen Schirm mit.</string>
+    <string name="alert_heat_title">Hitzewarnung</string>
+    <string name="alert_heat_message">Die heutige Höchsttemperatur erreicht voraussichtlich %1$d°C. Schützen Sie sich vor Hitze und trinken Sie genug.</string>
+    <string name="alert_cold_title">Kältewarnung</string>
+    <string name="alert_cold_message">Die heutige Tiefsttemperatur sinkt voraussichtlich auf %1$d°C. Ziehen Sie sich warm an und beugen Sie Erkältungen vor.</string>
+    <string name="alert_air_title">Luftqualitätswarnung</string>
+    <string name="alert_air_message">Der Luftqualitätsindex beträgt %1$d. Reduzieren Sie Aktivitäten im Freien und treffen Sie Vorsichtsmaßnahmen, wenn Sie empfindlich sind.</string>
 
     <!-- Startbildschirm-Widget -->
     <string name="widget_description">Zeigt Temperatur, Wetter und heutiges Hoch/Tief der ausgewählten Stadt an</string>

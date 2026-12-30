@@ -47,11 +47,16 @@ class SettingsPreferences(
         dataStore.edit { it[KEY_ONGOING_NOTIFICATION] = enabled }
     }
 
+    suspend fun setWeatherAlertsEnabled(enabled: Boolean) {
+        dataStore.edit { it[KEY_WEATHER_ALERTS] = enabled }
+    }
+
     private fun read(prefs: Preferences): WeatherSettings = WeatherSettings(
         temperatureUnit = enumOrDefault(prefs[KEY_TEMP_UNIT], TemperatureUnit.CELSIUS),
         windUnit = enumOrDefault(prefs[KEY_WIND_UNIT], WindUnit.BEAUFORT),
         visibilityUnit = enumOrDefault(prefs[KEY_VISIBILITY_UNIT], VisibilityUnit.KILOMETER),
         ongoingNotification = prefs[KEY_ONGOING_NOTIFICATION] ?: false,
+        weatherAlertsEnabled = prefs[KEY_WEATHER_ALERTS] ?: false,
     )
 
     private inline fun <reified T : Enum<T>> enumOrDefault(raw: String?, default: T): T =
@@ -62,5 +67,6 @@ class SettingsPreferences(
         val KEY_WIND_UNIT = stringPreferencesKey("wind_unit")
         val KEY_VISIBILITY_UNIT = stringPreferencesKey("visibility_unit")
         val KEY_ONGOING_NOTIFICATION = booleanPreferencesKey("ongoing_notification_enabled")
+        val KEY_WEATHER_ALERTS = booleanPreferencesKey("weather_alerts_enabled")
     }
 }

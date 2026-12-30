@@ -2,9 +2,13 @@ package com.zenkit.weather
 
 import android.Manifest
 import android.app.Activity
+import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -26,22 +30,28 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.zenkit.common.designsystem.ZenKitTheme
+import com.zenkit.weather.data.notification.WeatherAlertUpdater
 import com.zenkit.weather.data.notification.WeatherNotifier
 import com.zenkit.weather.data.widget.WeatherWidgetUpdater
 import com.zenkit.weather.ui.ProvideWeatherTheme
@@ -61,6 +71,17 @@ private enum class Screen {
     SETTINGS,
     DAILY,
 }
+
+private enum class NotificationPermissionAction {
+    NONE,
+    ONGOING,
+    ALERTS,
+    GUIDE,
+}
+
+private fun Context.hasNotificationPermission(): Boolean =
+    Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+        checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -123,21 +144,91 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
         screen = Screen.MAIN
     }
 
-    // 常驻通知开关：Android 13+ 需先申请通知权限，拒绝则保持关闭
+    // 通知权限状态（Android 13+）：从系统设置返回时在 ON_RESUME 刷新
+    var notificationsGranted by remember { mutableStateOf(context.hasNotificationPermission()) }
+    var pendingNotificationAction by remember { mutableStateOf(NotificationPermissionAction.NONE) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                notificationsGranted = context.hasNotificationPermission()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    // 常驻通知 / 天气提醒开关：Android 13+ 需先申请通知权限，授权后自动打开对应开关，拒绝则保持关闭
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
     ) { granted ->
-        if (granted) viewModel.setOngoingNotification(true)
+        notificationsGranted = granted || context.hasNotificationPermission()
+        val action = pendingNotificationAction
+        pendingNotificationAction = NotificationPermissionAction.NONE
+        when (action) {
+            NotificationPermissionAction.ONGOING -> if (granted) viewModel.setOngoingNotification(true)
+            NotificationPermissionAction.ALERTS -> if (granted) viewModel.setWeatherAlertsEnabled(true)
+            NotificationPermissionAction.NONE, NotificationPermissionAction.GUIDE -> Unit
+        }
     }
     val onOngoingNotificationChange: (Boolean) -> Unit = { enabled ->
         if (!enabled) {
             viewModel.setOngoingNotification(false)
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) {
+        } else if (!context.hasNotificationPermission()) {
+            pendingNotificationAction = NotificationPermissionAction.ONGOING
             notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         } else {
             viewModel.setOngoingNotification(true)
+        }
+    }
+    val onWeatherAlertsChange: (Boolean) -> Unit = { enabled ->
+        if (!enabled) {
+            viewModel.setWeatherAlertsEnabled(false)
+        } else if (!context.hasNotificationPermission()) {
+            pendingNotificationAction = NotificationPermissionAction.ALERTS
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            viewModel.setWeatherAlertsEnabled(true)
+        }
+    }
+    val onRequestNotificationPermission: () -> Unit = {
+        if (context.hasNotificationPermission()) {
+            notificationsGranted = true
+        } else {
+            pendingNotificationAction = NotificationPermissionAction.GUIDE
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+    val onOpenNotificationSettings: () -> Unit = {
+        val opened = runCatching {
+            context.startActivity(
+                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
+            )
+        }.isSuccess
+        if (!opened) {
+            runCatching {
+                context.startActivity(
+                    Intent(
+                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:${context.packageName}"),
+                    ),
+                )
+            }
+        }
+    }
+
+    // 本地阈值提醒：设置加载完成后，随开关、已添加城市与快照刷新在 IO 线程评估并同步通知
+    LaunchedEffect(
+        state.settingsLoaded,
+        state.settings.weatherAlertsEnabled,
+        state.selectedCity?.id,
+        state.savedCities.map { it.id },
+        state.snapshot?.fetchedAtMillis,
+    ) {
+        if (!state.settingsLoaded) return@LaunchedEffect
+        withContext(Dispatchers.IO) {
+            WeatherAlertUpdater.sync(context, container)
         }
     }
 
@@ -280,6 +371,10 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
                     onBack = { screen = Screen.MAIN },
                     focusAbout = focusSettingsAbout,
                     onFocusAboutHandled = { focusSettingsAbout = false },
+                    notificationsPermissionGranted = notificationsGranted,
+                    onWeatherAlertsChange = onWeatherAlertsChange,
+                    onRequestNotificationPermission = onRequestNotificationPermission,
+                    onOpenNotificationSettings = onOpenNotificationSettings,
                 )
             }
         }

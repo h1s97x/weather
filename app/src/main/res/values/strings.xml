@@ -122,6 +122,22 @@
     <string name="settings_ongoing_desc">在通知栏常驻显示当前城市温度与今日天气，随应用内天气刷新；关闭后立即移除。</string>
     <string name="notification_channel_name">常驻天气</string>
     <string name="notification_channel_desc">通知栏常驻显示当前选中城市的天气</string>
+    <string name="settings_alerts_title">天气提醒</string>
+    <string name="settings_alerts_desc">降雨、高低温或空气质量达到本地阈值时发送通知；约每小时在后台检查一次。</string>
+    <string name="settings_alerts_permission_hint">需要通知权限才能收到天气提醒与常驻通知，请授权或在系统设置中开启。</string>
+    <string name="settings_alerts_grant">授权通知</string>
+    <string name="settings_alerts_open_settings">系统设置</string>
+    <string name="notification_alert_channel_name">天气提醒</string>
+    <string name="notification_alert_channel_desc">降雨、高低温与空气质量本地阈值提醒</string>
+    <string name="alert_rain_title">降雨提醒</string>
+    <string name="alert_rain_now_message">当前正在降雨，出门请携带雨具。</string>
+    <string name="alert_rain_upcoming_message">预计 %1$s 前后降水概率 %2$d%%，出门请携带雨具。</string>
+    <string name="alert_heat_title">高温提醒</string>
+    <string name="alert_heat_message">今日最高气温预计 %1$d°C，注意防暑降温、及时补水。</string>
+    <string name="alert_cold_title">低温提醒</string>
+    <string name="alert_cold_message">今日最低气温预计 %1$d°C，注意添衣保暖、谨防感冒。</string>
+    <string name="alert_air_title">空气质量提醒</string>
+    <string name="alert_air_message">当前空气质量指数 %1$d，建议减少户外活动，敏感人群做好防护。</string>
 
     <!-- 桌面小组件 -->
     <string name="widget_description">显示当前选中城市的温度、天气与今日高低温</string>

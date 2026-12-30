@@ -122,6 +122,22 @@
     <string name="settings_ongoing_desc">알림 창에 현재 도시의 기온과 오늘 날씨를 항상 표시하며 앱 내 날씨 새로고침과 함께 업데이트됩니다. 끄면 즉시 제거됩니다.</string>
     <string name="notification_channel_name">상시 날씨</string>
     <string name="notification_channel_desc">알림 창에 선택한 도시의 날씨를 항상 표시합니다</string>
+    <string name="settings_alerts_title">날씨 알림</string>
+    <string name="settings_alerts_desc">비, 고온·저온 또는 대기질이 로컬 기준값에 도달하면 알림을 보냅니다. 약 한 시간마다 백그라운드에서 확인합니다.</string>
+    <string name="settings_alerts_permission_hint">날씨 알림과 상시 알림을 받으려면 알림 권한이 필요합니다. 권한을 허용하거나 시스템 설정에서 켜세요.</string>
+    <string name="settings_alerts_grant">알림 허용</string>
+    <string name="settings_alerts_open_settings">시스템 설정</string>
+    <string name="notification_alert_channel_name">날씨 알림</string>
+    <string name="notification_alert_channel_desc">비·기온·대기질 로컬 기준값 알림</string>
+    <string name="alert_rain_title">비 알림</string>
+    <string name="alert_rain_now_message">현재 비가 내리고 있습니다. 외출 시 우산을 챙기세요.</string>
+    <string name="alert_rain_upcoming_message">%1$s 전후 강수 확률이 %2$d%%입니다. 외출 시 우산을 챙기세요.</string>
+    <string name="alert_heat_title">고온 알림</string>
+    <string name="alert_heat_message">오늘 최고 기온이 %1$d°C에 이를 전망입니다. 더위를 피하고 수분을 충분히 섭취하세요.</string>
+    <string name="alert_cold_title">저온 알림</string>
+    <string name="alert_cold_message">오늘 최저 기온이 %1$d°C까지 내려갈 전망입니다. 따뜻하게 입고 감기에 주의하세요.</string>
+    <string name="alert_air_title">대기질 알림</string>
+    <string name="alert_air_message">현재 대기질 지수가 %1$d입니다. 야외 활동을 줄이고 민감한 분들은 대비하세요.</string>
 
     <!-- 홈 화면 위젯 -->
     <string name="widget_description">선택한 도시의 기온, 날씨, 오늘의 최고/최저 기온을 표시합니다</string>

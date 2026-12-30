@@ -122,6 +122,22 @@
     <string name="settings_ongoing_desc">Постоянно показывает в панели уведомлений температуру текущего города и погоду на сегодня, обновляется вместе с обновлением погоды в приложении; при отключении сразу удаляется.</string>
     <string name="notification_channel_name">Постоянная погода</string>
     <string name="notification_channel_desc">Постоянно показывает погоду выбранного города в панели уведомлений</string>
+    <string name="settings_alerts_title">Погодные уведомления</string>
+    <string name="settings_alerts_desc">Уведомляет, когда дождь, высокая/низкая температура или качество воздуха достигают локального порога; проверка в фоне примерно раз в час.</string>
+    <string name="settings_alerts_permission_hint">Для погодных уведомлений и постоянного уведомления нужно разрешение на уведомления. Предоставьте его или включите в системных настройках.</string>
+    <string name="settings_alerts_grant">Разрешить уведомления</string>
+    <string name="settings_alerts_open_settings">Системные настройки</string>
+    <string name="notification_alert_channel_name">Погодные уведомления</string>
+    <string name="notification_alert_channel_desc">Локальные пороговые уведомления о дожде, температуре и качестве воздуха</string>
+    <string name="alert_rain_title">Уведомление о дожде</string>
+    <string name="alert_rain_now_message">Сейчас идёт дождь. Возьмите зонт, выходя на улицу.</string>
+    <string name="alert_rain_upcoming_message">Вероятность осадков около %1$s составит %2$d%%. Возьмите зонт, выходя на улицу.</string>
+    <string name="alert_heat_title">Уведомление о жаре</string>
+    <string name="alert_heat_message">Ожидается максимальная температура %1$d°C. Берегитесь перегрева и пейте больше воды.</string>
+    <string name="alert_cold_title">Уведомление о холоде</string>
+    <string name="alert_cold_message">Ожидается минимальная температура %1$d°C. Одевайтесь теплее и берегитесь простуды.</string>
+    <string name="alert_air_title">Уведомление о качестве воздуха</string>
+    <string name="alert_air_message">Индекс качества воздуха составляет %1$d. Сократите время на улице и примите меры, если вы чувствительны.</string>
 
     <!-- Виджет главного экрана -->
     <string name="widget_description">Показывает температуру, погоду и сегодняшние максимум/минимум выбранного города</string>

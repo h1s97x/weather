@@ -122,6 +122,22 @@
     <string name="settings_ongoing_desc">Muestra siempre la temperatura de la ciudad actual y el tiempo de hoy en la barra de notificaciones y se actualiza con las actualizaciones de la app; se elimina al desactivarla.</string>
     <string name="notification_channel_name">Tiempo fijo</string>
     <string name="notification_channel_desc">Muestra el tiempo de la ciudad seleccionada de forma permanente en la barra de notificaciones</string>
+    <string name="settings_alerts_title">Avisos meteorológicos</string>
+    <string name="settings_alerts_desc">Avisa cuando la lluvia, las temperaturas altas/bajas o la calidad del aire superan un umbral local; se comprueba en segundo plano aproximadamente cada hora.</string>
+    <string name="settings_alerts_permission_hint">Se necesita permiso de notificaciones para los avisos meteorológicos y la notificación fija. Concédelo o actívalo en los ajustes del sistema.</string>
+    <string name="settings_alerts_grant">Permitir notificaciones</string>
+    <string name="settings_alerts_open_settings">Ajustes del sistema</string>
+    <string name="notification_alert_channel_name">Avisos meteorológicos</string>
+    <string name="notification_alert_channel_desc">Avisos por umbrales locales de lluvia, temperatura y calidad del aire</string>
+    <string name="alert_rain_title">Aviso de lluvia</string>
+    <string name="alert_rain_now_message">Está lloviendo ahora. Lleva paraguas si sales.</string>
+    <string name="alert_rain_upcoming_message">La probabilidad de precipitación es del %2$d%% hacia las %1$s. Lleva paraguas si sales.</string>
+    <string name="alert_heat_title">Aviso de calor</string>
+    <string name="alert_heat_message">La máxima de hoy puede alcanzar %1$d°C. Protégete del calor e hidrátate.</string>
+    <string name="alert_cold_title">Aviso de frío</string>
+    <string name="alert_cold_message">La mínima de hoy puede bajar hasta %1$d°C. Abrígate y evita resfriados.</string>
+    <string name="alert_air_title">Aviso de calidad del aire</string>
+    <string name="alert_air_message">El índice de calidad del aire es %1$d. Reduce las actividades al aire libre y toma precauciones si eres sensible.</string>
 
     <!-- Widget de pantalla de inicio -->
     <string name="widget_description">Muestra la temperatura, el tiempo y las máximas/mínimas de hoy de la ciudad seleccionada</string>

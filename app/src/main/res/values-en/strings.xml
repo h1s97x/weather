@@ -122,6 +122,22 @@
     <string name="settings_ongoing_desc">Keeps the current city temperature and today’s weather in the notification shade, updated with in-app refreshes; removed immediately when turned off.</string>
     <string name="notification_channel_name">Ongoing weather</string>
     <string name="notification_channel_desc">Shows the weather of the selected city in the notification shade</string>
+    <string name="settings_alerts_title">Weather alerts</string>
+    <string name="settings_alerts_desc">Notify when rain, high/low temperature or air quality crosses a local threshold; checked in the background about once an hour.</string>
+    <string name="settings_alerts_permission_hint">Notification permission is required for weather alerts and the ongoing notification. Please grant it or enable it in system settings.</string>
+    <string name="settings_alerts_grant">Allow notifications</string>
+    <string name="settings_alerts_open_settings">System settings</string>
+    <string name="notification_alert_channel_name">Weather alerts</string>
+    <string name="notification_alert_channel_desc">Local threshold alerts for rain, temperature and air quality</string>
+    <string name="alert_rain_title">Rain alert</string>
+    <string name="alert_rain_now_message">It is raining now. Take an umbrella when you go out.</string>
+    <string name="alert_rain_upcoming_message">Precipitation probability is %2$d%% around %1$s. Take an umbrella when you go out.</string>
+    <string name="alert_heat_title">Heat alert</string>
+    <string name="alert_heat_message">Today’s high is expected to reach %1$d°C. Stay cool and hydrate.</string>
+    <string name="alert_cold_title">Cold alert</string>
+    <string name="alert_cold_message">Today’s low is expected to drop to %1$d°C. Dress warmly and watch out for colds.</string>
+    <string name="alert_air_title">Air quality alert</string>
+    <string name="alert_air_message">The air quality index is %1$d. Reduce outdoor activity and take precautions if you are sensitive.</string>
 
     <!-- Home screen widget -->
     <string name="widget_description">Shows the temperature, weather and today’s high / low of the selected city</string>

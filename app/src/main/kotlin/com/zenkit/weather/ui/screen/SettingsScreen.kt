@@ -72,6 +72,10 @@ fun SettingsScreen(
     onBack: () -> Unit,
     focusAbout: Boolean = false,
     onFocusAboutHandled: () -> Unit = {},
+    notificationsPermissionGranted: Boolean = true,
+    onWeatherAlertsChange: (Boolean) -> Unit = {},
+    onRequestNotificationPermission: () -> Unit = {},
+    onOpenNotificationSettings: () -> Unit = {},
 ) {
     val colors = WeatherTheme.colors
     val settings = state.settings
@@ -299,10 +303,87 @@ fun SettingsScreen(
                                 onCheckedChange = onOngoingNotificationChange,
                             )
                         }
+                        RowDivider()
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .padding(vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.settings_alerts_title),
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = colors.cardText,
+                                )
+                                Spacer(Modifier.height(2.dp))
+                                Text(
+                                    text = stringResource(R.string.settings_alerts_desc),
+                                    fontSize = 12.sp,
+                                    lineHeight = 17.sp,
+                                    color = colors.cardMuted,
+                                )
+                            }
+                            Spacer(Modifier.width(12.dp))
+                            Switch(
+                                checked = settings.weatherAlertsEnabled,
+                                onCheckedChange = onWeatherAlertsChange,
+                            )
+                        }
+                        if (!notificationsPermissionGranted) {
+                            RowDivider()
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 10.dp, bottom = 4.dp),
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.settings_alerts_permission_hint),
+                                    fontSize = 12.sp,
+                                    lineHeight = 17.sp,
+                                    color = colors.errorText,
+                                )
+                                Spacer(Modifier.height(8.dp))
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    PermissionActionButton(
+                                        label = stringResource(R.string.settings_alerts_grant),
+                                        primary = true,
+                                        onClick = onRequestNotificationPermission,
+                                    )
+                                    PermissionActionButton(
+                                        label = stringResource(R.string.settings_alerts_open_settings),
+                                        primary = false,
+                                        onClick = onOpenNotificationSettings,
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun PermissionActionButton(label: String, primary: Boolean, onClick: () -> Unit) {
+    val colors = WeatherTheme.colors
+    Box(
+        modifier = Modifier
+            .bouncyClickable(pressedScale = 0.95f, onClick = onClick)
+            .clip(ZenKitShapes.Pill)
+            .background(if (primary) colors.accent else colors.innerTile)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = if (primary) colors.onAccent else colors.cardText,
+        )
     }
 }
 

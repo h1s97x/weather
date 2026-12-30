@@ -31,6 +31,8 @@ data class WeatherUiState(
     /** 没有任何可展示数据时的错误信息。 */
     val errorMessage: String? = null,
     val settings: WeatherSettings = WeatherSettings(),
+    /** 设置是否已从 DataStore 读取完成（避免用默认值误触发依赖设置的效果）。 */
+    val settingsLoaded: Boolean = false,
     /** 各已添加城市最近一次天气快照（城市管理页卡片用）。 */
     val citySnapshots: Map<String, WeatherSnapshot> = emptyMap(),
     /** 城市搜索框内容与在线搜索结果（Open-Meteo Geocoding）。 */
