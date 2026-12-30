@@ -103,6 +103,7 @@ import com.zenkit.weather.domain.model.WeatherSnapshot
 import com.zenkit.weather.domain.weather.HourlyChart
 import com.zenkit.weather.domain.weather.HourlyStrip
 import com.zenkit.weather.domain.weather.HourlyStripItem
+import com.zenkit.weather.domain.weather.MoonPhaseCalculator
 import com.zenkit.weather.domain.weather.SunCycle
 import com.zenkit.weather.domain.weather.SunCycleCalculator
 import com.zenkit.weather.domain.weather.WeatherSlices
@@ -118,11 +119,13 @@ import com.zenkit.weather.ui.component.AqiScaleBar
 import com.zenkit.weather.ui.component.DailyLineChart
 import com.zenkit.weather.ui.component.HourlyCurveChart
 import com.zenkit.weather.ui.component.LifeIllustration
+import com.zenkit.weather.ui.component.MoonGlyph
 import com.zenkit.weather.ui.component.RevealOnEnter
 import com.zenkit.weather.ui.component.SkyBackdrop
 import com.zenkit.weather.ui.component.WeatherCard
 import com.zenkit.weather.ui.component.WeatherGlyph
 import com.zenkit.weather.ui.component.bouncyClickable
+import com.zenkit.weather.ui.component.moonPhaseName
 import com.zenkit.weather.ui.component.rememberPressScale
 import com.zenkit.weather.ui.component.shimmer
 import kotlin.math.cos
@@ -256,8 +259,11 @@ fun WeatherScreen(
                             val cycle = today?.let {
                                 SunCycleCalculator.compute(it.sunrise, it.sunset, snapshot.current.time)
                             }
-                            if (cycle != null) {
-                                RevealOnEnter(key = "sun|$revealKey", index = 6) { SunCard(cycle) }
+                            val hasMoon = today?.let {
+                                it.moonPhase != null || it.moonrise != null || it.moonset != null
+                            } == true
+                            if (cycle != null || hasMoon) {
+                                RevealOnEnter(key = "sun|$revealKey", index = 6) { SunCard(cycle, today) }
                             }
                         }
                         item(key = "footer") { Footer(snapshot, state.fromCache, animatedPalette) }
@@ -1306,36 +1312,92 @@ private fun MetricTile(modifier: Modifier = Modifier, label: String, value: Stri
 }
 
 @Composable
-private fun SunCard(cycle: SunCycle) {
+private fun SunCard(cycle: SunCycle?, day: DailyPoint?) {
     val colors = WeatherTheme.colors
+    val moon = remember(day?.moonPhase) { MoonPhaseCalculator.compute(day?.moonPhase) }
+    val moonrise = remember(day?.moonrise) { MoonPhaseCalculator.formatClock(day?.moonrise) }
+    val moonset = remember(day?.moonset) { MoonPhaseCalculator.formatClock(day?.moonset) }
+    val hasMoon = moon != null || moonrise != null || moonset != null
     WeatherCard {
         CardTitle(stringResource(R.string.section_sun))
         Spacer(Modifier.height(12.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(text = stringResource(R.string.label_sunrise), fontSize = 12.sp, color = colors.cardMuted)
-                Spacer(Modifier.height(2.dp))
-                Text(text = cycle.sunriseClock, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.cardText)
+        if (cycle != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(text = stringResource(R.string.label_sunrise), fontSize = 12.sp, color = colors.cardMuted)
+                    Spacer(Modifier.height(2.dp))
+                    Text(text = cycle.sunriseClock, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.cardText)
+                }
+                Text(
+                    text = stringResource(
+                        R.string.sun_day_length,
+                        SunCycleCalculator.formatDayLength(cycle.dayLengthMinutes),
+                    ),
+                    fontSize = 12.sp,
+                    color = colors.cardMuted,
+                )
+                Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+                    Text(text = stringResource(R.string.label_sunset), fontSize = 12.sp, color = colors.cardMuted)
+                    Spacer(Modifier.height(2.dp))
+                    Text(text = cycle.sunsetClock, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.cardText)
+                }
             }
-            Text(
-                text = stringResource(
-                    R.string.sun_day_length,
-                    SunCycleCalculator.formatDayLength(cycle.dayLengthMinutes),
-                ),
-                fontSize = 12.sp,
-                color = colors.cardMuted,
-            )
-            Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-                Text(text = stringResource(R.string.label_sunset), fontSize = 12.sp, color = colors.cardMuted)
-                Spacer(Modifier.height(2.dp))
-                Text(text = cycle.sunsetClock, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.cardText)
+            Spacer(Modifier.height(8.dp))
+            SunProgressBar(progress = cycle.progress)
+        }
+        if (hasMoon) {
+            if (cycle != null) {
+                Spacer(Modifier.height(8.dp))
+                HorizontalDivider(color = colors.divider, thickness = 1.dp)
+                Spacer(Modifier.height(8.dp))
+            }
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                if (moon != null) {
+                    MoonGlyph(info = moon, modifier = Modifier.size(30.dp))
+                    Spacer(Modifier.width(10.dp))
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    if (moon != null) {
+                        Text(
+                            text = moonPhaseName(moon.kind),
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = colors.cardText,
+                        )
+                        Text(
+                            text = stringResource(
+                                R.string.moon_illumination,
+                                MoonPhaseCalculator.illuminationPercent(moon),
+                            ),
+                            fontSize = 11.sp,
+                            color = colors.cardMuted,
+                        )
+                    }
+                }
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(text = stringResource(R.string.label_moonrise), fontSize = 11.sp, color = colors.cardMuted)
+                    Text(
+                        text = moonrise ?: "--",
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.cardText,
+                    )
+                }
+                Spacer(Modifier.width(14.dp))
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(text = stringResource(R.string.label_moonset), fontSize = 11.sp, color = colors.cardMuted)
+                    Text(
+                        text = moonset ?: "--",
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.cardText,
+                    )
+                }
             }
         }
-        Spacer(Modifier.height(8.dp))
-        SunProgressBar(progress = cycle.progress)
     }
 }
 

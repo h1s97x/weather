@@ -50,13 +50,24 @@
     <string name="section_daily">日別予報</string>
     <string name="section_details">詳細指標</string>
     <string name="section_aqi">大気質</string>
-    <string name="section_sun">日の出・日の入り</string>
+    <string name="section_sun">日の出・日の入りと月相</string>
     <string name="daily_view_line">折れ線</string>
     <string name="daily_view_list">リスト</string>
     <string name="daily_view_detail">詳細を見る</string>
     <string name="aqi_empty">大気質データがありません</string>
     <string name="aqi_primary_pollutant">主な汚染物質：%1$s</string>
     <string name="sun_day_length">昼の長さ %1$s</string>
+    <string name="label_moonrise">月の出</string>
+    <string name="label_moonset">月の入り</string>
+    <string name="moon_illumination">輝面比 %1$d%%</string>
+    <string name="moon_phase_new">新月</string>
+    <string name="moon_phase_waxing_crescent">三日月</string>
+    <string name="moon_phase_first_quarter">上弦</string>
+    <string name="moon_phase_waxing_gibbous">盈凸月</string>
+    <string name="moon_phase_full">満月</string>
+    <string name="moon_phase_waning_gibbous">虧凸月</string>
+    <string name="moon_phase_last_quarter">下弦</string>
+    <string name="moon_phase_waning_crescent">有明の月</string>
     <string name="unit_percent">%1$d%%</string>
     <string name="unit_hpa">%1$d hPa</string>
     <string name="unit_mm">%1$s mm</string>
@@ -92,6 +103,7 @@
     <string name="detail_uv">紫外線</string>
     <string name="detail_precip_prob">降水確率 %1$d%%</string>
     <string name="detail_sunrise_sunset">日の出 %1$s · 日の入り %2$s</string>
+    <string name="detail_moonrise_moonset">月の出 %1$s · 月の入り %2$s</string>
 
     <!-- 設定 -->
     <string name="settings_title">設定</string>

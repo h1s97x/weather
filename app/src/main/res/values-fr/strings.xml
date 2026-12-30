@@ -50,13 +50,24 @@
     <string name="section_daily">Prévisions sur plusieurs jours</string>
     <string name="section_details">Indicateurs détaillés</string>
     <string name="section_aqi">Qualité de l’air</string>
-    <string name="section_sun">Lever et coucher du soleil</string>
+    <string name="section_sun">Soleil et lune</string>
     <string name="daily_view_line">Courbe</string>
     <string name="daily_view_list">Liste</string>
     <string name="daily_view_detail">Voir les détails</string>
     <string name="aqi_empty">Aucune donnée sur la qualité de l’air</string>
     <string name="aqi_primary_pollutant">Polluant principal : %1$s</string>
     <string name="sun_day_length">Durée du jour %1$s</string>
+    <string name="label_moonrise">Lever de lune</string>
+    <string name="label_moonset">Coucher de lune</string>
+    <string name="moon_illumination">Illuminée %1$d%%</string>
+    <string name="moon_phase_new">Nouvelle lune</string>
+    <string name="moon_phase_waxing_crescent">Premier croissant</string>
+    <string name="moon_phase_first_quarter">Premier quartier</string>
+    <string name="moon_phase_waxing_gibbous">Lune gibbeuse croissante</string>
+    <string name="moon_phase_full">Pleine lune</string>
+    <string name="moon_phase_waning_gibbous">Lune gibbeuse décroissante</string>
+    <string name="moon_phase_last_quarter">Dernier quartier</string>
+    <string name="moon_phase_waning_crescent">Dernier croissant</string>
     <string name="unit_percent">%1$d%%</string>
     <string name="unit_hpa">%1$d hPa</string>
     <string name="unit_mm">%1$s mm</string>
@@ -92,6 +103,7 @@
     <string name="detail_uv">Indice UV</string>
     <string name="detail_precip_prob">Risque de précipitations %1$d%%</string>
     <string name="detail_sunrise_sunset">Lever %1$s · Coucher %2$s</string>
+    <string name="detail_moonrise_moonset">Lever de lune %1$s · Coucher de lune %2$s</string>
 
     <!-- Paramètres -->
     <string name="settings_title">Paramètres</string>

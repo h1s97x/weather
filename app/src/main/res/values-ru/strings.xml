@@ -50,13 +50,24 @@
     <string name="section_daily">Прогноз на несколько дней</string>
     <string name="section_details">Подробные показатели</string>
     <string name="section_aqi">Качество воздуха</string>
-    <string name="section_sun">Восход и закат</string>
+    <string name="section_sun">Солнце и Луна</string>
     <string name="daily_view_line">График</string>
     <string name="daily_view_list">Список</string>
     <string name="daily_view_detail">Подробнее</string>
     <string name="aqi_empty">Нет данных о качестве воздуха</string>
     <string name="aqi_primary_pollutant">Основной загрязнитель: %1$s</string>
     <string name="sun_day_length">Долгота дня %1$s</string>
+    <string name="label_moonrise">Восход Луны</string>
+    <string name="label_moonset">Заход Луны</string>
+    <string name="moon_illumination">Освещено %1$d%%</string>
+    <string name="moon_phase_new">Новолуние</string>
+    <string name="moon_phase_waxing_crescent">Молодая Луна</string>
+    <string name="moon_phase_first_quarter">Первая четверть</string>
+    <string name="moon_phase_waxing_gibbous">Прибывающая Луна</string>
+    <string name="moon_phase_full">Полнолуние</string>
+    <string name="moon_phase_waning_gibbous">Убывающая Луна</string>
+    <string name="moon_phase_last_quarter">Последняя четверть</string>
+    <string name="moon_phase_waning_crescent">Старая Луна</string>
     <string name="unit_percent">%1$d%%</string>
     <string name="unit_hpa">%1$d hPa</string>
     <string name="unit_mm">%1$s mm</string>
@@ -92,6 +103,7 @@
     <string name="detail_uv">УФ-индекс</string>
     <string name="detail_precip_prob">Вероятность осадков %1$d%%</string>
     <string name="detail_sunrise_sunset">Восход %1$s · Закат %2$s</string>
+    <string name="detail_moonrise_moonset">Восход Луны %1$s · Заход Луны %2$s</string>
 
     <!-- Настройки -->
     <string name="settings_title">Настройки</string>

@@ -47,10 +47,12 @@ import com.zenkit.weather.domain.model.DailyPoint
 import com.zenkit.weather.domain.model.WeatherSettings
 import com.zenkit.weather.domain.model.WeatherSnapshot
 import com.zenkit.weather.domain.model.WindUnit
+import com.zenkit.weather.domain.weather.MoonPhaseCalculator
 import com.zenkit.weather.ui.WeatherTheme
 import com.zenkit.weather.ui.component.WeatherCard
 import com.zenkit.weather.ui.component.WeatherGlyph
 import com.zenkit.weather.ui.component.WeatherTopBar
+import com.zenkit.weather.ui.component.moonPhaseName
 import kotlin.math.roundToInt
 
 @Composable
@@ -231,6 +233,26 @@ private fun DailyDetailCard(
             Spacer(Modifier.height(3.dp))
             Text(
                 text = stringResource(R.string.detail_sunrise_sunset, sunrise, sunset),
+                fontSize = 12.sp,
+                color = colors.cardMuted,
+            )
+        }
+        val moon = MoonPhaseCalculator.compute(day.moonPhase)
+        val moonrise = MoonPhaseCalculator.formatClock(day.moonrise)
+        val moonset = MoonPhaseCalculator.formatClock(day.moonset)
+        if (moonrise != null || moonset != null) {
+            Spacer(Modifier.height(3.dp))
+            Text(
+                text = stringResource(R.string.detail_moonrise_moonset, moonrise ?: "--", moonset ?: "--"),
+                fontSize = 12.sp,
+                color = colors.cardMuted,
+            )
+        }
+        if (moon != null) {
+            Spacer(Modifier.height(3.dp))
+            Text(
+                text = "${moonPhaseName(moon.kind)} · " +
+                    stringResource(R.string.moon_illumination, MoonPhaseCalculator.illuminationPercent(moon)),
                 fontSize = 12.sp,
                 color = colors.cardMuted,
             )

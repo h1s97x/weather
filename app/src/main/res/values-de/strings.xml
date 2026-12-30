@@ -50,13 +50,24 @@
     <string name="section_daily">Mehrtagesvorhersage</string>
     <string name="section_details">Detaillierte Werte</string>
     <string name="section_aqi">Luftqualität</string>
-    <string name="section_sun">Sonnenauf- und -untergang</string>
+    <string name="section_sun">Sonne und Mond</string>
     <string name="daily_view_line">Diagramm</string>
     <string name="daily_view_list">Liste</string>
     <string name="daily_view_detail">Details ansehen</string>
     <string name="aqi_empty">Keine Luftqualitätsdaten</string>
     <string name="aqi_primary_pollutant">Hauptschadstoff: %1$s</string>
     <string name="sun_day_length">Tageslänge %1$s</string>
+    <string name="label_moonrise">Mondaufgang</string>
+    <string name="label_moonset">Monduntergang</string>
+    <string name="moon_illumination">Beleuchtet %1$d%%</string>
+    <string name="moon_phase_new">Neumond</string>
+    <string name="moon_phase_waxing_crescent">Zunehmende Sichel</string>
+    <string name="moon_phase_first_quarter">Erstes Viertel</string>
+    <string name="moon_phase_waxing_gibbous">Zunehmender Mond</string>
+    <string name="moon_phase_full">Vollmond</string>
+    <string name="moon_phase_waning_gibbous">Abnehmender Mond</string>
+    <string name="moon_phase_last_quarter">Letztes Viertel</string>
+    <string name="moon_phase_waning_crescent">Abnehmende Sichel</string>
     <string name="unit_percent">%1$d%%</string>
     <string name="unit_hpa">%1$d hPa</string>
     <string name="unit_mm">%1$s mm</string>
@@ -92,6 +103,7 @@
     <string name="detail_uv">UV-Index</string>
     <string name="detail_precip_prob">Niederschlagswahrscheinlichkeit %1$d%%</string>
     <string name="detail_sunrise_sunset">Sonnenaufgang %1$s · Sonnenuntergang %2$s</string>
+    <string name="detail_moonrise_moonset">Mondaufgang %1$s · Monduntergang %2$s</string>
 
     <!-- Einstellungen -->
     <string name="settings_title">Einstellungen</string>

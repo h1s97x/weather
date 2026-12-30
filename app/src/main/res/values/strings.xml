@@ -50,13 +50,24 @@
     <string name="section_daily">多日预报</string>
     <string name="section_details">详细指标</string>
     <string name="section_aqi">空气质量</string>
-    <string name="section_sun">日出日落</string>
+    <string name="section_sun">日出日落与月相</string>
     <string name="daily_view_line">折线</string>
     <string name="daily_view_list">列表</string>
     <string name="daily_view_detail">查看详情</string>
     <string name="aqi_empty">暂无空气质量数据</string>
     <string name="aqi_primary_pollutant">首要污染物：%1$s</string>
     <string name="sun_day_length">昼长 %1$s</string>
+    <string name="label_moonrise">月出</string>
+    <string name="label_moonset">月落</string>
+    <string name="moon_illumination">照亮 %1$d%%</string>
+    <string name="moon_phase_new">新月</string>
+    <string name="moon_phase_waxing_crescent">蛾眉月</string>
+    <string name="moon_phase_first_quarter">上弦月</string>
+    <string name="moon_phase_waxing_gibbous">盈凸月</string>
+    <string name="moon_phase_full">满月</string>
+    <string name="moon_phase_waning_gibbous">亏凸月</string>
+    <string name="moon_phase_last_quarter">下弦月</string>
+    <string name="moon_phase_waning_crescent">残月</string>
     <string name="unit_percent">%1$d%%</string>
     <string name="unit_hpa">%1$d hPa</string>
     <string name="unit_mm">%1$s mm</string>
@@ -92,6 +103,7 @@
     <string name="detail_uv">紫外线</string>
     <string name="detail_precip_prob">降水概率 %1$d%%</string>
     <string name="detail_sunrise_sunset">日出 %1$s · 日落 %2$s</string>
+    <string name="detail_moonrise_moonset">月出 %1$s · 月落 %2$s</string>
 
     <!-- 设置 -->
     <string name="settings_title">设置</string>
