@@ -52,7 +52,7 @@
 - [ ] 真机 ColorOS 17 上的字体、动效与整机观感
 - [ ] 常驻通知：Android 13+ 权限允许 / 拒绝流程、℉ 切换后刷新、关闭开关即移除（见 `docs/manual-verification.md` 第 1 节）
 - [ ] 桌面小组件：添加 / 空态占位 / 点按回首页 / 缩放 / 随刷新更新（见第 2 节）
-- [ ] 后台刷新与开机恢复：`dumpsys jobscheduler` 中存在 job `32327`、手动触发、重启恢复、无城市跳过（见第 3 节）
+- [ ] 后台刷新与开机恢复：`dumpsys jobscheduler` 中存在 job `32327`（要求联网 `NETWORK_TYPE_ANY` 且 `batteryNotLow`）、添加多个城市后手动触发能刷新全部已添加城市缓存并同步常驻通知 / 桌面小组件、低电量或省电模式下延后执行、重启恢复、无城市跳过（见 `docs/manual-verification.md` 第 3 节）
 - [ ] 深浅色视觉复核中夜间 / 深色模式页脚可读性（见第 7 节第 5 步）
 - [ ] 多语言界面：切换系统语言为繁体中文 / 英语 / 日语 / 韩语 / 西班牙语 / 法语 / 德语 / 俄语（Android 13+ 也可用应用语言单独切换）后，检查首页、城市管理、设置、多日详情、桌面小组件与常驻通知的文案排版、截断与占位符显示；确认本地规则文案仍为简体中文（见 `docs/manual-verification.md` 第 11 节）
 
@@ -93,6 +93,8 @@
 ## 已完成的纯代码待办（2026-12-30 多语言与后台刷新轮次）
 
 - [x] 多语言界面：按 `values/strings.xml` 补齐 8 个语种（`values-en`、`values-zh-rTW`、`values-ja`、`values-ko`、`values-es`、`values-fr`、`values-de`、`values-ru`），各 123 个 key 与默认语言一致；新增 `res/xml/locales_config.xml` 与 `android:localeConfig` 支持 Android 13+ 应用内语言选择；新增 `StringResourcesLocalizationTest` 校验 key、占位符与语言列表对齐。领域层文案仍为简体中文。
+- [x] 后台定时刷新全部已关注 / 已添加城市：沿用现有 `JobScheduler` 方案（未引入 WorkManager），`WeatherBackgroundRefresh.refreshSavedCities()` 按已添加顺序逐个强制走网络刷新并写入缓存，单个城市失败或回退旧缓存不会中断其余城市，去重并回退到当前选中城市；`WeatherRefreshScheduler` 增加 `setRequiresBatteryNotLow(true)` 省电约束，检测到旧版本排期约束不一致时取消并重新排期；刷新完成后同步桌面小组件与常驻通知。新增 8 项多城市 / 取消透传 / 边界单测。
+- 说明：后台刷新约束与多城市缓存更新、小组件 / 通知同步的真实排期表现仍需真机验证（见上方未验清单与 `docs/manual-verification.md` 第 3 节）。
 
 ## 已完成的文档待办
 

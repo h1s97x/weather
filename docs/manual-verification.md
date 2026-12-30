@@ -27,10 +27,12 @@
 
 ## 3. 后台刷新与开机恢复
 
-1. 打开 App 等待首页加载成功，然后执行 `adb shell dumpsys jobscheduler | grep -A 12 com.zenkit.weather`：应能看到 job id `32327`（`0x7e47`），要求网络 `NETWORK_TYPE_ANY`。
-2. 立即触发一次：`adb shell cmd jobscheduler run -f com.zenkit.weather 32327`，`adb logcat` 无异常；随后断网打开 App，若缓存超过 30 分钟应进入旧缓存横幅态（说明后台已写入新缓存）。
-3. 重启设备（`adb reboot`）解锁后再次查看 `dumpsys jobscheduler`：任务仍在（持久化恢复）。
-4. 清除数据后（未选城市）手动触发同一 job：任务应安静结束，不崩溃、无通知。
+1. 打开 App 等待首页加载成功，然后执行 `adb shell dumpsys jobscheduler | grep -A 16 com.zenkit.weather`：应能看到 job id `32327`（`0x7e47`），要求网络 `NETWORK_TYPE_ANY`、电量不低约束（`batteryNotLow=true` / `requires battery not low`）。
+2. 添加 2–3 个城市（如北京、上海、广州，其中一个置顶为关注）并各切换加载一次，开启常驻通知并确认桌面小组件已添加；然后手动触发一次：`adb shell cmd jobscheduler run -f com.zenkit.weather 32327`，`adb logcat` 无异常；完成后通知栏与桌面小组件应显示当前选中城市的最新数据。
+3. 触发后立即开启飞行模式，30 分钟内依次切换各已添加城市：都应直接显示缓存数据（顶部不出现「无法更新」横幅），说明后台已逐个刷新全部已添加城市；恢复网络。
+4. 低电量 / 省电约束：在 `dumpsys jobscheduler` 确认约束已登记；如需模拟低电量，可执行 `adb shell dumpsys battery set level 5` 与 `adb shell dumpsys battery set status 3` 后等待周期任务，系统应延后执行，验证完执行 `adb shell dumpsys battery reset` 恢复。
+5. 重启设备（`adb reboot`）解锁后再次查看 `dumpsys jobscheduler`：任务仍在（持久化恢复）。
+6. 清除数据后（未选城市）手动触发同一 job：任务应安静结束，不崩溃、无通知。
 
 ## 4. 错误态与缓存回退
 
