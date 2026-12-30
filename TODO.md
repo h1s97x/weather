@@ -55,6 +55,9 @@
 - [ ] 后台刷新与开机恢复：`dumpsys jobscheduler` 中存在 job `32327`（要求联网 `NETWORK_TYPE_ANY` 且 `batteryNotLow`）、添加多个城市后手动触发能刷新全部已添加城市缓存并同步常驻通知 / 桌面小组件、低电量或省电模式下延后执行、重启恢复、无城市跳过（见 `docs/manual-verification.md` 第 3 节）
 - [ ] 深浅色视觉复核中夜间 / 深色模式页脚可读性（见第 7 节第 5 步）
 - [ ] 多语言界面：切换系统语言为繁体中文 / 英语 / 日语 / 韩语 / 西班牙语 / 法语 / 德语 / 俄语（Android 13+ 也可用应用语言单独切换）后，检查首页、城市管理、设置、多日详情、桌面小组件与常驻通知的文案排版、截断与占位符显示；确认本地规则文案仍为简体中文（见 `docs/manual-verification.md` 第 11 节）
+- [ ] 动态天气首屏：晴昼 / 晴夜 / 多云 / 阴 / 雨 / 雪 / 雷 / 雾背景动效切换与图标动效、主信息卡（大字温度 + 玻璃指标卡）排版与深浅色可读性（见 `docs/manual-verification.md` 第 12 节）
+- [ ] 逐小时曲线与 7 日气温范围条：24 小时温度曲线 / 降水柱、每 6 小时刻度、「现在」虚线与当前温度标记、数据与逐小时条一致；7 日范围条位置与高低温对应、昨天淡化与列表切换（见 `docs/manual-verification.md` 第 13 节）
+- [ ] 天气提醒与通知权限引导：Android 13+ 开关 / 授权弹窗允许与拒绝、权限提示与「授权通知」「系统设置」入口、从系统设置返回刷新状态、降雨 / 高温 / 低温 / AQI 阈值触发、冷却期不重复、条件消失取消、关闭开关清除、后台任务触发检查、多语言通知文案（见 `docs/manual-verification.md` 第 14 节）
 
 ### 待排查问题
 
@@ -62,7 +65,7 @@
 
 ## 后续计划
 
-- 天气预警、分钟级降水、天气地图（雷达 / 台风 / 晚霞）：未做。v2 范围之外，且现有 Open-Meteo 免费接口不提供预警与雷达 / 台风瓦片，缺可用免费数据源与地图 UI。
+- 天气预警、分钟级降水、天气地图（雷达 / 台风 / 晚霞）：未做。v2 范围之外；天气预警指官方预警推送（本地阈值提醒已在上方完成），分钟级降水与雷达 / 台风需要商用或付费数据源，现有 Open-Meteo 免费接口不提供预警与雷达 / 台风瓦片，缺可用免费数据源与地图 UI。
 - 潮汐指数：未做。需要潮汐站数据，暂无免费无 Key 数据源，生活指数规则无法本地推算。
 - 多数据源切换：未做。目前只有 Open-Meteo 一个免 Key 数据源；2026-12-29 实测其 `models` 参数可免 Key 取数，但单一模型字段不全（`ecmwf_ifs025` 缺能见度与紫外线，`cma_grapes_global` 只有逐小时、无逐日与降水概率），接入第二家（如 met.no）需新增整套解析与缺项降级策略，并与现有缓存 / 空气质量合并逻辑耦合，暂缓。
 - 领域层文案资源化与更多语种：已补齐 `values-en`、`values-zh-rTW`、`values-ja`、`values-ko`、`values-es`、`values-fr`、`values-de`、`values-ru` 的界面字符串；领域层文案（WeatherCodeMapper / ChinaAqi / LifeIndex / TimeLabels / WindFormatter / WeatherErrors / WeatherViewModel 等）与 188 个单测断言仍为中文硬编码，需先抽象文案提供者并资源化领域层，再继续扩展更多语种。
@@ -95,6 +98,15 @@
 - [x] 多语言界面：按 `values/strings.xml` 补齐 8 个语种（`values-en`、`values-zh-rTW`、`values-ja`、`values-ko`、`values-es`、`values-fr`、`values-de`、`values-ru`），各 123 个 key 与默认语言一致；新增 `res/xml/locales_config.xml` 与 `android:localeConfig` 支持 Android 13+ 应用内语言选择；新增 `StringResourcesLocalizationTest` 校验 key、占位符与语言列表对齐。领域层文案仍为简体中文。
 - [x] 后台定时刷新全部已关注 / 已添加城市：沿用现有 `JobScheduler` 方案（未引入 WorkManager），`WeatherBackgroundRefresh.refreshSavedCities()` 按已添加顺序逐个强制走网络刷新并写入缓存，单个城市失败或回退旧缓存不会中断其余城市，去重并回退到当前选中城市；`WeatherRefreshScheduler` 增加 `setRequiresBatteryNotLow(true)` 省电约束，检测到旧版本排期约束不一致时取消并重新排期；刷新完成后同步桌面小组件与常驻通知。新增 8 项多城市 / 取消透传 / 边界单测。
 - 说明：后台刷新约束与多城市缓存更新、小组件 / 通知同步的真实排期表现仍需真机验证（见上方未验清单与 `docs/manual-verification.md` 第 3 节）。
+
+## 已完成的纯代码待办（2026-12-30 动态首屏与本地提醒轮次）
+
+- [x] 动态天气首屏：`SkyBackdrop` 按天气心情（晴昼 / 晴夜 / 多云 / 阴 / 雨 / 雪 / 雷 / 雾）绘制多层动画（旋转阳光、闪烁星星、云带、雨丝、雪花、闪电、雾带），`WeatherGlyph` 新增可选动效（阳光摆动、月亮浮动、云漂移、雨滴 / 雪花下落、闪电闪烁），首页主信息区重排为 86dp 动效图标 + 大字温度 + 天气状况 / 高低温 / AQI 胶囊，体感 / 湿度 / 风玻璃指标卡三栏展示。
+- [x] 逐小时曲线与 7 日气温范围条：新增纯逻辑 `HourlyChart`（24 小时标签、温度范围、降水概率 0..100 裁剪、「现在」插值位置与对齐刻度）与 `HourlyCurveChart`（Canvas 温度平滑曲线 + 渐变填充、降水柱、每 6 小时刻度、当前时间虚线与温度标记、绘入动画）；`DailyLineChart` 增加每日气温范围条与轨道。
+- [x] 本地阈值提醒：新增纯逻辑 `WeatherAlertEvaluator`（降雨、35°C 高温、0°C 低温、AQI > 100）、`WeatherAlertPlanner`（按城市 + 类型冷却：降雨 3 小时、高低温 12 小时、空气质量 6 小时；条件消失取消通知并保留冷却时间戳；保留其他城市状态）、`AlertStateCodec`、`WeatherAlertStore`、`WeatherAlertNotifier`（独立 `weather_alerts` 渠道与稳定通知 id）与 `WeatherAlertUpdater`（逐城市评估同步，关闭开关或无权限时清理）。接入现有 `JobScheduler` 后台刷新与前台刷新；设置页新增「天气提醒」开关与 Android 13+ 通知权限提示、「授权通知」「系统设置」按钮，返回前台自动刷新授权状态。
+- [x] 补齐测试：新增 `WeatherAlertEvaluatorTest`（10 项）、`WeatherAlertPlannerTest`（6 项）、`AlertStateCodecTest`（4 项）、`HourlyChartTest`（6 项），扩展 `SettingsPreferencesTest` 覆盖天气提醒开关；单测总数 253，全部通过；`assembleDebug` 与 `ktlintCheck` 通过。
+- [x] 多语言：新增天气提醒 / 权限引导 16 个字符串 key，默认简体中文与其余 8 个语种目录同步补齐并通过 `StringResourcesLocalizationTest`。下拉刷新与 8 语种界面已在上一轮完成，本轮复核保留。
+- 说明：动态背景与图标动效的实际观感、逐小时曲线 / 范围条在真机上的绘制与排版、通知权限弹窗 / 系统设置跳转、提醒触发与冷却 / 取消 / 后台检查仍需上机验证（见 `docs/manual-verification.md` 第 12–14 节）。
 
 ## 已完成的文档待办
 
