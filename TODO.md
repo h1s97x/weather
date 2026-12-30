@@ -54,6 +54,7 @@
 - [ ] 桌面小组件：添加 / 空态占位 / 点按回首页 / 缩放 / 随刷新更新（见第 2 节）
 - [ ] 后台刷新与开机恢复：`dumpsys jobscheduler` 中存在 job `32327`、手动触发、重启恢复、无城市跳过（见第 3 节）
 - [ ] 深浅色视觉复核中夜间 / 深色模式页脚可读性（见第 7 节第 5 步）
+- [ ] 多语言界面：切换系统语言为繁体中文 / 英语 / 日语 / 韩语 / 西班牙语 / 法语 / 德语 / 俄语（Android 13+ 也可用应用语言单独切换）后，检查首页、城市管理、设置、多日详情、桌面小组件与常驻通知的文案排版、截断与占位符显示；确认本地规则文案仍为简体中文（见 `docs/manual-verification.md` 第 11 节）
 
 ### 待排查问题
 
@@ -64,7 +65,7 @@
 - 天气预警、分钟级降水、天气地图（雷达 / 台风 / 晚霞）：未做。v2 范围之外，且现有 Open-Meteo 免费接口不提供预警与雷达 / 台风瓦片，缺可用免费数据源与地图 UI。
 - 潮汐指数：未做。需要潮汐站数据，暂无免费无 Key 数据源，生活指数规则无法本地推算。
 - 多数据源切换：未做。目前只有 Open-Meteo 一个免 Key 数据源；2026-12-29 实测其 `models` 参数可免 Key 取数，但单一模型字段不全（`ecmwf_ifs025` 缺能见度与紫外线，`cma_grapes_global` 只有逐小时、无逐日与降水概率），接入第二家（如 met.no）需新增整套解析与缺项降级策略，并与现有缓存 / 空气质量合并逻辑耦合，暂缓。
-- 英文及其他语言资源：未做。`values/strings.xml` 只覆盖界面文案，领域层文案（WeatherCodeMapper / ChinaAqi / LifeIndex / TimeLabels / WindFormatter / WeatherErrors / WeatherViewModel 等）与 188 个单测断言均为中文硬编码，需先抽象文案提供者并资源化领域层，再补 `values-en`，属于跨层改造。
+- 领域层文案资源化与更多语种：已补齐 `values-en`、`values-zh-rTW`、`values-ja`、`values-ko`、`values-es`、`values-fr`、`values-de`、`values-ru` 的界面字符串；领域层文案（WeatherCodeMapper / ChinaAqi / LifeIndex / TimeLabels / WindFormatter / WeatherErrors / WeatherViewModel 等）与 188 个单测断言仍为中文硬编码，需先抽象文案提供者并资源化领域层，再继续扩展更多语种。
 
 ## 已完成的纯代码待办（2026-12-29）
 
@@ -88,6 +89,10 @@
 - [x] 定位城市省份显示最近城市名：「当前位置」城市的省份原先拼成了整个 `City` 对象字符串（`靠近City(id=..., name=...)`），改为「靠近 + 最近城市名」（如「靠近杭州」），构造逻辑抽到 `CurrentLocationCity` 并补 2 项单测（有 / 无最近城市）；单测总数 212，全部通过。
 - [x] 常驻通知与设置 / 后台刷新同步：切换温度单位时通知立即刷新（此前要等下一次天气刷新，与小组件不一致）；后台刷新任务完成后经 `WeatherNotificationUpdater` 同步通知，开关关闭或无可用快照时移除过期通知。验收步骤同步到 `docs/manual-verification.md` 第 1 节第 3、6 步。
 - [x] 非有限数值过滤：预报 / 空气质量 / 地理编码解析与缓存解码统一把 `NaN` / 无穷大（如 `1e400`）视为缺失——逐小时 / 逐日条目跳过、可选字段与污染物置 `null`、当前温度非法直接报数据错误、坐标非有限的在线城市与缓存自定义城市被丢弃；补 4 项单测并扩展 2 项既有用例，单测总数 216，全部通过。
+
+## 已完成的纯代码待办（2026-12-30 多语言与后台刷新轮次）
+
+- [x] 多语言界面：按 `values/strings.xml` 补齐 8 个语种（`values-en`、`values-zh-rTW`、`values-ja`、`values-ko`、`values-es`、`values-fr`、`values-de`、`values-ru`），各 123 个 key 与默认语言一致；新增 `res/xml/locales_config.xml` 与 `android:localeConfig` 支持 Android 13+ 应用内语言选择；新增 `StringResourcesLocalizationTest` 校验 key、占位符与语言列表对齐。领域层文案仍为简体中文。
 
 ## 已完成的文档待办
 

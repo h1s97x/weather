@@ -20,6 +20,7 @@ The format is based on Keep a Changelog.
 - `TODO.md` with the verified / unverified checklist and backlog.
 - `docs/manual-verification.md` with numbered on-device / emulator acceptance steps for the ongoing notification, home screen widget, background refresh and boot restore, error and stale-cache states, location permission, online search, light / dark visual review, motion and haptics, and accessibility.
 - Preference-store unit tests: `CityPreferencesTest` and `SettingsPreferencesTest` drive the DataStore-backed city selection and settings flows through in-memory fakes, covering defaults, add / select / remove / pin, custom and location city replacement, normalization of corrupted stored ids, dropping custom cities that reuse builtin ids, unknown enum names, and IO-failure fallback.
+- Localization: added string resources for Traditional Chinese, English, Japanese, Korean, Spanish, French, German and Russian (`values-zh-rTW`, `values-en`, `values-ja`, `values-ko`, `values-es`, `values-fr`, `values-de`, `values-ru`), each covering all 123 keys of the default Simplified Chinese `values/strings.xml` with identical format placeholders; added `res/xml/locales_config.xml` and `android:localeConfig` for per-app language selection on Android 13+, and a unit test (`StringResourcesLocalizationTest`) guarding key parity, placeholder parity and locale-config coverage. Domain-layer generated text (weather conditions, AQI levels and advice, life index advice, error messages and the "当前位置" city name) remains Simplified Chinese for now.
 
 ### Changed
 
