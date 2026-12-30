@@ -49,6 +49,36 @@ class OpenMeteoParserTest {
         assertEquals("2026-12-28T07:35", day.sunrise)
         assertEquals("2026-12-28T16:56", day.sunset)
         assertEquals(2.35, day.uvIndexMax)
+        assertEquals("2026-12-28T22:05", day.moonrise)
+        assertEquals("2026-12-28T10:36", day.moonset)
+        assertEquals(0.694, day.moonPhase)
+        assertNull(snapshot.daily[1].moonrise)
+        assertEquals("2026-12-29T11:02", snapshot.daily[1].moonset)
+        assertNull(snapshot.daily[1].moonPhase)
+    }
+
+    @Test
+    fun `moon phase outside 0 to 1 is normalized and missing arrays stay null`() {
+        val json = """
+            {
+              "current": {"time": "2026-12-28T15:00", "temperature_2m": 1.0, "weather_code": 0},
+              "hourly": {"time": [], "temperature_2m": [], "weather_code": []},
+              "daily": {
+                "time": ["2026-12-28", "2026-12-29"],
+                "weather_code": [0, 1],
+                "temperature_2m_max": [3.0, 4.0],
+                "temperature_2m_min": [-1.0, 0.0],
+                "moon_phase": [1.25, -0.5]
+              }
+            }
+        """.trimIndent()
+
+        val days = OpenMeteoParser.parse(json, fetchedAtMillis = 1L).daily
+
+        assertEquals(0.25, days[0].moonPhase)
+        assertEquals(0.5, days[1].moonPhase)
+        assertNull(days[0].moonrise)
+        assertNull(days[0].moonset)
     }
 
     @Test
@@ -98,6 +128,8 @@ class OpenMeteoParserTest {
         assertNull(day.precipitationProbabilityMax)
         assertNull(day.windSpeedMaxKmh)
         assertNull(day.uvIndexMax)
+        assertNull(day.moonPhase)
+        assertNull(day.moonrise)
         assertEquals("2026-12-28T07:35", day.sunrise)
     }
 

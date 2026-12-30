@@ -104,6 +104,9 @@ object OpenMeteoParser {
         val sunrises = o.optJSONArray("sunrise")
         val sunsets = o.optJSONArray("sunset")
         val uvs = o.optJSONArray("uv_index_max")
+        val moonrises = o.optJSONArray("moonrise")
+        val moonsets = o.optJSONArray("moonset")
+        val moonPhases = o.optJSONArray("moon_phase")
         val count = minOf(dates.length(), codes.length(), maxTemps.length(), minTemps.length())
         return buildList {
             // 单日缺关键字段时跳过该天，其余日期照常展示
@@ -123,6 +126,11 @@ object OpenMeteoParser {
                         sunrise = sunrises?.optNullableString(i),
                         sunset = sunsets?.optNullableString(i),
                         uvIndexMax = uvs?.optNullableDouble(i),
+                        moonrise = moonrises?.optNullableString(i),
+                        moonset = moonsets?.optNullableString(i),
+                        moonPhase = moonPhases?.optNullableDouble(i)?.let { fraction ->
+                            ((fraction % 1.0) + 1.0) % 1.0
+                        },
                     ),
                 )
             }

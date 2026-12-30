@@ -51,7 +51,7 @@ class OpenMeteoApi(
 
         const val DAILY_FIELDS =
             "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max," +
-                "wind_speed_10m_max,sunrise,sunset,uv_index_max"
+                "wind_speed_10m_max,sunrise,sunset,uv_index_max,moonrise,moonset,moon_phase"
 
         fun buildForecastUrl(latitude: Double, longitude: Double, forecastDays: Int): String {
             val lat = String.format(Locale.US, "%.4f", latitude)

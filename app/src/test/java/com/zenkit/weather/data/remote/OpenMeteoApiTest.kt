@@ -25,7 +25,12 @@ class OpenMeteoApiTest {
         assertTrue(url.contains("current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m,surface_pressure,visibility"))
         assertTrue(url.contains("past_days=1"))
         assertTrue(url.contains("hourly=temperature_2m,weather_code,precipitation_probability,is_day"))
-        assertTrue(url.contains("daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset,uv_index_max"))
+        assertTrue(
+            url.contains(
+                "daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max," +
+                    "wind_speed_10m_max,sunrise,sunset,uv_index_max,moonrise,moonset,moon_phase",
+            ),
+        )
         assertTrue(url.contains("timezone=auto"))
         assertTrue(url.contains("forecast_days=7"))
         assertTrue(url.contains("temperature_unit=celsius"))

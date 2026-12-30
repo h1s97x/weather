@@ -19,6 +19,25 @@ class WeatherSnapshotJsonTest {
         assertEquals(original, decoded)
         assertNull(decoded.hourly[1].precipitationProbability)
         assertNull(decoded.daily[1].uvIndexMax)
+        assertEquals("2026-12-28T22:05", decoded.daily[0].moonrise)
+        assertEquals("2026-12-28T10:36", decoded.daily[0].moonset)
+        assertEquals(0.694, decoded.daily[0].moonPhase)
+        assertNull(decoded.daily[1].moonPhase)
+    }
+
+    @Test
+    fun `cache without moon fields decodes with nulls and normalizes out of range phases`() {
+        val root = org.json.JSONObject(WeatherSnapshotJson.encode(TestFixtures.sampleSnapshot()))
+        val first = root.getJSONArray("daily").getJSONObject(0)
+        first.remove("moonrise")
+        first.remove("moonset")
+        first.put("moonPhase", 1.25)
+
+        val decoded = WeatherSnapshotJson.decode(root.toString())
+
+        assertNull(decoded.daily[0].moonrise)
+        assertNull(decoded.daily[0].moonset)
+        assertEquals(0.25, decoded.daily[0].moonPhase)
     }
 
     @Test

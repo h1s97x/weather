@@ -46,7 +46,10 @@ object TestFixtures {
             "wind_speed_10m_max": [15.4, 7.7],
             "sunrise": ["2026-12-28T07:35", "2026-12-29T07:35"],
             "sunset": ["2026-12-28T16:56", "2026-12-29T16:57"],
-            "uv_index_max": [2.35, 2.4]
+            "uv_index_max": [2.35, 2.4],
+            "moonrise": ["2026-12-28T22:05", null],
+            "moonset": ["2026-12-28T10:36", "2026-12-29T11:02"],
+            "moon_phase": [0.694, null]
           }
         }
     """.trimIndent()
@@ -71,7 +74,20 @@ object TestFixtures {
             HourlyPoint("2026-12-28T16:00", 3.1, 2, null, true),
         ),
         daily = listOf(
-            DailyPoint("2026-12-28", 1, 2.8, -4.7, 0, 15.4, "2026-12-28T07:35", "2026-12-28T16:56", 2.35),
+            DailyPoint(
+                date = "2026-12-28",
+                weatherCode = 1,
+                maxTempC = 2.8,
+                minTempC = -4.7,
+                precipitationProbabilityMax = 0,
+                windSpeedMaxKmh = 15.4,
+                sunrise = "2026-12-28T07:35",
+                sunset = "2026-12-28T16:56",
+                uvIndexMax = 2.35,
+                moonrise = "2026-12-28T22:05",
+                moonset = "2026-12-28T10:36",
+                moonPhase = 0.694,
+            ),
             DailyPoint("2026-12-29", 2, 2.6, -6.6, null, null, null, null, null),
         ),
         fetchedAtMillis = fetchedAtMillis,

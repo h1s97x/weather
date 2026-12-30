@@ -12,7 +12,7 @@ import org.json.JSONObject
 
 /**
  * 缓存快照的 JSON 编解码（org.json），与 Open-Meteo 原始响应解耦，便于缓存结构演进。
- * 新增字段（能见度、空气质量）均按可选读取，兼容 v1 旧缓存。
+ * 新增字段（能见度、空气质量、月相）均按可选读取，兼容 v1 旧缓存。
  */
 object WeatherSnapshotJson {
 
@@ -73,6 +73,9 @@ object WeatherSnapshotJson {
                             putNullable("sunrise", d.sunrise)
                             putNullable("sunset", d.sunset)
                             putNullable("uvIndexMax", d.uvIndexMax)
+                            putNullable("moonrise", d.moonrise)
+                            putNullable("moonset", d.moonset)
+                            putNullable("moonPhase", d.moonPhase)
                         },
                     )
                 }
@@ -140,6 +143,11 @@ object WeatherSnapshotJson {
                         sunrise = o.optNullableString("sunrise"),
                         sunset = o.optNullableString("sunset"),
                         uvIndexMax = o.optNullableDouble("uvIndexMax"),
+                        moonrise = o.optNullableString("moonrise"),
+                        moonset = o.optNullableString("moonset"),
+                        moonPhase = o.optNullableDouble("moonPhase")?.let { fraction ->
+                            ((fraction % 1.0) + 1.0) % 1.0
+                        },
                     )
                 }
             }

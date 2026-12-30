@@ -42,6 +42,12 @@ data class DailyPoint(
     val sunrise: String?,
     val sunset: String?,
     val uvIndexMax: Double?,
+    /** 月出时刻（城市当地时间 ISO），高纬或极夜可能为 null。 */
+    val moonrise: String? = null,
+    /** 月落时刻（城市当地时间 ISO），高纬或极夜可能为 null。 */
+    val moonset: String? = null,
+    /** 月相周期小数：0 新月，0.25 上弦，0.5 满月，0.75 下弦。 */
+    val moonPhase: Double? = null,
 )
 
 /**
