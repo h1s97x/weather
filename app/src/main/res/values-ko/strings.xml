@@ -56,6 +56,7 @@
     <string name="daily_view_detail">자세히 보기</string>
     <string name="aqi_empty">대기질 데이터가 없습니다</string>
     <string name="aqi_primary_pollutant">주요 오염물질: %1$s</string>
+    <string name="aqi_subindex">IAQI %1$d</string>
     <string name="sun_day_length">낮 길이 %1$s</string>
     <string name="label_moonrise">월출</string>
     <string name="label_moonset">월몰</string>

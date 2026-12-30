@@ -56,6 +56,7 @@
     <string name="daily_view_detail">Details ansehen</string>
     <string name="aqi_empty">Keine Luftqualitätsdaten</string>
     <string name="aqi_primary_pollutant">Hauptschadstoff: %1$s</string>
+    <string name="aqi_subindex">IAQI %1$d</string>
     <string name="sun_day_length">Tageslänge %1$s</string>
     <string name="label_moonrise">Mondaufgang</string>
     <string name="label_moonset">Monduntergang</string>

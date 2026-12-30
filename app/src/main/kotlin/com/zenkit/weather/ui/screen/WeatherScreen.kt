@@ -90,6 +90,7 @@ import com.zenkit.weather.domain.life.LifeIndex
 import com.zenkit.weather.domain.life.LifeIndexCalculator
 import com.zenkit.weather.domain.mapping.AqiInfo
 import com.zenkit.weather.domain.mapping.ChinaAqi
+import com.zenkit.weather.domain.mapping.PollutantReading
 import com.zenkit.weather.domain.mapping.TemperatureFormatter
 import com.zenkit.weather.domain.mapping.TimeLabels
 import com.zenkit.weather.domain.mapping.UnitFormatter
@@ -1219,13 +1220,16 @@ private fun AqiCard(air: AirQualityData?, aqi: AqiInfo?) {
             lineHeight = 17.sp,
             color = colors.cardMuted,
         )
+        val subIndexes = remember(air) { ChinaAqi.readings(air).associateBy { it.name } }
         val pollutants = listOfNotNull(
-            air.pm25?.let { "PM2.5" to "${it.roundToInt()} μg/m³" },
-            air.pm10?.let { "PM10" to "${it.roundToInt()} μg/m³" },
-            air.ozone?.let { "O₃" to "${it.roundToInt()} μg/m³" },
-            air.no2?.let { "NO₂" to "${it.roundToInt()} μg/m³" },
-            air.so2?.let { "SO₂" to "${it.roundToInt()} μg/m³" },
-            air.co?.let { "CO" to "${TemperatureFormatter.formatOneDecimal(it / 1000.0)} mg/m³" },
+            air.pm25?.let { PollutantTile("PM2.5", "${it.roundToInt()} μg/m³", subIndexes["PM2.5"]) },
+            air.pm10?.let { PollutantTile("PM10", "${it.roundToInt()} μg/m³", subIndexes["PM10"]) },
+            air.ozone?.let { PollutantTile("O₃", "${it.roundToInt()} μg/m³", subIndexes["O₃"]) },
+            air.no2?.let { PollutantTile("NO₂", "${it.roundToInt()} μg/m³", subIndexes["NO₂"]) },
+            air.so2?.let { PollutantTile("SO₂", "${it.roundToInt()} μg/m³", subIndexes["SO₂"]) },
+            air.co?.let {
+                PollutantTile("CO", "${TemperatureFormatter.formatOneDecimal(it / 1000.0)} mg/m³", subIndexes["CO"])
+            },
         )
         if (pollutants.isNotEmpty()) {
             Spacer(Modifier.height(8.dp))
@@ -1233,10 +1237,22 @@ private fun AqiCard(air: AirQualityData?, aqi: AqiInfo?) {
             Spacer(Modifier.height(4.dp))
             pollutants.chunked(3).forEach { row ->
                 Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                    row.forEach { (name, value) ->
+                    row.forEach { tile ->
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(text = name, fontSize = 11.sp, color = colors.cardMuted)
-                            Text(text = value, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = colors.cardText)
+                            Text(text = tile.name, fontSize = 11.sp, color = colors.cardMuted)
+                            Text(
+                                text = tile.value,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = colors.cardText,
+                            )
+                            tile.reading?.let { reading ->
+                                Text(
+                                    text = stringResource(R.string.aqi_subindex, reading.iaqi),
+                                    fontSize = 10.sp,
+                                    color = subIndexColor(reading, colors.isDark),
+                                )
+                            }
                         }
                     }
                     repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
@@ -1400,6 +1416,20 @@ private fun SunCard(cycle: SunCycle?, day: DailyPoint?) {
         }
     }
 }
+
+private data class PollutantTile(
+    val name: String,
+    val value: String,
+    val reading: PollutantReading?,
+)
+
+/** 浅色卡片上亮黄 / 亮绿分指数同样压暗一档，保证文字可读。 */
+private fun subIndexColor(reading: PollutantReading, isDark: Boolean): Color =
+    if (!isDark && ColorContrast.shouldDarkenOnLightCard(reading.colorArgb)) {
+        Color(ColorContrast.darken(reading.colorArgb, 0.32f))
+    } else {
+        Color(reading.colorArgb)
+    }
 
 @Composable
 private fun SunProgressBar(progress: Float) {

@@ -62,6 +62,28 @@ class ChinaAqiTest {
     }
 
     @Test
+    fun `readings list per pollutant sub indexes in fixed order`() {
+        val readings = ChinaAqi.readings(
+            AirQualityData(
+                time = "2026-12-28T15:00",
+                pm25 = 50.0,
+                pm10 = null,
+                ozone = 100.0,
+                no2 = 40.0,
+                co = 4000.0,
+            ),
+        )
+
+        assertEquals(listOf("PM2.5", "O₃", "NO₂", "CO"), readings.map { it.name })
+        assertEquals(listOf(69, 32, 50, 100), readings.map { it.iaqi })
+        assertEquals(listOf("良", "优", "优", "良"), readings.map { it.levelName })
+        assertEquals(listOf(1, 0, 0, 1), readings.map { it.levelIndex })
+        assertEquals(ChinaAqi.levelColors[1], readings.first().colorArgb)
+        assertTrue(ChinaAqi.readings(null).isEmpty())
+        assertTrue(ChinaAqi.readings(AirQualityData(time = "t", usAqi = 30)).isEmpty())
+    }
+
+    @Test
     fun `compute gives no primary pollutant when air is excellent`() {
         val info = ChinaAqi.compute(AirQualityData(time = "t", pm25 = 20.0, pm10 = 30.0))
         assertNotNull(info)

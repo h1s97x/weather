@@ -56,6 +56,7 @@
     <string name="daily_view_detail">Подробнее</string>
     <string name="aqi_empty">Нет данных о качестве воздуха</string>
     <string name="aqi_primary_pollutant">Основной загрязнитель: %1$s</string>
+    <string name="aqi_subindex">IAQI %1$d</string>
     <string name="sun_day_length">Долгота дня %1$s</string>
     <string name="label_moonrise">Восход Луны</string>
     <string name="label_moonset">Заход Луны</string>

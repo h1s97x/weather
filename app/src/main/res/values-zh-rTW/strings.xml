@@ -56,6 +56,7 @@
     <string name="daily_view_detail">查看詳情</string>
     <string name="aqi_empty">暫無空氣品質資料</string>
     <string name="aqi_primary_pollutant">主要污染物：%1$s</string>
+    <string name="aqi_subindex">IAQI %1$d</string>
     <string name="sun_day_length">晝長 %1$s</string>
     <string name="label_moonrise">月出</string>
     <string name="label_moonset">月落</string>

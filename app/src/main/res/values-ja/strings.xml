@@ -56,6 +56,7 @@
     <string name="daily_view_detail">詳細を見る</string>
     <string name="aqi_empty">大気質データがありません</string>
     <string name="aqi_primary_pollutant">主な汚染物質：%1$s</string>
+    <string name="aqi_subindex">IAQI %1$d</string>
     <string name="sun_day_length">昼の長さ %1$s</string>
     <string name="label_moonrise">月の出</string>
     <string name="label_moonset">月の入り</string>

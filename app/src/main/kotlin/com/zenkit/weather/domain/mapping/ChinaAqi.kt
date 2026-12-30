@@ -1,6 +1,17 @@
 package com.zenkit.weather.domain.mapping
 
 /**
+ * 单个污染物的 IAQI 分指数与对应等级。
+ */
+data class PollutantReading(
+    val name: String,
+    val iaqi: Int,
+    val levelIndex: Int,
+    val levelName: String,
+    val colorArgb: Long,
+)
+
+/**
  * 中国 AQI（依据 HJ 633-2012 的 IAQI 分段线性计算，取各污染物 IAQI 最大值），
  * 数据缺失时回退到 Open-Meteo 返回的 us_aqi。
  */
@@ -64,23 +75,38 @@ object ChinaAqi {
         )
     }
 
-    fun compute(air: com.zenkit.weather.domain.model.AirQualityData?): AqiInfo? {
-        if (air == null) return null
-        val readings = listOf(
+    /**
+     * 按固定顺序（PM2.5、PM10、O₃、NO₂、SO₂、CO）返回可计算的污染物分指数，
+     * 供空气质量卡片展示每项污染物的 IAQI 与等级。
+     */
+    fun readings(air: com.zenkit.weather.domain.model.AirQualityData?): List<PollutantReading> {
+        if (air == null) return emptyList()
+        return listOf(
             "PM2.5" to iaqi(air.pm25, PM25_BREAKPOINTS),
             "PM10" to iaqi(air.pm10, PM10_BREAKPOINTS),
             "O₃" to iaqi(air.ozone, O3_BREAKPOINTS),
             "NO₂" to iaqi(air.no2, NO2_BREAKPOINTS),
             "SO₂" to iaqi(air.so2, SO2_BREAKPOINTS),
             "CO" to iaqi(air.co?.div(1000.0), CO_BREAKPOINTS),
-        ).filter { it.second != null }
+        ).mapNotNull { (name, value) ->
+            if (value == null) {
+                null
+            } else {
+                val level = levelIndex(value)
+                PollutantReading(name, value, level, levelNames[level], levelColors[level])
+            }
+        }
+    }
 
+    fun compute(air: com.zenkit.weather.domain.model.AirQualityData?): AqiInfo? {
+        if (air == null) return null
+        val readings = readings(air)
         if (readings.isEmpty()) {
             val fallback = air.usAqi ?: air.europeanAqi ?: return null
             return info(fallback.coerceAtLeast(0))
         }
-        val max = readings.maxByOrNull { it.second!! }!!
-        return info(max.second!!, max.first)
+        val max = readings.maxByOrNull { it.iaqi }!!
+        return info(max.iaqi, max.name)
     }
 
     /** 单个污染物浓度换算 IAQI；超出上限按 500 封顶，负值按 0。 */
