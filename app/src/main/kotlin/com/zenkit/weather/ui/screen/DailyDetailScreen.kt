@@ -48,6 +48,7 @@ import com.zenkit.weather.domain.model.WeatherSettings
 import com.zenkit.weather.domain.model.WeatherSnapshot
 import com.zenkit.weather.domain.model.WindUnit
 import com.zenkit.weather.domain.weather.MoonPhaseCalculator
+import com.zenkit.weather.text.rememberWeatherTexts
 import com.zenkit.weather.ui.WeatherTheme
 import com.zenkit.weather.ui.component.WeatherCard
 import com.zenkit.weather.ui.component.WeatherGlyph
@@ -144,7 +145,8 @@ private fun DailyDetailCard(
     modifier: Modifier = Modifier,
 ) {
     val colors = WeatherTheme.colors
-    val condition = remember(day.weatherCode) { WeatherCodeMapper.describe(day.weatherCode) }
+    val texts = rememberWeatherTexts()
+    val condition = remember(day.weatherCode, texts) { WeatherCodeMapper.describe(day.weatherCode, texts) }
     val tempUnit = settings.temperatureUnit
     val label = when (day.date) {
         todayDate -> stringResource(R.string.label_today)

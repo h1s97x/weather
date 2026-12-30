@@ -165,4 +165,34 @@
     <string name="uv_level_very_high">Очень высокий</string>
     <string name="uv_level_extreme">Экстремальный</string>
     <string name="error_generic">Не удалось получить погоду, повторите позже</string>
+
+    <string name="weather_code_clear">Ясно</string>
+    <string name="weather_code_partly_cloudy">Переменная облачность</string>
+    <string name="weather_code_cloudy">Облачно</string>
+    <string name="weather_code_overcast">Пасмурно</string>
+    <string name="weather_code_fog">Туман</string>
+    <string name="weather_code_rime_fog">Ледяной туман</string>
+    <string name="weather_code_light_drizzle">Слабая морось</string>
+    <string name="weather_code_drizzle">Морось</string>
+    <string name="weather_code_dense_drizzle">Сильная морось</string>
+    <string name="weather_code_freezing_drizzle">Ледяная морось</string>
+    <string name="weather_code_heavy_freezing_drizzle">Сильная ледяная морось</string>
+    <string name="weather_code_light_rain">Небольшой дождь</string>
+    <string name="weather_code_moderate_rain">Умеренный дождь</string>
+    <string name="weather_code_heavy_rain">Сильный дождь</string>
+    <string name="weather_code_freezing_rain">Ледяной дождь</string>
+    <string name="weather_code_heavy_freezing_rain">Сильный ледяной дождь</string>
+    <string name="weather_code_light_snow">Небольшой снег</string>
+    <string name="weather_code_moderate_snow">Умеренный снег</string>
+    <string name="weather_code_heavy_snow">Сильный снег</string>
+    <string name="weather_code_snow_grains">Снежные зёрна</string>
+    <string name="weather_code_rain_showers">Ливни</string>
+    <string name="weather_code_heavy_rain_showers">Сильные ливни</string>
+    <string name="weather_code_violent_rain_showers">Очень сильные ливни</string>
+    <string name="weather_code_snow_showers">Снегопады</string>
+    <string name="weather_code_heavy_snow_showers">Сильные снегопады</string>
+    <string name="weather_code_thunderstorm">Гроза</string>
+    <string name="weather_code_thunderstorm_hail">Гроза с градом</string>
+    <string name="weather_code_severe_thunderstorm_hail">Сильная гроза с градом</string>
+    <string name="weather_code_unknown">Неизвестно</string>
 </resources>

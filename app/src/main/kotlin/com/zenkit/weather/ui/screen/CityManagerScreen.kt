@@ -87,6 +87,7 @@ import com.zenkit.weather.domain.mapping.WeatherCodeMapper
 import com.zenkit.weather.domain.model.City
 import com.zenkit.weather.domain.model.TemperatureUnit
 import com.zenkit.weather.domain.model.WeatherSnapshot
+import com.zenkit.weather.text.rememberWeatherTexts
 import com.zenkit.weather.ui.SkyMood
 import com.zenkit.weather.ui.SkyThemes
 import com.zenkit.weather.ui.WeatherTheme
@@ -544,8 +545,9 @@ private fun CityCard(
             SkyThemes.paletteFor(SkyMood.CLEAR_DAY, dark)
         }
     }
-    val condition = remember(current?.weatherCode) {
-        current?.let { WeatherCodeMapper.describe(it.weatherCode) }
+    val texts = rememberWeatherTexts()
+    val condition = remember(current?.weatherCode, texts) {
+        current?.let { WeatherCodeMapper.describe(it.weatherCode, texts) }
     }
     val conditionText = condition?.text
     val subInfo = remember(snapshot) {

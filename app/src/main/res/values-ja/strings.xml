@@ -165,4 +165,34 @@
     <string name="uv_level_very_high">非常に強い</string>
     <string name="uv_level_extreme">極端に強い</string>
     <string name="error_generic">天気の取得に失敗しました。しばらくしてから再試行してください</string>
+
+    <string name="weather_code_clear">晴れ</string>
+    <string name="weather_code_partly_cloudy">晴れ時々曇り</string>
+    <string name="weather_code_cloudy">曇り</string>
+    <string name="weather_code_overcast">本曇り</string>
+    <string name="weather_code_fog">霧</string>
+    <string name="weather_code_rime_fog">樹氷霧</string>
+    <string name="weather_code_light_drizzle">弱い霧雨</string>
+    <string name="weather_code_drizzle">霧雨</string>
+    <string name="weather_code_dense_drizzle">濃い霧雨</string>
+    <string name="weather_code_freezing_drizzle">凍る霧雨</string>
+    <string name="weather_code_heavy_freezing_drizzle">強い凍る霧雨</string>
+    <string name="weather_code_light_rain">小雨</string>
+    <string name="weather_code_moderate_rain">雨</string>
+    <string name="weather_code_heavy_rain">大雨</string>
+    <string name="weather_code_freezing_rain">凍雨</string>
+    <string name="weather_code_heavy_freezing_rain">強い凍雨</string>
+    <string name="weather_code_light_snow">小雪</string>
+    <string name="weather_code_moderate_snow">雪</string>
+    <string name="weather_code_heavy_snow">大雪</string>
+    <string name="weather_code_snow_grains">細雪</string>
+    <string name="weather_code_rain_showers">にわか雨</string>
+    <string name="weather_code_heavy_rain_showers">強いにわか雨</string>
+    <string name="weather_code_violent_rain_showers">激しい雨</string>
+    <string name="weather_code_snow_showers">にわか雪</string>
+    <string name="weather_code_heavy_snow_showers">強いにわか雪</string>
+    <string name="weather_code_thunderstorm">雷雨</string>
+    <string name="weather_code_thunderstorm_hail">雷雨とひょう</string>
+    <string name="weather_code_severe_thunderstorm_hail">激しい雷雨とひょう</string>
+    <string name="weather_code_unknown">不明</string>
 </resources>

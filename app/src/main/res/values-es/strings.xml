@@ -165,4 +165,34 @@
     <string name="uv_level_very_high">Muy alto</string>
     <string name="uv_level_extreme">Extremo</string>
     <string name="error_generic">No se pudo obtener el tiempo. Inténtalo más tarde</string>
+
+    <string name="weather_code_clear">Despejado</string>
+    <string name="weather_code_partly_cloudy">Parcialmente nublado</string>
+    <string name="weather_code_cloudy">Nublado</string>
+    <string name="weather_code_overcast">Cubierto</string>
+    <string name="weather_code_fog">Niebla</string>
+    <string name="weather_code_rime_fog">Niebla de escarcha</string>
+    <string name="weather_code_light_drizzle">Llovizna ligera</string>
+    <string name="weather_code_drizzle">Llovizna</string>
+    <string name="weather_code_dense_drizzle">Llovizna densa</string>
+    <string name="weather_code_freezing_drizzle">Llovizna helada</string>
+    <string name="weather_code_heavy_freezing_drizzle">Llovizna helada intensa</string>
+    <string name="weather_code_light_rain">Lluvia ligera</string>
+    <string name="weather_code_moderate_rain">Lluvia moderada</string>
+    <string name="weather_code_heavy_rain">Lluvia intensa</string>
+    <string name="weather_code_freezing_rain">Lluvia helada</string>
+    <string name="weather_code_heavy_freezing_rain">Lluvia helada intensa</string>
+    <string name="weather_code_light_snow">Nieve ligera</string>
+    <string name="weather_code_moderate_snow">Nieve moderada</string>
+    <string name="weather_code_heavy_snow">Nieve intensa</string>
+    <string name="weather_code_snow_grains">Granos de nieve</string>
+    <string name="weather_code_rain_showers">Chubascos</string>
+    <string name="weather_code_heavy_rain_showers">Chubascos intensos</string>
+    <string name="weather_code_violent_rain_showers">Chubascos muy intensos</string>
+    <string name="weather_code_snow_showers">Chubascos de nieve</string>
+    <string name="weather_code_heavy_snow_showers">Chubascos de nieve intensos</string>
+    <string name="weather_code_thunderstorm">Tormenta eléctrica</string>
+    <string name="weather_code_thunderstorm_hail">Tormenta con granizo</string>
+    <string name="weather_code_severe_thunderstorm_hail">Tormenta intensa con granizo</string>
+    <string name="weather_code_unknown">Desconocido</string>
 </resources>

@@ -10,6 +10,7 @@ import com.zenkit.weather.MainActivity
 import com.zenkit.weather.R
 import com.zenkit.weather.domain.model.WeatherSettings
 import com.zenkit.weather.domain.model.WeatherSnapshot
+import com.zenkit.weather.text.AndroidWeatherTexts
 
 /**
  * 常驻通知（前台服务通知之外的低打扰状态通知）：显示当前选中城市的温度与今日天气，
@@ -28,7 +29,7 @@ object WeatherNotifier {
     ) {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         ensureChannel(context, manager)
-        val content = WeatherNotificationFormatter.build(cityName, snapshot, settings)
+        val content = WeatherNotificationFormatter.build(cityName, snapshot, settings, AndroidWeatherTexts(context))
         val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }

@@ -165,4 +165,34 @@
     <string name="uv_level_very_high">매우 높음</string>
     <string name="uv_level_extreme">극도로 높음</string>
     <string name="error_generic">날씨를 불러오지 못했습니다. 잠시 후 다시 시도하세요</string>
+
+    <string name="weather_code_clear">맑음</string>
+    <string name="weather_code_partly_cloudy">구름 조금</string>
+    <string name="weather_code_cloudy">흐림</string>
+    <string name="weather_code_overcast">구름 많음</string>
+    <string name="weather_code_fog">안개</string>
+    <string name="weather_code_rime_fog">상안개</string>
+    <string name="weather_code_light_drizzle">약한 이슬비</string>
+    <string name="weather_code_drizzle">이슬비</string>
+    <string name="weather_code_dense_drizzle">강한 이슬비</string>
+    <string name="weather_code_freezing_drizzle">얼어붙는 이슬비</string>
+    <string name="weather_code_heavy_freezing_drizzle">강한 얼어붙는 이슬비</string>
+    <string name="weather_code_light_rain">약한 비</string>
+    <string name="weather_code_moderate_rain">보통 비</string>
+    <string name="weather_code_heavy_rain">강한 비</string>
+    <string name="weather_code_freezing_rain">얼어붙는 비</string>
+    <string name="weather_code_heavy_freezing_rain">강한 얼어붙는 비</string>
+    <string name="weather_code_light_snow">약한 눈</string>
+    <string name="weather_code_moderate_snow">보통 눈</string>
+    <string name="weather_code_heavy_snow">강한 눈</string>
+    <string name="weather_code_snow_grains">싸락눈</string>
+    <string name="weather_code_rain_showers">소나기</string>
+    <string name="weather_code_heavy_rain_showers">강한 소나기</string>
+    <string name="weather_code_violent_rain_showers">폭우</string>
+    <string name="weather_code_snow_showers">소낙눈</string>
+    <string name="weather_code_heavy_snow_showers">강한 소낙눈</string>
+    <string name="weather_code_thunderstorm">뇌우</string>
+    <string name="weather_code_thunderstorm_hail">우박 동반 뇌우</string>
+    <string name="weather_code_severe_thunderstorm_hail">강한 우박 동반 뇌우</string>
+    <string name="weather_code_unknown">알 수 없음</string>
 </resources>

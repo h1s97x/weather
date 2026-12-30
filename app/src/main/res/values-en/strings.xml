@@ -165,4 +165,34 @@
     <string name="uv_level_very_high">Very high</string>
     <string name="uv_level_extreme">Extreme</string>
     <string name="error_generic">Failed to load weather, please try again later</string>
+
+    <string name="weather_code_clear">Clear</string>
+    <string name="weather_code_partly_cloudy">Partly cloudy</string>
+    <string name="weather_code_cloudy">Cloudy</string>
+    <string name="weather_code_overcast">Overcast</string>
+    <string name="weather_code_fog">Fog</string>
+    <string name="weather_code_rime_fog">Rime fog</string>
+    <string name="weather_code_light_drizzle">Light drizzle</string>
+    <string name="weather_code_drizzle">Drizzle</string>
+    <string name="weather_code_dense_drizzle">Dense drizzle</string>
+    <string name="weather_code_freezing_drizzle">Freezing drizzle</string>
+    <string name="weather_code_heavy_freezing_drizzle">Heavy freezing drizzle</string>
+    <string name="weather_code_light_rain">Light rain</string>
+    <string name="weather_code_moderate_rain">Moderate rain</string>
+    <string name="weather_code_heavy_rain">Heavy rain</string>
+    <string name="weather_code_freezing_rain">Freezing rain</string>
+    <string name="weather_code_heavy_freezing_rain">Heavy freezing rain</string>
+    <string name="weather_code_light_snow">Light snow</string>
+    <string name="weather_code_moderate_snow">Moderate snow</string>
+    <string name="weather_code_heavy_snow">Heavy snow</string>
+    <string name="weather_code_snow_grains">Snow grains</string>
+    <string name="weather_code_rain_showers">Rain showers</string>
+    <string name="weather_code_heavy_rain_showers">Heavy rain showers</string>
+    <string name="weather_code_violent_rain_showers">Violent rain showers</string>
+    <string name="weather_code_snow_showers">Snow showers</string>
+    <string name="weather_code_heavy_snow_showers">Heavy snow showers</string>
+    <string name="weather_code_thunderstorm">Thunderstorm</string>
+    <string name="weather_code_thunderstorm_hail">Thunderstorm with hail</string>
+    <string name="weather_code_severe_thunderstorm_hail">Severe thunderstorm with hail</string>
+    <string name="weather_code_unknown">Unknown</string>
 </resources>

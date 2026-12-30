@@ -165,4 +165,34 @@
     <string name="uv_level_very_high">Très élevé</string>
     <string name="uv_level_extreme">Extrême</string>
     <string name="error_generic">Impossible de charger la météo, réessayez plus tard</string>
+
+    <string name="weather_code_clear">Ensoleillé</string>
+    <string name="weather_code_partly_cloudy">Partiellement nuageux</string>
+    <string name="weather_code_cloudy">Nuageux</string>
+    <string name="weather_code_overcast">Ciel couvert</string>
+    <string name="weather_code_fog">Brouillard</string>
+    <string name="weather_code_rime_fog">Brouillard givrant</string>
+    <string name="weather_code_light_drizzle">Bruine légère</string>
+    <string name="weather_code_drizzle">Bruine</string>
+    <string name="weather_code_dense_drizzle">Bruine dense</string>
+    <string name="weather_code_freezing_drizzle">Bruine verglaçante</string>
+    <string name="weather_code_heavy_freezing_drizzle">Forte bruine verglaçante</string>
+    <string name="weather_code_light_rain">Pluie faible</string>
+    <string name="weather_code_moderate_rain">Pluie modérée</string>
+    <string name="weather_code_heavy_rain">Forte pluie</string>
+    <string name="weather_code_freezing_rain">Pluie verglaçante</string>
+    <string name="weather_code_heavy_freezing_rain">Forte pluie verglaçante</string>
+    <string name="weather_code_light_snow">Neige faible</string>
+    <string name="weather_code_moderate_snow">Neige modérée</string>
+    <string name="weather_code_heavy_snow">Forte neige</string>
+    <string name="weather_code_snow_grains">Neige en grains</string>
+    <string name="weather_code_rain_showers">Averses</string>
+    <string name="weather_code_heavy_rain_showers">Fortes averses</string>
+    <string name="weather_code_violent_rain_showers">Averses violentes</string>
+    <string name="weather_code_snow_showers">Averses de neige</string>
+    <string name="weather_code_heavy_snow_showers">Fortes averses de neige</string>
+    <string name="weather_code_thunderstorm">Orage</string>
+    <string name="weather_code_thunderstorm_hail">Orage avec grêle</string>
+    <string name="weather_code_severe_thunderstorm_hail">Orage violent avec grêle</string>
+    <string name="weather_code_unknown">Inconnu</string>
 </resources>

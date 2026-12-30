@@ -165,4 +165,34 @@
     <string name="uv_level_very_high">很高</string>
     <string name="uv_level_extreme">極高</string>
     <string name="error_generic">取得天氣失敗，請稍後重試</string>
+
+    <string name="weather_code_clear">晴</string>
+    <string name="weather_code_partly_cloudy">晴時多雲</string>
+    <string name="weather_code_cloudy">多雲</string>
+    <string name="weather_code_overcast">陰</string>
+    <string name="weather_code_fog">霧</string>
+    <string name="weather_code_rime_fog">霧淞</string>
+    <string name="weather_code_light_drizzle">小毛毛雨</string>
+    <string name="weather_code_drizzle">毛毛雨</string>
+    <string name="weather_code_dense_drizzle">大毛毛雨</string>
+    <string name="weather_code_freezing_drizzle">凍毛毛雨</string>
+    <string name="weather_code_heavy_freezing_drizzle">強凍毛毛雨</string>
+    <string name="weather_code_light_rain">小雨</string>
+    <string name="weather_code_moderate_rain">中雨</string>
+    <string name="weather_code_heavy_rain">大雨</string>
+    <string name="weather_code_freezing_rain">凍雨</string>
+    <string name="weather_code_heavy_freezing_rain">強凍雨</string>
+    <string name="weather_code_light_snow">小雪</string>
+    <string name="weather_code_moderate_snow">中雪</string>
+    <string name="weather_code_heavy_snow">大雪</string>
+    <string name="weather_code_snow_grains">米雪</string>
+    <string name="weather_code_rain_showers">陣雨</string>
+    <string name="weather_code_heavy_rain_showers">強陣雨</string>
+    <string name="weather_code_violent_rain_showers">暴雨</string>
+    <string name="weather_code_snow_showers">陣雪</string>
+    <string name="weather_code_heavy_snow_showers">強陣雪</string>
+    <string name="weather_code_thunderstorm">雷陣雨</string>
+    <string name="weather_code_thunderstorm_hail">雷陣雨伴冰雹</string>
+    <string name="weather_code_severe_thunderstorm_hail">強雷陣雨伴冰雹</string>
+    <string name="weather_code_unknown">未知</string>
 </resources>

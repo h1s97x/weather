@@ -4,6 +4,8 @@ import com.zenkit.weather.domain.mapping.UnitFormatter
 import com.zenkit.weather.domain.mapping.WeatherCodeMapper
 import com.zenkit.weather.domain.model.WeatherSettings
 import com.zenkit.weather.domain.model.WeatherSnapshot
+import com.zenkit.weather.domain.text.DefaultWeatherTexts
+import com.zenkit.weather.domain.text.WeatherTexts
 import com.zenkit.weather.domain.weather.WeatherSlices
 
 /**
@@ -30,6 +32,7 @@ object WeatherWidgetFormatter {
         cityName: String,
         snapshot: WeatherSnapshot,
         settings: WeatherSettings,
+        texts: WeatherTexts = DefaultWeatherTexts,
     ): WeatherWidgetContent {
         val unit = settings.temperatureUnit
         val current = snapshot.current
@@ -45,7 +48,7 @@ object WeatherWidgetFormatter {
         return WeatherWidgetContent(
             cityName = cityName,
             temperature = UnitFormatter.formatTemperature(current.temperatureC, unit),
-            condition = WeatherCodeMapper.describe(current.weatherCode).text,
+            condition = WeatherCodeMapper.describe(current.weatherCode, texts).text,
             range = range,
             detail = if (today != null) feelsLike else "",
         )

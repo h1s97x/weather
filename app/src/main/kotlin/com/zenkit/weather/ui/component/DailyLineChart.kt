@@ -39,6 +39,7 @@ import com.zenkit.weather.domain.mapping.UnitFormatter
 import com.zenkit.weather.domain.mapping.WeatherCodeMapper
 import com.zenkit.weather.domain.model.DailyPoint
 import com.zenkit.weather.domain.model.TemperatureUnit
+import com.zenkit.weather.text.rememberWeatherTexts
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -60,6 +61,7 @@ fun DailyLineChart(
     pointRingColor: Color = Color.White,
     rangeTrackColor: Color = labelColor.copy(alpha = 0.12f),
 ) {
+    val texts = rememberWeatherTexts()
     if (days.isEmpty()) return
     val today = todayDateIso.take(10)
     val progress = remember(days, tempUnit) { Animatable(0f) }
@@ -198,7 +200,7 @@ fun DailyLineChart(
             val faded = isPast(day.date)
             val alpha = (if (faded) 0.45f else 1f) * reveal
             if (alpha > 0.01f) {
-                val condition = WeatherCodeMapper.describe(day.weatherCode)
+                val condition = WeatherCodeMapper.describe(day.weatherCode, texts)
                 val highText = UnitFormatter.formatTemperature(day.maxTempC, tempUnit)
                 val lowText = UnitFormatter.formatTemperature(day.minTempC, tempUnit)
                 val highTop = (highPoints[i].y - textOffsetTop).coerceAtLeast(0f)

@@ -108,6 +108,7 @@ import com.zenkit.weather.domain.weather.MoonPhaseCalculator
 import com.zenkit.weather.domain.weather.SunCycle
 import com.zenkit.weather.domain.weather.SunCycleCalculator
 import com.zenkit.weather.domain.weather.WeatherSlices
+import com.zenkit.weather.text.rememberWeatherTexts
 import com.zenkit.weather.ui.ColorContrast
 import com.zenkit.weather.ui.SkyMood
 import com.zenkit.weather.ui.SkyPalette
@@ -463,7 +464,8 @@ private fun CurrentBlock(
 ) {
     val colors = WeatherTheme.colors
     val current: CurrentWeather = snapshot.current
-    val condition = remember(current.weatherCode) { WeatherCodeMapper.describe(current.weatherCode) }
+    val texts = rememberWeatherTexts()
+    val condition = remember(current.weatherCode, texts) { WeatherCodeMapper.describe(current.weatherCode, texts) }
     val tempUnit = state.settings.temperatureUnit
     val highLow = today?.let {
         "${UnitFormatter.formatTemperature(it.minTempC, tempUnit)} / ${UnitFormatter.formatTemperature(it.maxTempC, tempUnit)}"
@@ -708,6 +710,7 @@ private fun LifeCard(items: List<LifeIndex>) {
 @Composable
 private fun HourlyCard(snapshot: WeatherSnapshot, tempUnit: TemperatureUnit, today: DailyPoint?) {
     val colors = WeatherTheme.colors
+    val texts = rememberWeatherTexts()
     val items = remember(snapshot, today) {
         HourlyStrip.build(
             hourly = snapshot.hourly,
@@ -748,9 +751,10 @@ private fun HourlyCard(snapshot: WeatherSnapshot, tempUnit: TemperatureUnit, tod
                         val hour = item.point
                         val isNow = TimeLabels.hourLabel(hour.time, snapshot.current.time) == "现在"
                         // “现在”格使用实时观测的天气现象与昼夜，避免整点早于日出/日落时与当前天气图标不一致
-                        val condition = remember(hour.weatherCode, isNow, snapshot.current.weatherCode) {
+                        val condition = remember(hour.weatherCode, isNow, snapshot.current.weatherCode, texts) {
                             WeatherCodeMapper.describe(
                                 if (isNow) snapshot.current.weatherCode else hour.weatherCode,
+                                texts,
                             )
                         }
                         Column(
@@ -1052,12 +1056,13 @@ private fun ViewToggle(
 @Composable
 private fun DailyList(days: List<DailyPoint>, todayDate: String, tempUnit: TemperatureUnit) {
     val colors = WeatherTheme.colors
+    val texts = rememberWeatherTexts()
     val globalMin = remember(days) { days.minOf { it.minTempC } }
     val globalMax = remember(days) { days.maxOf { it.maxTempC } }
     val todayLabel = stringResource(R.string.label_today)
     Column {
         days.forEachIndexed { index, day ->
-            val condition = remember(day.weatherCode) { WeatherCodeMapper.describe(day.weatherCode) }
+            val condition = remember(day.weatherCode, texts) { WeatherCodeMapper.describe(day.weatherCode, texts) }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

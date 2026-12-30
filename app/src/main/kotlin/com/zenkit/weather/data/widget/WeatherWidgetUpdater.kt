@@ -13,6 +13,7 @@ import com.zenkit.weather.R
 import com.zenkit.weather.data.WeatherResult
 import com.zenkit.weather.domain.model.WeatherSettings
 import com.zenkit.weather.domain.model.WeatherSnapshot
+import com.zenkit.weather.text.AndroidWeatherTexts
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.firstOrNull
 
@@ -31,7 +32,7 @@ object WeatherWidgetUpdater {
     ) {
         val appContext = context.applicationContext
         val target = resolveTarget(appContext) ?: return
-        val content = WeatherWidgetFormatter.build(cityName, snapshot, settings)
+        val content = WeatherWidgetFormatter.build(cityName, snapshot, settings, AndroidWeatherTexts(appContext))
         updateIds(target.first, target.second, buildViews(appContext, content))
     }
 
@@ -83,7 +84,7 @@ object WeatherWidgetUpdater {
             null
         }
         val content = when (result) {
-            is WeatherResult.Success -> WeatherWidgetFormatter.build(city.name, result.snapshot, settings)
+            is WeatherResult.Success -> WeatherWidgetFormatter.build(city.name, result.snapshot, settings, AndroidWeatherTexts(appContext))
             else -> WeatherWidgetFormatter.placeholder(city.name, appContext.getString(R.string.widget_unavailable))
         }
         updateIds(target.first, target.second, buildViews(appContext, content))
