@@ -4,6 +4,20 @@ All notable changes to Weather will be documented in this file.
 
 The format is based on Keep a Changelog.
 
+## [0.0.5] - 2026-12-31
+
+### Added
+
+- Detailed metrics: `CurrentWeather` gains nullable `windGustKmh`, `dewPointC` and `cloudCoverPercent`; the Open-Meteo forecast request adds `wind_gusts_10m`, `dew_point_2m` and `cloud_cover`, parsing and snapshot cache JSON follow (old caches decode with nulls), and the metrics card adds dew point, wind gust (Beaufort or km/h, following the wind unit) and cloud cover tiles.
+- Precipitation nowcast: the forecast request adds `minutely_15=precipitation,precipitation_probability`; `WeatherSnapshot.minutely` (parsed `MinutelyPoint` list, at most 8 future 15-minute steps) is cached optionally, and the new `PrecipNowcastCalculator` (0.1 mm threshold, peak-normalized bar levels) drives a "next 2 hours" card with an eight-bar chart and a trend summary (dry / starting in about N min / easing in about N min / likely continuing).
+- Air quality forecast: the air quality request adds `hourly` (six pollutants, `forecast_days=3`); `AirQualityData.hourly` (`AirQualityHourlyPoint` list, cached optionally) feeds the new `AqiForecastCalculator`, which reports the next 24-hour China AQI peak with its clock time and the tomorrow calendar-day peak; the air quality card shows both lines when hourly data is available.
+- New strings for all nine locales (3 metric labels, 4 nowcast summary keys, 1 nowcast card title, 2 AQI forecast patterns).
+- Tests: new `PrecipNowcastTest` and `AqiForecastTest`, plus parser / cache / formatter cases; 289 unit tests in total, all passing.
+
+### Changed
+
+- 版本号步进至 `0.0.5`（`VERSION_NAME=0.0.5`，`VERSION_CODE=5`）。
+
 ## [0.0.4] - 2026-12-31
 
 ### Added
