@@ -4,13 +4,17 @@ All notable changes to Weather will be documented in this file.
 
 The format is based on Keep a Changelog.
 
-## [Unreleased]
+## [0.0.3] - 2026-12-31
 
 ### Added
 
 - Moon phase, moonrise and moonset: `DailyPoint` gains nullable `moonrise` / `moonset` / `moonPhase`, the Open-Meteo daily request adds `moonrise,moonset,moon_phase`, and parsing plus cached snapshot JSON follow (old caches without the fields still decode, out-of-range phase fractions are normalized to 0..1). New `MoonPhaseCalculator` (eight phase kinds, illuminated fraction, waxing / waning flag, `HH:mm` extraction), Canvas `MoonGlyph` and localized `moonPhaseName`; the sunrise / sunset card title now covers the moon as well and the card adds a moon row (phase icon, phase name, illuminated percentage, moonrise / moonset with `--` fallback), and the daily detail screen shows moonrise / moonset and the phase when available. Moon strings added for all nine locales.
 - Per-pollutant sub-indexes: `ChinaAqi.readings()` returns each pollutant's IAQI, level name and level color in a fixed order, and the overall AQI now reuses that list (highest sub-index wins); the air quality card shows `IAQI <value>` under every pollutant, darkened on light cards for readability. `aqi_subindex` added for all nine locales.
 - Tests: new `MoonPhaseTest` (phase kinds, boundaries, normalization, invalid input, clock extraction) plus parser / cache / AQI cases; 262 unit tests in total, all passing.
+
+### Changed
+
+- 版本号步进至 `0.0.3`（`VERSION_NAME=0.0.3`，`VERSION_CODE=3`）。
 
 ## [0.0.2] - 2026-12-30
 
