@@ -54,6 +54,7 @@ import com.zenkit.common.designsystem.ZenKitTheme
 import com.zenkit.weather.data.notification.WeatherAlertUpdater
 import com.zenkit.weather.data.notification.WeatherNotifier
 import com.zenkit.weather.data.widget.WeatherWidgetUpdater
+import com.zenkit.weather.text.AndroidWeatherTexts
 import com.zenkit.weather.ui.ProvideWeatherTheme
 import com.zenkit.weather.ui.WeatherViewModel
 import com.zenkit.weather.ui.screen.CityManagerScreen
@@ -108,6 +109,7 @@ private fun WeatherApp(container: AppContainer, dark: Boolean) {
             settingsPreferences = container.settingsPreferences,
             geocodingApi = container.geocodingApi,
             locationProvider = container.locationProvider,
+            texts = AndroidWeatherTexts(LocalContext.current.applicationContext),
         ),
     )
     val state by viewModel.uiState.collectAsState()

@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
 import android.os.Looper
+import com.zenkit.weather.domain.text.WeatherTextKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -23,9 +24,9 @@ import kotlin.coroutines.resumeWithException
  */
 data class GeoPoint(val latitude: Double, val longitude: Double)
 
-class LocationUnavailableException(message: String) : Exception(message)
+class LocationUnavailableException(val reason: WeatherTextKey) : Exception(reason.name)
 
-class LocationPermissionException : Exception("未授予定位权限")
+class LocationPermissionException : Exception(WeatherTextKey.LOCATION_PERMISSION_MISSING.name)
 
 /**
  * 定位抽象：默认使用系统 LocationManager（无 GMS 依赖），测试或未授权场景可替换实现。
@@ -53,9 +54,9 @@ class AndroidLocationProvider(
         if (!granted) throw LocationPermissionException()
 
         val manager = appContext.getSystemService(LocationManager::class.java)
-            ?: throw LocationUnavailableException("设备不支持定位")
+            ?: throw LocationUnavailableException(WeatherTextKey.LOCATION_UNSUPPORTED)
         val enabled = runCatching { manager.getProviders(true) }.getOrDefault(emptyList())
-        if (enabled.isEmpty()) throw LocationUnavailableException("系统定位服务未开启，请在系统设置中打开位置信息")
+        if (enabled.isEmpty()) throw LocationUnavailableException(WeatherTextKey.LOCATION_SERVICE_DISABLED)
 
         val lastKnown = runCatching {
             enabled.mapNotNull { provider ->
@@ -84,7 +85,7 @@ class AndroidLocationProvider(
             null
         }
         val location = fresh ?: lastKnown
-        return location?.toGeoPoint() ?: throw LocationUnavailableException("暂时无法获取当前位置，请稍后重试")
+        return location?.toGeoPoint() ?: throw LocationUnavailableException(WeatherTextKey.LOCATION_UNAVAILABLE)
     }
 
     @SuppressLint("MissingPermission")

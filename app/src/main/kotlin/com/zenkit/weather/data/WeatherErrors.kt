@@ -1,6 +1,9 @@
 package com.zenkit.weather.data
 
 import com.zenkit.weather.data.remote.HttpStatusException
+import com.zenkit.weather.domain.text.DefaultWeatherTexts
+import com.zenkit.weather.domain.text.WeatherTextKey
+import com.zenkit.weather.domain.text.WeatherTexts
 import java.io.IOException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
@@ -9,16 +12,19 @@ import java.net.UnknownHostException
 class WeatherDataException(message: String, cause: Throwable? = null) : Exception(message, cause)
 
 /**
- * 把网络/解析异常翻译成用户能看懂的中文提示。
+ * 把网络/解析异常翻译成用户能看懂的提示；默认中文，界面层可传入按当前语言解析的 [WeatherTexts]。
  */
 object WeatherErrors {
 
-    fun describe(error: Throwable): String = when (error) {
-        is HttpStatusException -> "天气服务暂时不可用（HTTP ${error.statusCode}），请稍后重试"
-        is WeatherDataException -> "天气数据异常，请稍后重试"
-        is UnknownHostException -> "网络连接失败，请检查网络设置后重试"
-        is SocketTimeoutException -> "网络请求超时，请稍后重试"
-        is IOException -> "网络请求失败，请检查网络后重试"
-        else -> "获取天气失败：${error.message ?: "未知错误"}"
+    fun describe(error: Throwable, texts: WeatherTexts = DefaultWeatherTexts): String = when (error) {
+        is HttpStatusException -> texts.text(WeatherTextKey.ERROR_HTTP_STATUS, error.statusCode)
+        is WeatherDataException -> texts.text(WeatherTextKey.ERROR_DATA)
+        is UnknownHostException -> texts.text(WeatherTextKey.ERROR_NETWORK_UNREACHABLE)
+        is SocketTimeoutException -> texts.text(WeatherTextKey.ERROR_TIMEOUT)
+        is IOException -> texts.text(WeatherTextKey.ERROR_REQUEST_FAILED)
+        else -> {
+            val reason = error.message ?: texts.text(WeatherTextKey.ERROR_UNKNOWN_REASON)
+            texts.text(WeatherTextKey.ERROR_UNKNOWN_PATTERN, reason)
+        }
     }
 }

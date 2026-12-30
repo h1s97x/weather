@@ -229,4 +229,27 @@
     <string name="wind_dir_8">Северо-западный ветер</string>
     <string name="wind_beaufort_pattern">%1$d балл</string>
     <string name="day_length_pattern">%1$d ч %2$d мин</string>
+
+    <string name="error_http_status">Сервис погоды временно недоступен (HTTP %1$d), повторите попытку позже</string>
+    <string name="error_data">Данные о погоде некорректны, повторите попытку позже</string>
+    <string name="error_network_unreachable">Не удалось подключиться к сети, проверьте настройки и повторите попытку</string>
+    <string name="error_timeout">Истекло время ожидания сетевого запроса, повторите попытку позже</string>
+    <string name="error_request_failed">Сетевой запрос не выполнен, проверьте сеть и повторите попытку</string>
+    <string name="error_unknown_pattern">Не удалось получить погоду: %1$s</string>
+    <string name="error_unknown_reason">Неизвестная ошибка</string>
+    <string name="location_permission_missing">Разрешение на геолокацию не предоставлено</string>
+    <string name="location_unsupported">Это устройство не поддерживает геолокацию</string>
+    <string name="location_service_disabled">Системные службы геолокации отключены; включите их в настройках системы</string>
+    <string name="location_unavailable">Не удалось определить текущее местоположение, повторите попытку позже</string>
+    <string name="location_permission_message">Разрешение на геолокацию не предоставлено, текущее местоположение не определить</string>
+    <string name="location_success_pattern">Местоположение определено: %1$s</string>
+    <string name="location_failed_pattern">Не удалось определить местоположение: %1$s</string>
+    <string name="current_location_name">Текущее местоположение</string>
+    <string name="current_location_near_pattern">Рядом с %1$s</string>
+    <string name="notification_title_pattern">%1$s %2$s %3$s</string>
+    <string name="notification_text_pattern">Макс. %1$s · Мин. %2$s · Ощущается как %3$s</string>
+    <string name="feels_like_pattern">Ощущается как %1$s</string>
+    <string name="widget_range_pattern">Макс. %1$s / Мин. %2$s</string>
+
+    <string name="unit_wind_beaufort">Шкала Бофорта</string>
 </resources>

@@ -124,7 +124,7 @@ fun SettingsScreen(
                         RowDivider()
                         OptionRow(
                             label = stringResource(R.string.settings_wind),
-                            options = listOf(WindUnit.BEAUFORT.label, WindUnit.KMH.label),
+                            options = listOf(stringResource(R.string.unit_wind_beaufort), WindUnit.KMH.label),
                             selectedIndex = if (settings.windUnit == WindUnit.BEAUFORT) 0 else 1,
                             onSelect = { index ->
                                 onWindUnitChange(if (index == 0) WindUnit.BEAUFORT else WindUnit.KMH)

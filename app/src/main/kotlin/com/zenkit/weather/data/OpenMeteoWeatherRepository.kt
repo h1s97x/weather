@@ -21,7 +21,7 @@ class OpenMeteoWeatherRepository(
     private val airQualityApi: AirQualityApi? = null,
     private val clock: () -> Long = System::currentTimeMillis,
     private val cacheTtlMillis: Long = DEFAULT_CACHE_TTL_MILLIS,
-    private val describeError: (Throwable) -> String = WeatherErrors::describe,
+    private val describeError: (Throwable) -> String = { WeatherErrors.describe(it) },
 ) : WeatherRepository {
 
     override suspend fun getWeather(city: City, forceRefresh: Boolean): WeatherResult {

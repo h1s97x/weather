@@ -229,4 +229,27 @@
     <string name="wind_dir_8">Nordwestwind</string>
     <string name="wind_beaufort_pattern">Stärke %1$d</string>
     <string name="day_length_pattern">%1$d Std. %2$d Min.</string>
+
+    <string name="error_http_status">Der Wetterdienst ist vorübergehend nicht verfügbar (HTTP %1$d), bitte später erneut versuchen</string>
+    <string name="error_data">Die Wetterdaten sind fehlerhaft, bitte später erneut versuchen</string>
+    <string name="error_network_unreachable">Netzwerkverbindung fehlgeschlagen, bitte Einstellungen prüfen und erneut versuchen</string>
+    <string name="error_timeout">Die Netzwerkanfrage hat das Zeitlimit überschritten, bitte später erneut versuchen</string>
+    <string name="error_request_failed">Die Netzwerkanfrage ist fehlgeschlagen, bitte Netzwerk prüfen und erneut versuchen</string>
+    <string name="error_unknown_pattern">Wetter konnte nicht geladen werden: %1$s</string>
+    <string name="error_unknown_reason">Unbekannter Fehler</string>
+    <string name="location_permission_missing">Standortberechtigung nicht erteilt</string>
+    <string name="location_unsupported">Dieses Gerät unterstützt keine Standortermittlung</string>
+    <string name="location_service_disabled">Die Standortdienste des Systems sind deaktiviert; bitte in den Einstellungen aktivieren</string>
+    <string name="location_unavailable">Der aktuelle Standort kann derzeit nicht ermittelt werden, bitte später erneut versuchen</string>
+    <string name="location_permission_message">Ohne Standortberechtigung kann der aktuelle Standort nicht ermittelt werden</string>
+    <string name="location_success_pattern">Standort ermittelt: %1$s</string>
+    <string name="location_failed_pattern">Standortermittlung fehlgeschlagen: %1$s</string>
+    <string name="current_location_name">Aktueller Standort</string>
+    <string name="current_location_near_pattern">Nahe %1$s</string>
+    <string name="notification_title_pattern">%1$s %2$s %3$s</string>
+    <string name="notification_text_pattern">Höchst %1$s · Tiefst %2$s · Gefühlt %3$s</string>
+    <string name="feels_like_pattern">Gefühlt %1$s</string>
+    <string name="widget_range_pattern">Höchst %1$s / Tiefst %2$s</string>
+
+    <string name="unit_wind_beaufort">Beaufort-Skala</string>
 </resources>

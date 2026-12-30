@@ -5,6 +5,7 @@ import com.zenkit.weather.domain.mapping.WeatherCodeMapper
 import com.zenkit.weather.domain.model.WeatherSettings
 import com.zenkit.weather.domain.model.WeatherSnapshot
 import com.zenkit.weather.domain.text.DefaultWeatherTexts
+import com.zenkit.weather.domain.text.WeatherTextKey
 import com.zenkit.weather.domain.text.WeatherTexts
 import com.zenkit.weather.domain.weather.WeatherSlices
 
@@ -38,12 +39,12 @@ object WeatherNotificationFormatter {
         val text = if (today != null) {
             val high = UnitFormatter.formatTemperature(today.maxTempC, unit)
             val low = UnitFormatter.formatTemperature(today.minTempC, unit)
-            "最高 $high · 最低 $low · 体感 $feelsLike"
+            texts.text(WeatherTextKey.NOTIFICATION_TEXT_PATTERN, high, low, feelsLike)
         } else {
-            "体感 $feelsLike"
+            texts.text(WeatherTextKey.FEELS_LIKE_PATTERN, feelsLike)
         }
         return WeatherNotificationContent(
-            title = "$cityName $currentTemp $condition",
+            title = texts.text(WeatherTextKey.NOTIFICATION_TITLE_PATTERN, cityName, currentTemp, condition),
             text = text,
         )
     }

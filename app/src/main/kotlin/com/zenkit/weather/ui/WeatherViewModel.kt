@@ -20,6 +20,9 @@ import com.zenkit.weather.domain.model.City
 import com.zenkit.weather.domain.model.TemperatureUnit
 import com.zenkit.weather.domain.model.VisibilityUnit
 import com.zenkit.weather.domain.model.WindUnit
+import com.zenkit.weather.domain.text.DefaultWeatherTexts
+import com.zenkit.weather.domain.text.WeatherTextKey
+import com.zenkit.weather.domain.text.WeatherTexts
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -35,6 +38,7 @@ class WeatherViewModel(
     private val settingsPreferences: SettingsPreferences,
     private val geocodingApi: GeocodingApi,
     private val locationProvider: LocationProvider,
+    private val texts: WeatherTexts = DefaultWeatherTexts,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(WeatherUiState())
@@ -171,7 +175,7 @@ class WeatherViewModel(
             } catch (e: Exception) {
                 _uiState.update { state ->
                     if (state.searchQuery.trim() == q) {
-                        state.copy(onlineResults = emptyList(), onlineSearching = false, onlineError = WeatherErrors.describe(e))
+                        state.copy(onlineResults = emptyList(), onlineSearching = false, onlineError = WeatherErrors.describe(e, texts))
                     } else {
                         state
                     }
@@ -212,27 +216,37 @@ class WeatherViewModel(
             try {
                 val point = locationProvider.currentLocation()
                 val nearest = NearestCity.find(point.latitude, point.longitude)
-                val city = CurrentLocationCity.create(point.latitude, point.longitude, nearest)
+                val city = CurrentLocationCity.create(point.latitude, point.longitude, nearest, texts)
                 cityPreferences.updateLocationCity(city)
                 _uiState.update {
                     it.copy(
                         locationStatus = LocationStatus.SUCCESS,
-                        locationMessage = "已定位：${nearest?.name ?: "当前位置"}",
+                        locationMessage = texts.text(
+                            WeatherTextKey.LOCATION_SUCCESS_PATTERN,
+                            nearest?.name ?: texts.text(WeatherTextKey.CURRENT_LOCATION_NAME),
+                        ),
                     )
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (_: LocationPermissionException) {
                 _uiState.update {
-                    it.copy(locationStatus = LocationStatus.ERROR, locationMessage = "未授予定位权限，无法获取当前位置")
+                    it.copy(
+                        locationStatus = LocationStatus.ERROR,
+                        locationMessage = texts.text(WeatherTextKey.LOCATION_PERMISSION_MESSAGE),
+                    )
                 }
             } catch (e: LocationUnavailableException) {
                 _uiState.update {
-                    it.copy(locationStatus = LocationStatus.ERROR, locationMessage = e.message ?: "暂时无法获取当前位置")
+                    it.copy(locationStatus = LocationStatus.ERROR, locationMessage = texts.text(e.reason))
                 }
             } catch (e: Exception) {
                 _uiState.update {
-                    it.copy(locationStatus = LocationStatus.ERROR, locationMessage = "定位失败：${e.message ?: "未知错误"}")
+                    val reason = e.message ?: texts.text(WeatherTextKey.ERROR_UNKNOWN_REASON)
+                    it.copy(
+                        locationStatus = LocationStatus.ERROR,
+                        locationMessage = texts.text(WeatherTextKey.LOCATION_FAILED_PATTERN, reason),
+                    )
                 }
             }
         }
@@ -240,7 +254,10 @@ class WeatherViewModel(
 
     fun onLocationPermissionDenied() {
         _uiState.update {
-            it.copy(locationStatus = LocationStatus.ERROR, locationMessage = "未授予定位权限，无法获取当前位置")
+            it.copy(
+                locationStatus = LocationStatus.ERROR,
+                locationMessage = texts.text(WeatherTextKey.LOCATION_PERMISSION_MESSAGE),
+            )
         }
     }
 
@@ -303,6 +320,7 @@ class WeatherViewModel(
             settingsPreferences: SettingsPreferences,
             geocodingApi: GeocodingApi,
             locationProvider: LocationProvider,
+            texts: WeatherTexts = DefaultWeatherTexts,
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T = WeatherViewModel(
@@ -311,6 +329,7 @@ class WeatherViewModel(
                 settingsPreferences = settingsPreferences,
                 geocodingApi = geocodingApi,
                 locationProvider = locationProvider,
+                texts = texts,
             ) as T
         }
     }

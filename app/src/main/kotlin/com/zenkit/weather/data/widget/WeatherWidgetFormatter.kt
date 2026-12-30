@@ -5,6 +5,7 @@ import com.zenkit.weather.domain.mapping.WeatherCodeMapper
 import com.zenkit.weather.domain.model.WeatherSettings
 import com.zenkit.weather.domain.model.WeatherSnapshot
 import com.zenkit.weather.domain.text.DefaultWeatherTexts
+import com.zenkit.weather.domain.text.WeatherTextKey
 import com.zenkit.weather.domain.text.WeatherTexts
 import com.zenkit.weather.domain.weather.WeatherSlices
 
@@ -37,11 +38,14 @@ object WeatherWidgetFormatter {
         val unit = settings.temperatureUnit
         val current = snapshot.current
         val today = WeatherSlices.today(snapshot.daily, current.time.take(10))
-        val feelsLike = "体感 ${UnitFormatter.formatTemperature(current.apparentTemperatureC, unit)}"
+        val feelsLike = texts.text(
+            WeatherTextKey.FEELS_LIKE_PATTERN,
+            UnitFormatter.formatTemperature(current.apparentTemperatureC, unit),
+        )
         val range = if (today != null) {
             val high = UnitFormatter.formatTemperature(today.maxTempC, unit)
             val low = UnitFormatter.formatTemperature(today.minTempC, unit)
-            "最高 $high / 最低 $low"
+            texts.text(WeatherTextKey.WIDGET_RANGE_PATTERN, high, low)
         } else {
             feelsLike
         }

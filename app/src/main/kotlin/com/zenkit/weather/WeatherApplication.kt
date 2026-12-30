@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.room.Room
 import com.zenkit.weather.data.OpenMeteoWeatherRepository
 import com.zenkit.weather.data.WeatherCacheStore
+import com.zenkit.weather.data.WeatherErrors
 import com.zenkit.weather.data.WeatherRepository
 import com.zenkit.weather.data.background.WeatherRefreshScheduler
 import com.zenkit.weather.data.local.CityPreferences
@@ -24,6 +25,7 @@ import com.zenkit.weather.data.remote.OpenMeteoGeocodingApi
 import com.zenkit.weather.data.remote.RetryingHttpTransport
 import com.zenkit.weather.data.remote.UrlConnectionHttpTransport
 import com.zenkit.weather.data.remote.WeatherApi
+import com.zenkit.weather.text.AndroidWeatherTexts
 
 /**
  * 极简手动依赖注入容器：数据库、数据源（预报 / 空气质量 / 地理编码）、缓存、仓库、偏好与定位。
@@ -49,7 +51,12 @@ class AppContainer(context: Context) {
     private val cacheStore: WeatherCacheStore by lazy { RoomWeatherCacheStore(database.weatherCacheDao()) }
 
     val weatherRepository: WeatherRepository by lazy {
-        OpenMeteoWeatherRepository(api = weatherApi, cache = cacheStore, airQualityApi = airQualityApi)
+        OpenMeteoWeatherRepository(
+            api = weatherApi,
+            cache = cacheStore,
+            airQualityApi = airQualityApi,
+            describeError = { WeatherErrors.describe(it, AndroidWeatherTexts(appContext)) },
+        )
     }
 
     val cityPreferences: CityPreferences by lazy {

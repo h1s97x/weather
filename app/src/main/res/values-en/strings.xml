@@ -229,4 +229,27 @@
     <string name="wind_dir_8">Northwest wind</string>
     <string name="wind_beaufort_pattern">Force %1$d</string>
     <string name="day_length_pattern">%1$dh %2$dm</string>
+
+    <string name="error_http_status">Weather service is temporarily unavailable (HTTP %1$d), please try again later</string>
+    <string name="error_data">Weather data is invalid, please try again later</string>
+    <string name="error_network_unreachable">Network connection failed, please check your network settings and retry</string>
+    <string name="error_timeout">The network request timed out, please try again later</string>
+    <string name="error_request_failed">The network request failed, please check your network and retry</string>
+    <string name="error_unknown_pattern">Failed to load weather: %1$s</string>
+    <string name="error_unknown_reason">Unknown error</string>
+    <string name="location_permission_missing">Location permission not granted</string>
+    <string name="location_unsupported">This device does not support location</string>
+    <string name="location_service_disabled">System location services are off, please turn on location in system settings</string>
+    <string name="location_unavailable">Cannot get your current location right now, please try again later</string>
+    <string name="location_permission_message">Location permission is not granted, so your current location cannot be fetched</string>
+    <string name="location_success_pattern">Located: %1$s</string>
+    <string name="location_failed_pattern">Location failed: %1$s</string>
+    <string name="current_location_name">Current location</string>
+    <string name="current_location_near_pattern">Near %1$s</string>
+    <string name="notification_title_pattern">%1$s %2$s %3$s</string>
+    <string name="notification_text_pattern">High %1$s · Low %2$s · Feels like %3$s</string>
+    <string name="feels_like_pattern">Feels like %1$s</string>
+    <string name="widget_range_pattern">High %1$s / Low %2$s</string>
+
+    <string name="unit_wind_beaufort">Beaufort scale</string>
 </resources>

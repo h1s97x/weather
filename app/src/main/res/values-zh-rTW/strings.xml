@@ -229,4 +229,27 @@
     <string name="wind_dir_8">西北風</string>
     <string name="wind_beaufort_pattern">%1$d級</string>
     <string name="day_length_pattern">%1$d小時%2$d分</string>
+
+    <string name="error_http_status">天氣服務暫時不可用（HTTP %1$d），請稍後重試</string>
+    <string name="error_data">天氣資料異常，請稍後重試</string>
+    <string name="error_network_unreachable">網路連線失敗，請檢查網路設定後重試</string>
+    <string name="error_timeout">網路請求逾時，請稍後重試</string>
+    <string name="error_request_failed">網路請求失敗，請檢查網路後重試</string>
+    <string name="error_unknown_pattern">取得天氣失敗：%1$s</string>
+    <string name="error_unknown_reason">未知錯誤</string>
+    <string name="location_permission_missing">未授予定位權限</string>
+    <string name="location_unsupported">裝置不支援定位</string>
+    <string name="location_service_disabled">系統定位服務未開啟，請在系統設定中開啟位置資訊</string>
+    <string name="location_unavailable">暫時無法取得目前位置，請稍後重試</string>
+    <string name="location_permission_message">未授予定位權限，無法取得目前位置</string>
+    <string name="location_success_pattern">已定位：%1$s</string>
+    <string name="location_failed_pattern">定位失敗：%1$s</string>
+    <string name="current_location_name">目前位置</string>
+    <string name="current_location_near_pattern">靠近%1$s</string>
+    <string name="notification_title_pattern">%1$s %2$s %3$s</string>
+    <string name="notification_text_pattern">最高 %1$s · 最低 %2$s · 體感 %3$s</string>
+    <string name="feels_like_pattern">體感 %1$s</string>
+    <string name="widget_range_pattern">最高 %1$s / 最低 %2$s</string>
+
+    <string name="unit_wind_beaufort">蒲福風級</string>
 </resources>

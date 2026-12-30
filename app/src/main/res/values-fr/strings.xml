@@ -229,4 +229,27 @@
     <string name="wind_dir_8">Vent du nord-ouest</string>
     <string name="wind_beaufort_pattern">force %1$d</string>
     <string name="day_length_pattern">%1$dh %2$dmin</string>
+
+    <string name="error_http_status">Le service météo est temporairement indisponible (HTTP %1$d), veuillez réessayer plus tard</string>
+    <string name="error_data">Les données météo sont anormales, veuillez réessayer plus tard</string>
+    <string name="error_network_unreachable">Échec de la connexion réseau, vérifiez vos paramètres puis réessayez</string>
+    <string name="error_timeout">La requête réseau a expiré, veuillez réessayer plus tard</string>
+    <string name="error_request_failed">La requête réseau a échoué, vérifiez votre réseau puis réessayez</string>
+    <string name="error_unknown_pattern">Échec du chargement de la météo : %1$s</string>
+    <string name="error_unknown_reason">Erreur inconnue</string>
+    <string name="location_permission_missing">Autorisation de localisation non accordée</string>
+    <string name="location_unsupported">Cet appareil ne prend pas en charge la localisation</string>
+    <string name="location_service_disabled">Les services de localisation du système sont désactivés ; activez la localisation dans les paramètres</string>
+    <string name="location_unavailable">Impossible d\'obtenir votre position actuelle pour le moment, veuillez réessayer plus tard</string>
+    <string name="location_permission_message">L\'autorisation de localisation n\'est pas accordée, impossible d\'obtenir votre position actuelle</string>
+    <string name="location_success_pattern">Position obtenue : %1$s</string>
+    <string name="location_failed_pattern">Échec de la localisation : %1$s</string>
+    <string name="current_location_name">Position actuelle</string>
+    <string name="current_location_near_pattern">Près de %1$s</string>
+    <string name="notification_title_pattern">%1$s %2$s %3$s</string>
+    <string name="notification_text_pattern">Max %1$s · Min %2$s · Ressenti %3$s</string>
+    <string name="feels_like_pattern">Ressenti %1$s</string>
+    <string name="widget_range_pattern">Max %1$s / Min %2$s</string>
+
+    <string name="unit_wind_beaufort">Échelle de Beaufort</string>
 </resources>

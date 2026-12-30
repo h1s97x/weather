@@ -229,4 +229,27 @@
     <string name="wind_dir_8">北西の風</string>
     <string name="wind_beaufort_pattern">%1$d級</string>
     <string name="day_length_pattern">%1$d時間%2$d分</string>
+
+    <string name="error_http_status">天気サービスは一時的に利用できません（HTTP %1$d）。しばらくしてから再試行してください</string>
+    <string name="error_data">天気データが異常です。しばらくしてから再試行してください</string>
+    <string name="error_network_unreachable">ネットワーク接続に失敗しました。設定を確認して再試行してください</string>
+    <string name="error_timeout">ネットワーク要求がタイムアウトしました。しばらくしてから再試行してください</string>
+    <string name="error_request_failed">ネットワーク要求に失敗しました。ネットワークを確認して再試行してください</string>
+    <string name="error_unknown_pattern">天気の取得に失敗しました：%1$s</string>
+    <string name="error_unknown_reason">不明なエラー</string>
+    <string name="location_permission_missing">位置情報の権限が許可されていません</string>
+    <string name="location_unsupported">この端末は位置情報に対応していません</string>
+    <string name="location_service_disabled">システムの位置情報サービスがオフです。設定で位置情報をオンにしてください</string>
+    <string name="location_unavailable">現在地を一時的に取得できません。しばらくしてから再試行してください</string>
+    <string name="location_permission_message">位置情報の権限が許可されていないため、現在地を取得できません</string>
+    <string name="location_success_pattern">現在地を取得しました：%1$s</string>
+    <string name="location_failed_pattern">位置情報の取得に失敗しました：%1$s</string>
+    <string name="current_location_name">現在地</string>
+    <string name="current_location_near_pattern">%1$s の近く</string>
+    <string name="notification_title_pattern">%1$s %2$s %3$s</string>
+    <string name="notification_text_pattern">最高 %1$s · 最低 %2$s · 体感 %3$s</string>
+    <string name="feels_like_pattern">体感 %1$s</string>
+    <string name="widget_range_pattern">最高 %1$s / 最低 %2$s</string>
+
+    <string name="unit_wind_beaufort">ビューフォート風力階級</string>
 </resources>

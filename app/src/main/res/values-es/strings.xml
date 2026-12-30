@@ -229,4 +229,27 @@
     <string name="wind_dir_8">Viento del noroeste</string>
     <string name="wind_beaufort_pattern">nivel %1$d</string>
     <string name="day_length_pattern">%1$d h %2$d min</string>
+
+    <string name="error_http_status">El servicio meteorológico no está disponible temporalmente (HTTP %1$d); inténtalo de nuevo más tarde</string>
+    <string name="error_data">Los datos meteorológicos son anómalos; inténtalo de nuevo más tarde</string>
+    <string name="error_network_unreachable">Error de conexión de red; comprueba tu configuración de red y reinténtalo</string>
+    <string name="error_timeout">La solicitud de red ha caducado; inténtalo de nuevo más tarde</string>
+    <string name="error_request_failed">La solicitud de red ha fallado; comprueba tu red y reinténtalo</string>
+    <string name="error_unknown_pattern">No se pudo obtener el tiempo: %1$s</string>
+    <string name="error_unknown_reason">Error desconocido</string>
+    <string name="location_permission_missing">Permiso de ubicación no concedido</string>
+    <string name="location_unsupported">Este dispositivo no admite la ubicación</string>
+    <string name="location_service_disabled">Los servicios de ubicación del sistema están desactivados; actívalos en los ajustes del sistema</string>
+    <string name="location_unavailable">No se puede obtener tu ubicación actual ahora; inténtalo de nuevo más tarde</string>
+    <string name="location_permission_message">No se ha concedido el permiso de ubicación, no se puede obtener tu ubicación actual</string>
+    <string name="location_success_pattern">Ubicación obtenida: %1$s</string>
+    <string name="location_failed_pattern">Error de ubicación: %1$s</string>
+    <string name="current_location_name">Ubicación actual</string>
+    <string name="current_location_near_pattern">Cerca de %1$s</string>
+    <string name="notification_title_pattern">%1$s %2$s %3$s</string>
+    <string name="notification_text_pattern">Máx. %1$s · Mín. %2$s · Sensación %3$s</string>
+    <string name="feels_like_pattern">Sensación %1$s</string>
+    <string name="widget_range_pattern">Máx. %1$s / Mín. %2$s</string>
+
+    <string name="unit_wind_beaufort">Escala Beaufort</string>
 </resources>
