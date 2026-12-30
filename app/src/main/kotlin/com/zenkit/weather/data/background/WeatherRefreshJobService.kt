@@ -13,8 +13,8 @@ import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 
 /**
- * JobScheduler 定时任务：周期性刷新当前选中城市的天气缓存。
- * 只读写本地缓存与网络请求，不弹通知、不改界面；系统可在低电量 / 无网络时自动延后。
+ * JobScheduler 定时任务：周期性刷新全部已添加（含置顶 / 关注）城市的天气缓存，
+ * 完成后同步桌面小组件与常驻通知，不改界面；系统可在低电量 / 无网络时自动延后。
  */
 class WeatherRefreshJobService : JobService() {
 
@@ -28,8 +28,8 @@ class WeatherRefreshJobService : JobService() {
                 WeatherBackgroundRefresh(
                     repository = container.weatherRepository,
                     cityState = { container.cityPreferences.state.firstOrNull() },
-                ).refreshSelectedCity()
-                // 后台刷新完成（或回退到旧缓存）后顺便同步桌面小组件与常驻通知；未放置小组件 / 通知关闭时直接返回
+                ).refreshSavedCities()
+                // 后台刷新完成（或单个城市回退到旧缓存）后同步桌面小组件与常驻通知；未放置小组件 / 通知关闭时直接返回
                 WeatherWidgetUpdater.refreshWidgets(applicationContext, container)
                 WeatherNotificationUpdater.sync(applicationContext, container)
             } finally {

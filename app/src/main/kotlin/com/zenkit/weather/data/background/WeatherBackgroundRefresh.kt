@@ -3,6 +3,7 @@ package com.zenkit.weather.data.background
 import com.zenkit.weather.data.WeatherRepository
 import com.zenkit.weather.data.WeatherResult
 import com.zenkit.weather.domain.city.CityStoreState
+import com.zenkit.weather.domain.model.City
 import kotlinx.coroutines.CancellationException
 
 /**
@@ -22,9 +23,41 @@ sealed interface BackgroundRefreshResult {
     data object NoCity : BackgroundRefreshResult
 }
 
+/** 单个已添加城市在批量后台刷新中的结果。 */
+enum class CityRefreshStatus {
+    REFRESHED,
+    STALE,
+    FAILED,
+}
+
+/** 单个已添加城市的后台刷新结果（[reason] 为回退旧缓存或失败的原因）。 */
+data class CityRefreshOutcome(
+    val cityId: String,
+    val status: CityRefreshStatus,
+    val reason: String? = null,
+)
+
+/** 批量刷新全部已添加城市的结果。 */
+sealed interface SavedCitiesRefreshResult {
+    /** 已逐个尝试刷新全部已添加城市；单个城市失败不会中断其余城市。 */
+    data class Completed(val outcomes: List<CityRefreshOutcome>) : SavedCitiesRefreshResult {
+        val cityCount: Int get() = outcomes.size
+        val refreshedCount: Int get() = outcomes.count { it.status == CityRefreshStatus.REFRESHED }
+        val staleCount: Int get() = outcomes.count { it.status == CityRefreshStatus.STALE }
+        val failedCount: Int get() = outcomes.count { it.status == CityRefreshStatus.FAILED }
+    }
+
+    /** 读取城市偏好失败。 */
+    data class Failed(val reason: String?) : SavedCitiesRefreshResult
+
+    /** 没有任何已添加城市。 */
+    data object NoCity : SavedCitiesRefreshResult
+}
+
 /**
  * 定时后台刷新的纯逻辑（不依赖 Android 框架类，便于单元测试）：
- * 取当前选中城市，强制走一次网络刷新并写入缓存，保证下次打开应用时能直接命中较新的缓存。
+ * - [refreshSelectedCity] 只刷新当前选中城市；
+ * - [refreshSavedCities] 按已添加顺序逐个强制走网络刷新并写入缓存，保证下次打开应用时各城市都能命中较新的缓存。
  */
 class WeatherBackgroundRefresh(
     private val repository: WeatherRepository,
@@ -39,22 +72,46 @@ class WeatherBackgroundRefresh(
             return BackgroundRefreshResult.Failed(error.message)
         } ?: return BackgroundRefreshResult.NoCity
 
-        return try {
+        val outcome = refreshCity(city)
+        return when (outcome.status) {
+            CityRefreshStatus.REFRESHED -> BackgroundRefreshResult.Refreshed(outcome.cityId)
+            CityRefreshStatus.STALE -> BackgroundRefreshResult.Stale(outcome.cityId, outcome.reason)
+            CityRefreshStatus.FAILED -> BackgroundRefreshResult.Failed(outcome.reason)
+        }
+    }
+
+    suspend fun refreshSavedCities(): SavedCitiesRefreshResult {
+        val state = try {
+            cityState()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            return SavedCitiesRefreshResult.Failed(error.message)
+        } ?: return SavedCitiesRefreshResult.NoCity
+        val cities = state.savedCities
+            .ifEmpty { listOfNotNull(state.selectedCity) }
+            .distinctBy { it.id }
+        if (cities.isEmpty()) return SavedCitiesRefreshResult.NoCity
+        val outcomes = cities.map { city -> refreshCity(city) }
+        return SavedCitiesRefreshResult.Completed(outcomes)
+    }
+
+    private suspend fun refreshCity(city: City): CityRefreshOutcome =
+        try {
             when (val result = repository.getWeather(city, forceRefresh = true)) {
                 is WeatherResult.Success -> if (result.fromCache) {
-                    BackgroundRefreshResult.Stale(city.id, result.message)
+                    CityRefreshOutcome(city.id, CityRefreshStatus.STALE, result.message)
                 } else {
-                    BackgroundRefreshResult.Refreshed(city.id)
+                    CityRefreshOutcome(city.id, CityRefreshStatus.REFRESHED)
                 }
 
-                is WeatherResult.Failure -> BackgroundRefreshResult.Failed(result.message)
+                is WeatherResult.Failure -> CityRefreshOutcome(city.id, CityRefreshStatus.FAILED, result.message)
             }
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
-            BackgroundRefreshResult.Failed(error.message)
+            CityRefreshOutcome(city.id, CityRefreshStatus.FAILED, error.message)
         }
-    }
 
     companion object {
         /** 后台刷新周期：1 小时（大于 30 分钟缓存有效期，保证打开应用时缓存尽量新鲜）。 */
