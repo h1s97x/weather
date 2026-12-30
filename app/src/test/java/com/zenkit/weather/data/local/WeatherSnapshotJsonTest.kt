@@ -2,6 +2,8 @@ package com.zenkit.weather.data.local
 
 import com.zenkit.weather.TestFixtures
 import com.zenkit.weather.data.WeatherDataException
+import com.zenkit.weather.domain.model.AirQualityData
+import com.zenkit.weather.domain.model.AirQualityHourlyPoint
 import com.zenkit.weather.domain.model.MinutelyPoint
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -66,7 +68,7 @@ class WeatherSnapshotJsonTest {
         val base = TestFixtures.sampleSnapshot(fetchedAtMillis = 123L)
         val original = base.copy(
             current = base.current.copy(visibilityMeters = 18880.0),
-            airQuality = com.zenkit.weather.domain.model.AirQualityData(
+            airQuality = AirQualityData(
                 time = "2026-12-28T15:00",
                 pm25 = 23.1,
                 pm10 = 45.2,
@@ -85,6 +87,32 @@ class WeatherSnapshotJsonTest {
         assertEquals(18880.0, decoded.current.visibilityMeters)
         assertEquals(23.1, decoded.airQuality?.pm25)
         assertEquals(52, decoded.airQuality?.usAqi)
+        assertTrue(decoded.airQuality?.hourly?.isEmpty() == true)
+    }
+
+    @Test
+    fun `round trip preserves hourly air quality forecast`() {
+        val base = TestFixtures.sampleSnapshot(fetchedAtMillis = 321L)
+        val original = base.copy(
+            airQuality = AirQualityData(
+                time = "2026-12-28T15:00",
+                pm25 = 23.1,
+                hourly = listOf(
+                    AirQualityHourlyPoint("2026-12-28T15:00", pm25 = 23.1, pm10 = 45.2, co = 540.0),
+                    AirQualityHourlyPoint("2026-12-28T16:00", pm25 = 61.5),
+                ),
+            ),
+        )
+
+        val decoded = WeatherSnapshotJson.decode(WeatherSnapshotJson.encode(original))
+
+        assertEquals(original, decoded)
+        assertEquals(2, decoded.airQuality?.hourly?.size)
+        assertEquals(45.2, decoded.airQuality?.hourly?.get(0)?.pm10)
+        assertEquals(540.0, decoded.airQuality?.hourly?.get(0)?.co)
+        assertNull(decoded.airQuality?.hourly?.get(0)?.ozone)
+        assertEquals(61.5, decoded.airQuality?.hourly?.get(1)?.pm25)
+        assertNull(decoded.airQuality?.hourly?.get(1)?.pm10)
     }
 
     @Test

@@ -336,4 +336,7 @@
     <string name="precip_nowcast_later_pattern">約%1$d分後に降水の見込み</string>
 
     <string name="section_precip_nowcast">今後2時間の降水</string>
+
+    <string name="aqi_forecast_peak_pattern">今後24時間の最高 %1$d · %2$s（%3$s）</string>
+    <string name="aqi_forecast_tomorrow_pattern">明日の最高 %1$d · %2$s</string>
 </resources>

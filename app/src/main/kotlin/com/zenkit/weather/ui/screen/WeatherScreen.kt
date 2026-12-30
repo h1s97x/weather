@@ -88,6 +88,7 @@ import com.zenkit.common.designsystem.ZenKitShapes
 import com.zenkit.weather.R
 import com.zenkit.weather.domain.life.LifeIndex
 import com.zenkit.weather.domain.life.LifeIndexCalculator
+import com.zenkit.weather.domain.mapping.AqiForecastCalculator
 import com.zenkit.weather.domain.mapping.AqiInfo
 import com.zenkit.weather.domain.mapping.ChinaAqi
 import com.zenkit.weather.domain.mapping.PollutantReading
@@ -260,7 +261,7 @@ fun WeatherScreen(
                             }
                         }
                         item(key = "aqi") {
-                            RevealOnEnter(key = "aqi|$revealKey", index = 5) { AqiCard(snapshot.airQuality, aqi) }
+                            RevealOnEnter(key = "aqi|$revealKey", index = 5) { AqiCard(snapshot.airQuality, aqi, snapshot.current.time) }
                         }
                         item(key = "metrics") {
                             RevealOnEnter(key = "metrics|$revealKey", index = 6) {
@@ -1246,7 +1247,7 @@ private fun TempRangeBar(
 }
 
 @Composable
-private fun AqiCard(air: AirQualityData?, aqi: AqiInfo?) {
+private fun AqiCard(air: AirQualityData?, aqi: AqiInfo?, nowIso: String) {
     val colors = WeatherTheme.colors
     WeatherCard {
         CardTitle(stringResource(R.string.section_aqi))
@@ -1303,6 +1304,31 @@ private fun AqiCard(air: AirQualityData?, aqi: AqiInfo?) {
             color = colors.cardMuted,
         )
         val texts = rememberWeatherTexts()
+        val forecast = remember(air, nowIso, texts) { AqiForecastCalculator.compute(air, nowIso, texts) }
+        if (forecast != null) {
+            Spacer(Modifier.height(6.dp))
+            val peak = forecast.next24hPeak
+            Text(
+                text = stringResource(
+                    R.string.aqi_forecast_peak_pattern,
+                    peak.aqi,
+                    peak.levelName,
+                    peak.timeLabel.orEmpty(),
+                ),
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium,
+                color = colors.cardText,
+            )
+            val tomorrow = forecast.tomorrowPeak
+            if (tomorrow != null) {
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = stringResource(R.string.aqi_forecast_tomorrow_pattern, tomorrow.aqi, tomorrow.levelName),
+                    fontSize = 12.sp,
+                    color = colors.cardMuted,
+                )
+            }
+        }
         val subIndexes = remember(air, texts) { ChinaAqi.readings(air, texts).associateBy { it.name } }
         val pollutants = listOfNotNull(
             air.pm25?.let { PollutantTile("PM2.5", "${it.roundToInt()} μg/m³", subIndexes["PM2.5"]) },

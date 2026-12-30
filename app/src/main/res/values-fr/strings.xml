@@ -336,4 +336,7 @@
     <string name="precip_nowcast_later_pattern">Précipitations prévues dans environ %1$d min</string>
 
     <string name="section_precip_nowcast">Précipitations, 2 prochaines heures</string>
+
+    <string name="aqi_forecast_peak_pattern">Pic sur 24 h : %1$d · %2$s (%3$s)</string>
+    <string name="aqi_forecast_tomorrow_pattern">Demain %1$d · %2$s</string>
 </resources>

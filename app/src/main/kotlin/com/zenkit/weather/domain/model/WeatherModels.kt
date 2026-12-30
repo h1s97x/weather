@@ -66,7 +66,20 @@ data class MinutelyPoint(
 )
 
 /**
- * 空气质量（Open-Meteo Air Quality API current 块），浓度单位 μg/m³。
+ * 空气质量逐小时预报点（Open-Meteo Air Quality API hourly 块），浓度单位 μg/m³。
+ */
+data class AirQualityHourlyPoint(
+    val time: String,
+    val pm25: Double? = null,
+    val pm10: Double? = null,
+    val ozone: Double? = null,
+    val no2: Double? = null,
+    val so2: Double? = null,
+    val co: Double? = null,
+)
+
+/**
+ * 空气质量（Open-Meteo Air Quality API current 块与逐小时预报），浓度单位 μg/m³。
  */
 data class AirQualityData(
     val time: String,
@@ -78,6 +91,8 @@ data class AirQualityData(
     val co: Double? = null,
     val usAqi: Int? = null,
     val europeanAqi: Int? = null,
+    /** 逐小时预报（最多 3 天 72 个时次），用于未来 24 小时与明日 AQI 峰值；旧缓存可能为空。 */
+    val hourly: List<AirQualityHourlyPoint> = emptyList(),
 )
 
 /**

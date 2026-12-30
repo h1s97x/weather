@@ -336,4 +336,7 @@
     <string name="precip_nowcast_later_pattern">Niederschlag in etwa %1$d Min. erwartet</string>
 
     <string name="section_precip_nowcast">Niederschlag, nächste 2 Stunden</string>
+
+    <string name="aqi_forecast_peak_pattern">24-h-Spitze: %1$d · %2$s (%3$s)</string>
+    <string name="aqi_forecast_tomorrow_pattern">Morgen %1$d · %2$s</string>
 </resources>

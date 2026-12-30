@@ -46,6 +46,8 @@ class OpenMeteoAirQualityApiTest {
         assertTrue(url.startsWith("https://air-quality-api.open-meteo.com/v1/air-quality?"))
         assertTrue(url.contains("latitude=39.9042&longitude=116.4074"))
         assertTrue(url.contains("current=pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone,us_aqi,european_aqi"))
+        assertTrue(url.contains("hourly=pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone"))
+        assertTrue(url.contains("forecast_days=3"))
         assertTrue(url.contains("timezone=auto"))
     }
 
@@ -81,6 +83,42 @@ class OpenMeteoAirQualityApiTest {
         assertNull(air.co)
         assertNull(air.usAqi)
         assertNull(air.europeanAqi)
+        assertTrue(air.hourly.isEmpty())
+    }
+
+    @Test
+    fun `parser reads hourly forecast and skips blank hours`() {
+        val json = """
+            {
+              "current": {"time": "2026-12-28T15:00", "pm2_5": 23.1},
+              "hourly": {
+                "time": ["2026-12-28T15:00", "2026-12-28T16:00", "2026-12-28T17:00", null],
+                "pm2_5": [23.1, null, 61.5, 10.0],
+                "pm10": [45.2, null, 88.0, null],
+                "ozone": [88.0, null, 70.0, null],
+                "nitrogen_dioxide": [31.5, null, 40.0, null],
+                "sulphur_dioxide": [4.2, null, 5.0, null],
+                "carbon_monoxide": [540.0, null, null, null]
+              }
+            }
+        """.trimIndent()
+
+        val air = OpenMeteoAirQualityParser.parse(json)
+
+        assertEquals(2, air.hourly.size)
+        val first = air.hourly[0]
+        assertEquals("2026-12-28T15:00", first.time)
+        assertEquals(23.1, first.pm25)
+        assertEquals(45.2, first.pm10)
+        assertEquals(88.0, first.ozone)
+        assertEquals(31.5, first.no2)
+        assertEquals(4.2, first.so2)
+        assertEquals(540.0, first.co)
+        val second = air.hourly[1]
+        assertEquals("2026-12-28T17:00", second.time)
+        assertEquals(61.5, second.pm25)
+        assertEquals(88.0, second.pm10)
+        assertNull(second.co)
     }
 
     @Test

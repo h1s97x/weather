@@ -2,6 +2,7 @@ package com.zenkit.weather.data.local
 
 import com.zenkit.weather.data.WeatherDataException
 import com.zenkit.weather.domain.model.AirQualityData
+import com.zenkit.weather.domain.model.AirQualityHourlyPoint
 import com.zenkit.weather.domain.model.CurrentWeather
 import com.zenkit.weather.domain.model.DailyPoint
 import com.zenkit.weather.domain.model.HourlyPoint
@@ -13,7 +14,8 @@ import org.json.JSONObject
 
 /**
  * 缓存快照的 JSON 编解码（org.json），与 Open-Meteo 原始响应解耦，便于缓存结构演进。
- * 新增字段（能见度、空气质量、月相、阵风、露点、云量、15 分钟临近预报）均按可选读取，兼容 v1 旧缓存。
+ * 新增字段（能见度、空气质量、月相、阵风、露点、云量、15 分钟临近预报、空气质量逐小时预报）
+ * 均按可选读取，兼容 v1 旧缓存。
  */
 object WeatherSnapshotJson {
 
@@ -99,6 +101,26 @@ object WeatherSnapshotJson {
                     putNullable("co", a.co)
                     putNullable("usAqi", a.usAqi)
                     putNullable("europeanAqi", a.europeanAqi)
+                    if (a.hourly.isNotEmpty()) {
+                        put(
+                            "hourly",
+                            JSONArray().apply {
+                                a.hourly.forEach { h ->
+                                    put(
+                                        JSONObject().apply {
+                                            put("time", h.time)
+                                            putNullable("pm25", h.pm25)
+                                            putNullable("pm10", h.pm10)
+                                            putNullable("ozone", h.ozone)
+                                            putNullable("no2", h.no2)
+                                            putNullable("so2", h.so2)
+                                            putNullable("co", h.co)
+                                        },
+                                    )
+                                }
+                            },
+                        )
+                    }
                 },
             )
         }
@@ -186,6 +208,20 @@ object WeatherSnapshotJson {
                     co = a.optNullableDouble("co"),
                     usAqi = a.optNullableInt("usAqi"),
                     europeanAqi = a.optNullableInt("europeanAqi"),
+                    hourly = a.optJSONArray("hourly")?.let { arr ->
+                        (0 until arr.length()).map { i ->
+                            val o = arr.getJSONObject(i)
+                            AirQualityHourlyPoint(
+                                time = o.getString("time"),
+                                pm25 = o.optNullableDouble("pm25"),
+                                pm10 = o.optNullableDouble("pm10"),
+                                ozone = o.optNullableDouble("ozone"),
+                                no2 = o.optNullableDouble("no2"),
+                                so2 = o.optNullableDouble("so2"),
+                                co = o.optNullableDouble("co"),
+                            )
+                        }
+                    }.orEmpty(),
                 )
             }
             val minutely = root.optJSONArray("minutely")?.let { arr ->

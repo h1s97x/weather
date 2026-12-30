@@ -336,4 +336,7 @@
     <string name="precip_nowcast_later_pattern">预计约 %1$d 分钟后开始降水</string>
 
     <string name="section_precip_nowcast">未来 2 小时降水</string>
+
+    <string name="aqi_forecast_peak_pattern">未来 24 小时最高 %1$d · %2$s（%3$s）</string>
+    <string name="aqi_forecast_tomorrow_pattern">明日最高 %1$d · %2$s</string>
 </resources>

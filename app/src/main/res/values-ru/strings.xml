@@ -336,4 +336,7 @@
     <string name="precip_nowcast_later_pattern">Осадки ожидаются примерно через %1$d мин</string>
 
     <string name="section_precip_nowcast">Осадки на ближайшие 2 часа</string>
+
+    <string name="aqi_forecast_peak_pattern">Максимум за 24 ч: %1$d · %2$s (%3$s)</string>
+    <string name="aqi_forecast_tomorrow_pattern">Завтра %1$d · %2$s</string>
 </resources>
