@@ -209,4 +209,24 @@
     <string name="aqi_advice_5">心臓・肺の病気がある方は症状が著しく悪化し、運動耐容能が低下し、健康な人にも症状が広く現れます。子供・高齢者・心臓や肺の病気がある方は屋内に留まり屋外運動を中止し、一般の方は屋外運動を減らしてください。</string>
     <string name="aqi_advice_6">健康な人でも運動耐容能が低下し、強い症状が現れ、一部の病気が早く現れることがあります。子供・高齢者・病気の方は屋内に留まり体力の消耗を避け、一般の方も屋外活動を控えてください。</string>
     <string name="city_card_air_pattern">空気 %1$s %2$d</string>
+
+    <string name="time_tomorrow">明日</string>
+    <string name="weekday_1">月曜</string>
+    <string name="weekday_2">火曜</string>
+    <string name="weekday_3">水曜</string>
+    <string name="weekday_4">木曜</string>
+    <string name="weekday_5">金曜</string>
+    <string name="weekday_6">土曜</string>
+    <string name="weekday_7">日曜</string>
+    <string name="time_hour_pattern">%1$d時</string>
+    <string name="wind_dir_1">北風</string>
+    <string name="wind_dir_2">北東の風</string>
+    <string name="wind_dir_3">東風</string>
+    <string name="wind_dir_4">南東の風</string>
+    <string name="wind_dir_5">南風</string>
+    <string name="wind_dir_6">南西の風</string>
+    <string name="wind_dir_7">西風</string>
+    <string name="wind_dir_8">北西の風</string>
+    <string name="wind_beaufort_pattern">%1$d級</string>
+    <string name="day_length_pattern">%1$d時間%2$d分</string>
 </resources>

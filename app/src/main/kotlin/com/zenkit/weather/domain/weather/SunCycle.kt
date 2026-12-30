@@ -1,5 +1,9 @@
 package com.zenkit.weather.domain.weather
 
+import com.zenkit.weather.domain.text.DefaultWeatherTexts
+import com.zenkit.weather.domain.text.WeatherTextKey
+import com.zenkit.weather.domain.text.WeatherTexts
+
 /**
  * 日出日落进度：当前时间在 [sunrise, sunset] 区间中的位置。
  */
@@ -41,7 +45,8 @@ object SunCycleCalculator {
         )
     }
 
-    fun formatDayLength(minutes: Int): String = "${minutes / 60}小时${minutes % 60}分"
+    fun formatDayLength(minutes: Int, texts: WeatherTexts = DefaultWeatherTexts): String =
+        texts.text(WeatherTextKey.DAY_LENGTH_PATTERN, minutes / 60, minutes % 60)
 
     private fun parseMinutes(iso: String?): Int? {
         if (iso == null) return null

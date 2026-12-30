@@ -1,5 +1,8 @@
 package com.zenkit.weather.domain.mapping
 
+import com.zenkit.weather.domain.text.DefaultWeatherTexts
+import com.zenkit.weather.domain.text.WeatherTextKey
+import com.zenkit.weather.domain.text.WeatherTexts
 import kotlin.math.roundToInt
 
 /**
@@ -19,12 +22,12 @@ object TemperatureFormatter {
     }
 
     /** 紫外线指数等级文案（中国气象 UV 指数分级：0-2 低，3-5 中等，6-7 高，8-10 很高，11+ 极高）；非法值返回 `--`。 */
-    fun uvLevel(index: Double): String = when {
+    fun uvLevel(index: Double, texts: WeatherTexts = DefaultWeatherTexts): String = when {
         index.isNaN() || index.isInfinite() -> "--"
-        index < 3 -> "低"
-        index < 6 -> "中等"
-        index < 8 -> "高"
-        index < 11 -> "很高"
-        else -> "极高"
+        index < 3 -> texts.text(WeatherTextKey.UV_LEVEL_LOW)
+        index < 6 -> texts.text(WeatherTextKey.UV_LEVEL_MODERATE)
+        index < 8 -> texts.text(WeatherTextKey.UV_LEVEL_HIGH)
+        index < 11 -> texts.text(WeatherTextKey.UV_LEVEL_VERY_HIGH)
+        else -> texts.text(WeatherTextKey.UV_LEVEL_EXTREME)
     }
 }

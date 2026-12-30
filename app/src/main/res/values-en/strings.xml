@@ -209,4 +209,24 @@
     <string name="aqi_advice_5">Symptoms worsen markedly in people with heart and lung disease, exercise tolerance drops and symptoms become common in healthy people. Children, the elderly and people with heart or lung disease should stay indoors and stop outdoor exercise; everyone else should reduce it.</string>
     <string name="aqi_advice_6">Exercise tolerance drops in healthy people, with marked symptoms and early onset of some illnesses. Children, the elderly and people with illness should stay indoors and avoid physical exertion; everyone should avoid outdoor activities.</string>
     <string name="city_card_air_pattern">Air %1$s %2$d</string>
+
+    <string name="time_tomorrow">Tomorrow</string>
+    <string name="weekday_1">Mon</string>
+    <string name="weekday_2">Tue</string>
+    <string name="weekday_3">Wed</string>
+    <string name="weekday_4">Thu</string>
+    <string name="weekday_5">Fri</string>
+    <string name="weekday_6">Sat</string>
+    <string name="weekday_7">Sun</string>
+    <string name="time_hour_pattern">%1$dh</string>
+    <string name="wind_dir_1">North wind</string>
+    <string name="wind_dir_2">Northeast wind</string>
+    <string name="wind_dir_3">East wind</string>
+    <string name="wind_dir_4">Southeast wind</string>
+    <string name="wind_dir_5">South wind</string>
+    <string name="wind_dir_6">Southwest wind</string>
+    <string name="wind_dir_7">West wind</string>
+    <string name="wind_dir_8">Northwest wind</string>
+    <string name="wind_beaufort_pattern">Force %1$d</string>
+    <string name="day_length_pattern">%1$dh %2$dm</string>
 </resources>

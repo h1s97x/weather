@@ -476,7 +476,7 @@ private fun CurrentBlock(
         if (state.fromCache) " · " + stringResource(R.string.label_cached) else ""
     val feelsLike = UnitFormatter.formatTemperature(current.apparentTemperatureC, tempUnit)
     val humidity = stringResource(R.string.unit_percent, current.humidityPercent)
-    val wind = UnitFormatter.formatWind(current.windSpeedKmh, current.windDirectionDegrees, state.settings.windUnit)
+    val wind = UnitFormatter.formatWind(current.windSpeedKmh, current.windDirectionDegrees, state.settings.windUnit, texts)
 
     // 温度变化（刷新 / 切换城市 / 切换单位）时数字平滑滚动
     val tempTarget = if (current.temperatureC.isFinite()) current.temperatureC.toFloat() else 0f
@@ -750,7 +750,7 @@ private fun HourlyCard(snapshot: WeatherSnapshot, tempUnit: TemperatureUnit, tod
                 when (item) {
                     is HourlyStripItem.Hour -> {
                         val hour = item.point
-                        val isNow = TimeLabels.hourLabel(hour.time, snapshot.current.time) == "现在"
+                        val isNow = TimeLabels.isCurrentHour(hour.time, snapshot.current.time)
                         // “现在”格使用实时观测的天气现象与昼夜，避免整点早于日出/日落时与当前天气图标不一致
                         val condition = remember(hour.weatherCode, isNow, snapshot.current.weatherCode, texts) {
                             WeatherCodeMapper.describe(
@@ -768,7 +768,7 @@ private fun HourlyCard(snapshot: WeatherSnapshot, tempUnit: TemperatureUnit, tod
                             verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             Text(
-                                text = TimeLabels.hourLabel(hour.time, snapshot.current.time),
+                                text = TimeLabels.hourLabel(hour.time, snapshot.current.time, texts),
                                 fontSize = 12.sp,
                                 fontWeight = if (isNow) FontWeight.SemiBold else FontWeight.Normal,
                                 color = if (isNow) colors.accent else colors.cardMuted,
@@ -1072,7 +1072,7 @@ private fun DailyList(days: List<DailyPoint>, todayDate: String, tempUnit: Tempe
             ) {
                 Column(modifier = Modifier.width(52.dp)) {
                     Text(
-                        text = if (day.date == todayDate) todayLabel else TimeLabels.dayLabel(day.date, todayDate),
+                        text = if (day.date == todayDate) todayLabel else TimeLabels.dayLabel(day.date, todayDate, texts),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
                         color = colors.cardText,
@@ -1272,11 +1272,12 @@ private fun AqiCard(air: AirQualityData?, aqi: AqiInfo?) {
 @Composable
 private fun MetricsCard(snapshot: WeatherSnapshot, settings: WeatherSettings, today: DailyPoint?) {
     val current = snapshot.current
+    val texts = rememberWeatherTexts()
     val tempUnit = settings.temperatureUnit
     val metrics: List<Pair<String, String>> = listOf(
         stringResource(R.string.label_uv) to (
             today?.uvIndexMax?.let {
-                "${TemperatureFormatter.formatOneDecimal(it)}（${TemperatureFormatter.uvLevel(it)}）"
+                "${TemperatureFormatter.formatOneDecimal(it)}（${TemperatureFormatter.uvLevel(it, texts)}）"
             } ?: "--"
             ),
         stringResource(R.string.label_feels_like) to UnitFormatter.formatTemperature(current.apparentTemperatureC, tempUnit),
@@ -1285,6 +1286,7 @@ private fun MetricsCard(snapshot: WeatherSnapshot, settings: WeatherSettings, to
             current.windSpeedKmh,
             current.windDirectionDegrees,
             settings.windUnit,
+            texts,
         ),
         stringResource(R.string.label_pressure) to UnitFormatter.formatPressure(current.pressureHpa),
         stringResource(R.string.label_visibility) to UnitFormatter.formatVisibility(
@@ -1337,6 +1339,7 @@ private fun MetricTile(modifier: Modifier = Modifier, label: String, value: Stri
 @Composable
 private fun SunCard(cycle: SunCycle?, day: DailyPoint?) {
     val colors = WeatherTheme.colors
+    val texts = rememberWeatherTexts()
     val moon = remember(day?.moonPhase) { MoonPhaseCalculator.compute(day?.moonPhase) }
     val moonrise = remember(day?.moonrise) { MoonPhaseCalculator.formatClock(day?.moonrise) }
     val moonset = remember(day?.moonset) { MoonPhaseCalculator.formatClock(day?.moonset) }
@@ -1357,7 +1360,7 @@ private fun SunCard(cycle: SunCycle?, day: DailyPoint?) {
                 Text(
                     text = stringResource(
                         R.string.sun_day_length,
-                        SunCycleCalculator.formatDayLength(cycle.dayLengthMinutes),
+                        SunCycleCalculator.formatDayLength(cycle.dayLengthMinutes, texts),
                     ),
                     fontSize = 12.sp,
                     color = colors.cardMuted,

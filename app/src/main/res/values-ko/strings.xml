@@ -209,4 +209,24 @@
     <string name="aqi_advice_5">심장·폐 질환자는 증상이 현저히 악화되고 운동 내성이 떨어지며, 건강한 사람에게도 증상이 널리 나타납니다. 어린이·노인·심장 및 폐 질환자는 실내에 머물며 야외 운동을 중단하고, 일반인은 야외 운동을 줄이세요.</string>
     <string name="aqi_advice_6">건강한 사람도 운동 내성이 떨어지고 뚜렷한 증상이 나타나며 일부 질환이 조기에 나타납니다. 어린이·노인·환자는 실내에 머물며 체력 소모를 피하고, 일반인도 야외 활동을 피하세요.</string>
     <string name="city_card_air_pattern">공기 %1$s %2$d</string>
+
+    <string name="time_tomorrow">내일</string>
+    <string name="weekday_1">월요일</string>
+    <string name="weekday_2">화요일</string>
+    <string name="weekday_3">수요일</string>
+    <string name="weekday_4">목요일</string>
+    <string name="weekday_5">금요일</string>
+    <string name="weekday_6">토요일</string>
+    <string name="weekday_7">일요일</string>
+    <string name="time_hour_pattern">%1$d시</string>
+    <string name="wind_dir_1">북풍</string>
+    <string name="wind_dir_2">북동풍</string>
+    <string name="wind_dir_3">동풍</string>
+    <string name="wind_dir_4">남동풍</string>
+    <string name="wind_dir_5">남풍</string>
+    <string name="wind_dir_6">남서풍</string>
+    <string name="wind_dir_7">서풍</string>
+    <string name="wind_dir_8">북서풍</string>
+    <string name="wind_beaufort_pattern">%1$d급</string>
+    <string name="day_length_pattern">%1$d시간 %2$d분</string>
 </resources>

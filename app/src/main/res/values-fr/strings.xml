@@ -209,4 +209,24 @@
     <string name="aqi_advice_5">Les symptômes s\'aggravent nettement chez les patients atteints de maladies cardiaques et pulmonaires, la tolérance à l\'effort diminue et des symptômes apparaissent largement chez les personnes en bonne santé. Les enfants, les personnes âgées et ces patients doivent rester à l\'intérieur et arrêter l\'exercice en plein air ; le reste de la population doit le réduire.</string>
     <string name="aqi_advice_6">La tolérance à l\'effort diminue chez les personnes en bonne santé, avec des symptômes marqués et l\'apparition précoce de certaines maladies. Les enfants, les personnes âgées et les malades doivent rester à l\'intérieur et éviter les efforts physiques ; la population générale doit éviter les activités de plein air.</string>
     <string name="city_card_air_pattern">Air %1$s %2$d</string>
+
+    <string name="time_tomorrow">Demain</string>
+    <string name="weekday_1">lun</string>
+    <string name="weekday_2">mar</string>
+    <string name="weekday_3">mer</string>
+    <string name="weekday_4">jeu</string>
+    <string name="weekday_5">ven</string>
+    <string name="weekday_6">sam</string>
+    <string name="weekday_7">dim</string>
+    <string name="time_hour_pattern">%1$dh</string>
+    <string name="wind_dir_1">Vent du nord</string>
+    <string name="wind_dir_2">Vent du nord-est</string>
+    <string name="wind_dir_3">Vent d\'est</string>
+    <string name="wind_dir_4">Vent du sud-est</string>
+    <string name="wind_dir_5">Vent du sud</string>
+    <string name="wind_dir_6">Vent du sud-ouest</string>
+    <string name="wind_dir_7">Vent d\'ouest</string>
+    <string name="wind_dir_8">Vent du nord-ouest</string>
+    <string name="wind_beaufort_pattern">force %1$d</string>
+    <string name="day_length_pattern">%1$dh %2$dmin</string>
 </resources>

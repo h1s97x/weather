@@ -3,6 +3,9 @@ package com.zenkit.weather.domain.mapping
 import com.zenkit.weather.domain.model.TemperatureUnit
 import com.zenkit.weather.domain.model.VisibilityUnit
 import com.zenkit.weather.domain.model.WindUnit
+import com.zenkit.weather.domain.text.DefaultWeatherTexts
+import com.zenkit.weather.domain.text.WeatherTextKey
+import com.zenkit.weather.domain.text.WeatherTexts
 import kotlin.math.roundToInt
 
 /**
@@ -29,11 +32,17 @@ object UnitFormatter {
     }
 
     /** 例如：东南风 3级（蒲福）或 东南风 12 km/h；风速非法时返回 `--`。 */
-    fun formatWind(speedKmh: Double, directionDegrees: Int, unit: WindUnit): String {
+    fun formatWind(
+        speedKmh: Double,
+        directionDegrees: Int,
+        unit: WindUnit,
+        texts: WeatherTexts = DefaultWeatherTexts,
+    ): String {
         if (speedKmh.isNaN() || speedKmh.isInfinite()) return "--"
-        val direction = WindFormatter.directionName(directionDegrees)
+        val direction = WindFormatter.directionName(directionDegrees, texts)
+        val beaufort = texts.text(WeatherTextKey.WIND_BEAUFORT_PATTERN, WindFormatter.beaufortLevel(speedKmh))
         return when (unit) {
-            WindUnit.BEAUFORT -> "$direction ${WindFormatter.beaufortLevel(speedKmh)}级"
+            WindUnit.BEAUFORT -> "$direction $beaufort"
             WindUnit.KMH -> "$direction ${speedKmh.roundToInt()} km/h"
         }
     }

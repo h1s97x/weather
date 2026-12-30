@@ -209,4 +209,24 @@
     <string name="aqi_advice_5">心臟病和肺病患者症狀顯著加劇，運動耐受力降低，健康人群普遍出現症狀。兒童、老年人和心臟病、肺病患者應停留在室內，停止戶外運動，一般人群減少戶外運動。</string>
     <string name="aqi_advice_6">健康人群運動耐受力降低，有明顯強烈症狀，提前出現某些疾病。兒童、老年人和病人應當留在室內，避免體力消耗，一般人群應避免戶外活動。</string>
     <string name="city_card_air_pattern">空氣%1$s %2$d</string>
+
+    <string name="time_tomorrow">明天</string>
+    <string name="weekday_1">週一</string>
+    <string name="weekday_2">週二</string>
+    <string name="weekday_3">週三</string>
+    <string name="weekday_4">週四</string>
+    <string name="weekday_5">週五</string>
+    <string name="weekday_6">週六</string>
+    <string name="weekday_7">週日</string>
+    <string name="time_hour_pattern">%1$d時</string>
+    <string name="wind_dir_1">北風</string>
+    <string name="wind_dir_2">東北風</string>
+    <string name="wind_dir_3">東風</string>
+    <string name="wind_dir_4">東南風</string>
+    <string name="wind_dir_5">南風</string>
+    <string name="wind_dir_6">西南風</string>
+    <string name="wind_dir_7">西風</string>
+    <string name="wind_dir_8">西北風</string>
+    <string name="wind_beaufort_pattern">%1$d級</string>
+    <string name="day_length_pattern">%1$d小時%2$d分</string>
 </resources>

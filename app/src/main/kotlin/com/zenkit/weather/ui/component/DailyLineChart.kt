@@ -206,7 +206,7 @@ fun DailyLineChart(
                 val highTop = (highPoints[i].y - textOffsetTop).coerceAtLeast(0f)
                 val lowTop = (lowPoints[i].y + textOffsetBottom)
                     .coerceAtMost(rangeBarTop - textHeight - with(density) { 3.dp.toPx() })
-                val dayLabel = if (day.date == today) "今天" else TimeLabels.dayLabel(day.date, today)
+                val dayLabel = TimeLabels.dayLabel(day.date, today, texts)
 
                 Text(
                     text = highText,

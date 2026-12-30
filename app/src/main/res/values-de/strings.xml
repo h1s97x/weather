@@ -209,4 +209,24 @@
     <string name="aqi_advice_5">Bei Herz- und Lungenpatienten verstärken sich die Symptome deutlich, die Belastbarkeit sinkt und auch Gesunde zeigen verbreitet Symptome. Kinder, Ältere sowie Herz- und Lungenpatienten sollten im Haus bleiben und auf Sport im Freien verzichten; alle anderen sollten ihn reduzieren.</string>
     <string name="aqi_advice_6">Auch bei Gesunden sinkt die Belastbarkeit, es treten deutliche Symptome und vorzeitige Krankheitsanzeichen auf. Kinder, Ältere und Kranke sollten im Haus bleiben und körperliche Anstrengung meiden; alle sollten Aktivitäten im Freien vermeiden.</string>
     <string name="city_card_air_pattern">Luft %1$s %2$d</string>
+
+    <string name="time_tomorrow">Morgen</string>
+    <string name="weekday_1">Mo</string>
+    <string name="weekday_2">Di</string>
+    <string name="weekday_3">Mi</string>
+    <string name="weekday_4">Do</string>
+    <string name="weekday_5">Fr</string>
+    <string name="weekday_6">Sa</string>
+    <string name="weekday_7">So</string>
+    <string name="time_hour_pattern">%1$d Uhr</string>
+    <string name="wind_dir_1">Nordwind</string>
+    <string name="wind_dir_2">Nordostwind</string>
+    <string name="wind_dir_3">Ostwind</string>
+    <string name="wind_dir_4">Südostwind</string>
+    <string name="wind_dir_5">Südwind</string>
+    <string name="wind_dir_6">Südwestwind</string>
+    <string name="wind_dir_7">Westwind</string>
+    <string name="wind_dir_8">Nordwestwind</string>
+    <string name="wind_beaufort_pattern">Stärke %1$d</string>
+    <string name="day_length_pattern">%1$d Std. %2$d Min.</string>
 </resources>

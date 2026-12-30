@@ -209,4 +209,24 @@
     <string name="aqi_advice_5">Los síntomas empeoran notablemente en pacientes con enfermedades cardíacas y pulmonares, baja la tolerancia al ejercicio y aparecen síntomas generalizados en personas sanas. Los niños, los mayores y estos pacientes deben permanecer en interiores y suspender el ejercicio al aire libre; el resto debe reducirlo.</string>
     <string name="aqi_advice_6">Disminuye la tolerancia al ejercicio en personas sanas, con síntomas intensos y aparición temprana de algunas enfermedades. Los niños, los mayores y los enfermos deben permanecer en interiores y evitar el esfuerzo físico; la población general debe evitar las actividades al aire libre.</string>
     <string name="city_card_air_pattern">Aire %1$s %2$d</string>
+
+    <string name="time_tomorrow">Mañana</string>
+    <string name="weekday_1">lun</string>
+    <string name="weekday_2">mar</string>
+    <string name="weekday_3">mié</string>
+    <string name="weekday_4">jue</string>
+    <string name="weekday_5">vie</string>
+    <string name="weekday_6">sáb</string>
+    <string name="weekday_7">dom</string>
+    <string name="time_hour_pattern">%1$dh</string>
+    <string name="wind_dir_1">Viento del norte</string>
+    <string name="wind_dir_2">Viento del noreste</string>
+    <string name="wind_dir_3">Viento del este</string>
+    <string name="wind_dir_4">Viento del sureste</string>
+    <string name="wind_dir_5">Viento del sur</string>
+    <string name="wind_dir_6">Viento del suroeste</string>
+    <string name="wind_dir_7">Viento del oeste</string>
+    <string name="wind_dir_8">Viento del noroeste</string>
+    <string name="wind_beaufort_pattern">nivel %1$d</string>
+    <string name="day_length_pattern">%1$d h %2$d min</string>
 </resources>

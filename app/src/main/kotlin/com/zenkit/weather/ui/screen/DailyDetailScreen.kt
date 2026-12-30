@@ -47,6 +47,8 @@ import com.zenkit.weather.domain.model.DailyPoint
 import com.zenkit.weather.domain.model.WeatherSettings
 import com.zenkit.weather.domain.model.WeatherSnapshot
 import com.zenkit.weather.domain.model.WindUnit
+import com.zenkit.weather.domain.text.WeatherTextKey
+import com.zenkit.weather.domain.text.WeatherTexts
 import com.zenkit.weather.domain.weather.MoonPhaseCalculator
 import com.zenkit.weather.text.rememberWeatherTexts
 import com.zenkit.weather.ui.WeatherTheme
@@ -150,7 +152,7 @@ private fun DailyDetailCard(
     val tempUnit = settings.temperatureUnit
     val label = when (day.date) {
         todayDate -> stringResource(R.string.label_today)
-        else -> if (day.date < todayDate) stringResource(R.string.label_yesterday) else TimeLabels.dayLabel(day.date, todayDate)
+        else -> if (day.date < todayDate) stringResource(R.string.label_yesterday) else TimeLabels.dayLabel(day.date, todayDate, texts)
     }
     WeatherCard(
         modifier = modifier,
@@ -221,10 +223,10 @@ private fun DailyDetailCard(
         HorizontalDivider(color = colors.divider, thickness = 1.dp)
         Spacer(Modifier.height(8.dp))
         val uvText = day.uvIndexMax?.let {
-            "${TemperatureFormatter.formatOneDecimal(it)}（${TemperatureFormatter.uvLevel(it)}）"
+            "${TemperatureFormatter.formatOneDecimal(it)}（${TemperatureFormatter.uvLevel(it, texts)}）"
         } ?: "--"
         Text(
-            text = "${stringResource(R.string.detail_wind_max)} ${formatWindMax(day.windSpeedMaxKmh, settings.windUnit)}  ·  " +
+            text = "${stringResource(R.string.detail_wind_max)} ${formatWindMax(day.windSpeedMaxKmh, settings.windUnit, texts)}  ·  " +
                 "${stringResource(R.string.detail_uv)} $uvText",
             fontSize = 12.sp,
             color = colors.cardMuted,
@@ -262,10 +264,10 @@ private fun DailyDetailCard(
     }
 }
 
-private fun formatWindMax(speedKmh: Double?, unit: WindUnit): String {
+private fun formatWindMax(speedKmh: Double?, unit: WindUnit, texts: WeatherTexts): String {
     if (speedKmh == null) return "--"
     return when (unit) {
-        WindUnit.BEAUFORT -> "${WindFormatter.beaufortLevel(speedKmh)}级"
+        WindUnit.BEAUFORT -> texts.text(WeatherTextKey.WIND_BEAUFORT_PATTERN, WindFormatter.beaufortLevel(speedKmh))
         WindUnit.KMH -> "${speedKmh.roundToInt()} km/h"
     }
 }
