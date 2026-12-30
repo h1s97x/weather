@@ -195,4 +195,18 @@
     <string name="weather_code_thunderstorm_hail">Thunderstorm with hail</string>
     <string name="weather_code_severe_thunderstorm_hail">Severe thunderstorm with hail</string>
     <string name="weather_code_unknown">Unknown</string>
+
+    <string name="aqi_level_1">Good</string>
+    <string name="aqi_level_2">Moderate</string>
+    <string name="aqi_level_3">Lightly polluted</string>
+    <string name="aqi_level_4">Moderately polluted</string>
+    <string name="aqi_level_5">Heavily polluted</string>
+    <string name="aqi_level_6">Severely polluted</string>
+    <string name="aqi_advice_1">Air quality is satisfactory, so everyone can take part in outdoor activities normally.</string>
+    <string name="aqi_advice_2">Air quality is acceptable; very few sensitive people should reduce outdoor activities.</string>
+    <string name="aqi_advice_3">Symptoms worsen slightly in sensitive people and healthy people may feel irritation. Children, the elderly and people with heart or respiratory disease should reduce prolonged, intense outdoor exercise.</string>
+    <string name="aqi_advice_4">Symptoms worsen further in sensitive people and the heart and respiratory systems of healthy people may be affected. Children, the elderly and people with heart or respiratory disease should avoid prolonged, intense outdoor exercise; everyone else should reduce outdoor exercise moderately.</string>
+    <string name="aqi_advice_5">Symptoms worsen markedly in people with heart and lung disease, exercise tolerance drops and symptoms become common in healthy people. Children, the elderly and people with heart or lung disease should stay indoors and stop outdoor exercise; everyone else should reduce it.</string>
+    <string name="aqi_advice_6">Exercise tolerance drops in healthy people, with marked symptoms and early onset of some illnesses. Children, the elderly and people with illness should stay indoors and avoid physical exertion; everyone should avoid outdoor activities.</string>
+    <string name="city_card_air_pattern">Air %1$s %2$d</string>
 </resources>

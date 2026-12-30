@@ -164,7 +164,8 @@ fun WeatherScreen(
     val today = remember(snapshot) {
         snapshot?.let { WeatherSlices.today(it.daily, TimeLabels.dateOf(it.current.time)) }
     }
-    val aqi = remember(snapshot?.airQuality) { ChinaAqi.compute(snapshot?.airQuality) }
+    val texts = rememberWeatherTexts()
+    val aqi = remember(snapshot?.airQuality, texts) { ChinaAqi.compute(snapshot?.airQuality, texts) }
 
     // 下拉刷新触发时给一次轻触感
     val haptics = LocalHapticFeedback.current
@@ -1225,7 +1226,8 @@ private fun AqiCard(air: AirQualityData?, aqi: AqiInfo?) {
             lineHeight = 17.sp,
             color = colors.cardMuted,
         )
-        val subIndexes = remember(air) { ChinaAqi.readings(air).associateBy { it.name } }
+        val texts = rememberWeatherTexts()
+        val subIndexes = remember(air, texts) { ChinaAqi.readings(air, texts).associateBy { it.name } }
         val pollutants = listOfNotNull(
             air.pm25?.let { PollutantTile("PM2.5", "${it.roundToInt()} μg/m³", subIndexes["PM2.5"]) },
             air.pm10?.let { PollutantTile("PM10", "${it.roundToInt()} μg/m³", subIndexes["PM10"]) },

@@ -195,4 +195,18 @@
     <string name="weather_code_thunderstorm_hail">雷雨とひょう</string>
     <string name="weather_code_severe_thunderstorm_hail">激しい雷雨とひょう</string>
     <string name="weather_code_unknown">不明</string>
+
+    <string name="aqi_level_1">良い</string>
+    <string name="aqi_level_2">まあまあ</string>
+    <string name="aqi_level_3">軽度汚染</string>
+    <string name="aqi_level_4">中度汚染</string>
+    <string name="aqi_level_5">重度汚染</string>
+    <string name="aqi_level_6">深刻汚染</string>
+    <string name="aqi_advice_1">空気の質は良好で、全ての人が通常どおり屋外活動できます。</string>
+    <string name="aqi_advice_2">空気の質は許容範囲ですが、ごく一部の敏感な方は屋外活動を控えてください。</string>
+    <string name="aqi_advice_3">敏感な方は症状がやや悪化し、健康な人でも刺激症状が出ることがあります。子供・高齢者・心臓や呼吸器の病気がある方は、長時間・高強度の屋外運動を控えてください。</string>
+    <string name="aqi_advice_4">敏感な方の症状がさらに悪化し、健康な人の心臓や呼吸器にも影響が出る可能性があります。子供・高齢者・心臓や呼吸器の病気がある方は、長時間・高強度の屋外運動を避け、一般の方は屋外運動を適度に減らしてください。</string>
+    <string name="aqi_advice_5">心臓・肺の病気がある方は症状が著しく悪化し、運動耐容能が低下し、健康な人にも症状が広く現れます。子供・高齢者・心臓や肺の病気がある方は屋内に留まり屋外運動を中止し、一般の方は屋外運動を減らしてください。</string>
+    <string name="aqi_advice_6">健康な人でも運動耐容能が低下し、強い症状が現れ、一部の病気が早く現れることがあります。子供・高齢者・病気の方は屋内に留まり体力の消耗を避け、一般の方も屋外活動を控えてください。</string>
+    <string name="city_card_air_pattern">空気 %1$s %2$d</string>
 </resources>

@@ -195,4 +195,18 @@
     <string name="weather_code_thunderstorm_hail">Tormenta con granizo</string>
     <string name="weather_code_severe_thunderstorm_hail">Tormenta intensa con granizo</string>
     <string name="weather_code_unknown">Desconocido</string>
+
+    <string name="aqi_level_1">Buena</string>
+    <string name="aqi_level_2">Moderada</string>
+    <string name="aqi_level_3">Contaminación leve</string>
+    <string name="aqi_level_4">Contaminación moderada</string>
+    <string name="aqi_level_5">Contaminación alta</string>
+    <string name="aqi_level_6">Contaminación muy alta</string>
+    <string name="aqi_advice_1">La calidad del aire es satisfactoria; toda la población puede realizar actividades al aire libre con normalidad.</string>
+    <string name="aqi_advice_2">La calidad del aire es aceptable; las personas muy sensibles deberían reducir las actividades al aire libre.</string>
+    <string name="aqi_advice_3">Los síntomas empeoran ligeramente en las personas sensibles y las sanas pueden presentar irritación. Los niños, los mayores y las personas con enfermedades cardíacas o respiratorias deben reducir el ejercicio intenso y prolongado al aire libre.</string>
+    <string name="aqi_advice_4">Los síntomas empeoran más en las personas sensibles y pueden afectar al corazón y al sistema respiratorio de las personas sanas. Los niños, los mayores y los pacientes con enfermedades cardíacas o respiratorias deben evitar el ejercicio intenso y prolongado al aire libre; el resto debería reducirlo moderadamente.</string>
+    <string name="aqi_advice_5">Los síntomas empeoran notablemente en pacientes con enfermedades cardíacas y pulmonares, baja la tolerancia al ejercicio y aparecen síntomas generalizados en personas sanas. Los niños, los mayores y estos pacientes deben permanecer en interiores y suspender el ejercicio al aire libre; el resto debe reducirlo.</string>
+    <string name="aqi_advice_6">Disminuye la tolerancia al ejercicio en personas sanas, con síntomas intensos y aparición temprana de algunas enfermedades. Los niños, los mayores y los enfermos deben permanecer en interiores y evitar el esfuerzo físico; la población general debe evitar las actividades al aire libre.</string>
+    <string name="city_card_air_pattern">Aire %1$s %2$d</string>
 </resources>

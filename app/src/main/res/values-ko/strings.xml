@@ -195,4 +195,18 @@
     <string name="weather_code_thunderstorm_hail">우박 동반 뇌우</string>
     <string name="weather_code_severe_thunderstorm_hail">강한 우박 동반 뇌우</string>
     <string name="weather_code_unknown">알 수 없음</string>
+
+    <string name="aqi_level_1">좋음</string>
+    <string name="aqi_level_2">보통</string>
+    <string name="aqi_level_3">경미한 오염</string>
+    <string name="aqi_level_4">중간 오염</string>
+    <string name="aqi_level_5">심한 오염</string>
+    <string name="aqi_level_6">매우 심한 오염</string>
+    <string name="aqi_advice_1">대기질이 좋으니 모든 사람이 야외 활동을 평소처럼 할 수 있습니다.</string>
+    <string name="aqi_advice_2">대기질이 허용 가능한 수준이나, 매우 드문 예민한 사람은 야외 활동을 줄이는 것이 좋습니다.</string>
+    <string name="aqi_advice_3">예민한 사람은 증상이 약간 악화되고, 건강한 사람도 자극 증상이 나타날 수 있습니다. 어린이·노인·심장 및 호흡기 질환자는 장시간 고강도 야외 운동을 줄이세요.</string>
+    <string name="aqi_advice_4">예민한 사람의 증상이 더욱 악화되고, 건강한 사람의 심장·호흡기에도 영향이 있을 수 있습니다. 어린이·노인·심장 및 호흡기 질환자는 장시간 고강도 야외 운동을 피하고, 일반인은 야외 운동을 적당히 줄이세요.</string>
+    <string name="aqi_advice_5">심장·폐 질환자는 증상이 현저히 악화되고 운동 내성이 떨어지며, 건강한 사람에게도 증상이 널리 나타납니다. 어린이·노인·심장 및 폐 질환자는 실내에 머물며 야외 운동을 중단하고, 일반인은 야외 운동을 줄이세요.</string>
+    <string name="aqi_advice_6">건강한 사람도 운동 내성이 떨어지고 뚜렷한 증상이 나타나며 일부 질환이 조기에 나타납니다. 어린이·노인·환자는 실내에 머물며 체력 소모를 피하고, 일반인도 야외 활동을 피하세요.</string>
+    <string name="city_card_air_pattern">공기 %1$s %2$d</string>
 </resources>

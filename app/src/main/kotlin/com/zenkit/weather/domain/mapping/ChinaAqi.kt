@@ -1,5 +1,9 @@
 package com.zenkit.weather.domain.mapping
 
+import com.zenkit.weather.domain.text.DefaultWeatherTexts
+import com.zenkit.weather.domain.text.WeatherTextKey
+import com.zenkit.weather.domain.text.WeatherTexts
+
 /**
  * 单个污染物的 IAQI 分指数与对应等级。
  */
@@ -44,15 +48,22 @@ object ChinaAqi {
         0xFF7B1FA2, // 严重污染
     )
 
-    val levelNames: List<String> = listOf("优", "良", "轻度污染", "中度污染", "重度污染", "严重污染")
+    private val LEVEL_KEYS = listOf(
+        WeatherTextKey.AQI_LEVEL_1,
+        WeatherTextKey.AQI_LEVEL_2,
+        WeatherTextKey.AQI_LEVEL_3,
+        WeatherTextKey.AQI_LEVEL_4,
+        WeatherTextKey.AQI_LEVEL_5,
+        WeatherTextKey.AQI_LEVEL_6,
+    )
 
-    private val ADVICES = listOf(
-        "空气质量令人满意，各类人群可正常户外活动。",
-        "空气质量可接受，极少数敏感人群应减少户外活动。",
-        "易感人群症状有轻度加剧，健康人群出现刺激症状。儿童、老年人及心脏病、呼吸系统疾病患者应减少长时间、高强度的户外锻炼。",
-        "进一步加剧易感人群症状，可能对健康人群心脏、呼吸系统有影响。儿童、老年人及心脏病、呼吸系统疾病患者避免长时间、高强度的户外锻炼，一般人群适量减少户外运动。",
-        "心脏病和肺病患者症状显著加剧，运动耐受力降低，健康人群普遍出现症状。儿童、老年人和心脏病、肺病患者应停留在室内，停止户外运动，一般人群减少户外运动。",
-        "健康人群运动耐受力降低，有明显强烈症状，提前出现某些疾病。儿童、老年人和病人应当留在室内，避免体力消耗，一般人群应避免户外活动。",
+    private val ADVICE_KEYS = listOf(
+        WeatherTextKey.AQI_ADVICE_1,
+        WeatherTextKey.AQI_ADVICE_2,
+        WeatherTextKey.AQI_ADVICE_3,
+        WeatherTextKey.AQI_ADVICE_4,
+        WeatherTextKey.AQI_ADVICE_5,
+        WeatherTextKey.AQI_ADVICE_6,
     )
 
     fun levelIndex(aqi: Int): Int = when {
@@ -64,13 +75,13 @@ object ChinaAqi {
         else -> 5
     }
 
-    fun info(aqi: Int, primaryPollutant: String? = null): AqiInfo {
+    fun info(aqi: Int, primaryPollutant: String? = null, texts: WeatherTexts = DefaultWeatherTexts): AqiInfo {
         val level = levelIndex(aqi)
         return AqiInfo(
             aqi = aqi,
-            levelName = levelNames[level],
+            levelName = texts.text(LEVEL_KEYS[level]),
             colorArgb = levelColors[level],
-            advice = ADVICES[level],
+            advice = texts.text(ADVICE_KEYS[level]),
             primaryPollutant = primaryPollutant.takeIf { aqi > 50 },
         )
     }
@@ -79,7 +90,10 @@ object ChinaAqi {
      * 按固定顺序（PM2.5、PM10、O₃、NO₂、SO₂、CO）返回可计算的污染物分指数，
      * 供空气质量卡片展示每项污染物的 IAQI 与等级。
      */
-    fun readings(air: com.zenkit.weather.domain.model.AirQualityData?): List<PollutantReading> {
+    fun readings(
+        air: com.zenkit.weather.domain.model.AirQualityData?,
+        texts: WeatherTexts = DefaultWeatherTexts,
+    ): List<PollutantReading> {
         if (air == null) return emptyList()
         return listOf(
             "PM2.5" to iaqi(air.pm25, PM25_BREAKPOINTS),
@@ -93,20 +107,23 @@ object ChinaAqi {
                 null
             } else {
                 val level = levelIndex(value)
-                PollutantReading(name, value, level, levelNames[level], levelColors[level])
+                PollutantReading(name, value, level, texts.text(LEVEL_KEYS[level]), levelColors[level])
             }
         }
     }
 
-    fun compute(air: com.zenkit.weather.domain.model.AirQualityData?): AqiInfo? {
+    fun compute(
+        air: com.zenkit.weather.domain.model.AirQualityData?,
+        texts: WeatherTexts = DefaultWeatherTexts,
+    ): AqiInfo? {
         if (air == null) return null
-        val readings = readings(air)
+        val readings = readings(air, texts)
         if (readings.isEmpty()) {
             val fallback = air.usAqi ?: air.europeanAqi ?: return null
-            return info(fallback.coerceAtLeast(0))
+            return info(fallback.coerceAtLeast(0), texts = texts)
         }
         val max = readings.maxByOrNull { it.iaqi }!!
-        return info(max.iaqi, max.name)
+        return info(max.iaqi, max.name, texts)
     }
 
     /** 单个污染物浓度换算 IAQI；超出上限按 500 封顶，负值按 0。 */

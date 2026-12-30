@@ -195,4 +195,18 @@
     <string name="weather_code_thunderstorm_hail">Gewitter mit Hagel</string>
     <string name="weather_code_severe_thunderstorm_hail">Schweres Gewitter mit Hagel</string>
     <string name="weather_code_unknown">Unbekannt</string>
+
+    <string name="aqi_level_1">Gut</string>
+    <string name="aqi_level_2">Mäßig</string>
+    <string name="aqi_level_3">Leicht verschmutzt</string>
+    <string name="aqi_level_4">Mäßig verschmutzt</string>
+    <string name="aqi_level_5">Stark verschmutzt</string>
+    <string name="aqi_level_6">Sehr stark verschmutzt</string>
+    <string name="aqi_advice_1">Die Luftqualität ist zufriedenstellend; alle können sich normal im Freien aufhalten.</string>
+    <string name="aqi_advice_2">Die Luftqualität ist akzeptabel; sehr empfindliche Personen sollten Aktivitäten im Freien reduzieren.</string>
+    <string name="aqi_advice_3">Bei empfindlichen Personen verstärken sich die Symptome leicht, auch Gesunde können Reizungen spüren. Kinder, Ältere sowie Herz- und Atemwegspatienten sollten lange, intensive Belastung im Freien reduzieren.</string>
+    <string name="aqi_advice_4">Die Symptome empfindlicher Personen verstärken sich weiter, auch Herz und Atemwege Gesunder können betroffen sein. Kinder, Ältere sowie Herz- und Atemwegspatienten sollten lange, intensive Belastung im Freien meiden; alle anderen sollten sie mäßig reduzieren.</string>
+    <string name="aqi_advice_5">Bei Herz- und Lungenpatienten verstärken sich die Symptome deutlich, die Belastbarkeit sinkt und auch Gesunde zeigen verbreitet Symptome. Kinder, Ältere sowie Herz- und Lungenpatienten sollten im Haus bleiben und auf Sport im Freien verzichten; alle anderen sollten ihn reduzieren.</string>
+    <string name="aqi_advice_6">Auch bei Gesunden sinkt die Belastbarkeit, es treten deutliche Symptome und vorzeitige Krankheitsanzeichen auf. Kinder, Ältere und Kranke sollten im Haus bleiben und körperliche Anstrengung meiden; alle sollten Aktivitäten im Freien vermeiden.</string>
+    <string name="city_card_air_pattern">Luft %1$s %2$d</string>
 </resources>

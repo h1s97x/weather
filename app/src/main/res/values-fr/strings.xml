@@ -195,4 +195,18 @@
     <string name="weather_code_thunderstorm_hail">Orage avec grêle</string>
     <string name="weather_code_severe_thunderstorm_hail">Orage violent avec grêle</string>
     <string name="weather_code_unknown">Inconnu</string>
+
+    <string name="aqi_level_1">Bonne</string>
+    <string name="aqi_level_2">Moyenne</string>
+    <string name="aqi_level_3">Pollution légère</string>
+    <string name="aqi_level_4">Pollution modérée</string>
+    <string name="aqi_level_5">Pollution forte</string>
+    <string name="aqi_level_6">Pollution très forte</string>
+    <string name="aqi_advice_1">La qualité de l\'air est satisfaisante ; tout le monde peut pratiquer des activités de plein air normalement.</string>
+    <string name="aqi_advice_2">La qualité de l\'air est acceptable ; les personnes très sensibles devraient réduire leurs activités de plein air.</string>
+    <string name="aqi_advice_3">Les symptômes s\'aggravent légèrement chez les personnes sensibles et des irritations peuvent apparaître chez les personnes en bonne santé. Les enfants, les personnes âgées et les patients atteints de maladies cardiaques ou respiratoires doivent réduire les exercices intenses et prolongés en plein air.</string>
+    <string name="aqi_advice_4">Les symptômes s\'aggravent davantage chez les personnes sensibles et peuvent toucher le cœur et le système respiratoire des personnes en bonne santé. Les enfants, les personnes âgées et les patients atteints de maladies cardiaques ou respiratoires doivent éviter les exercices intenses et prolongés en plein air ; le reste de la population doit les réduire modérément.</string>
+    <string name="aqi_advice_5">Les symptômes s\'aggravent nettement chez les patients atteints de maladies cardiaques et pulmonaires, la tolérance à l\'effort diminue et des symptômes apparaissent largement chez les personnes en bonne santé. Les enfants, les personnes âgées et ces patients doivent rester à l\'intérieur et arrêter l\'exercice en plein air ; le reste de la population doit le réduire.</string>
+    <string name="aqi_advice_6">La tolérance à l\'effort diminue chez les personnes en bonne santé, avec des symptômes marqués et l\'apparition précoce de certaines maladies. Les enfants, les personnes âgées et les malades doivent rester à l\'intérieur et éviter les efforts physiques ; la population générale doit éviter les activités de plein air.</string>
+    <string name="city_card_air_pattern">Air %1$s %2$d</string>
 </resources>

@@ -87,6 +87,7 @@ import com.zenkit.weather.domain.mapping.WeatherCodeMapper
 import com.zenkit.weather.domain.model.City
 import com.zenkit.weather.domain.model.TemperatureUnit
 import com.zenkit.weather.domain.model.WeatherSnapshot
+import com.zenkit.weather.domain.text.WeatherTextKey
 import com.zenkit.weather.text.rememberWeatherTexts
 import com.zenkit.weather.ui.SkyMood
 import com.zenkit.weather.ui.SkyThemes
@@ -550,13 +551,13 @@ private fun CityCard(
         current?.let { WeatherCodeMapper.describe(it.weatherCode, texts) }
     }
     val conditionText = condition?.text
-    val subInfo = remember(snapshot) {
+    val subInfo = remember(snapshot, texts) {
         if (snapshot == null) {
             null
         } else {
-            val aqi = ChinaAqi.compute(snapshot.airQuality)
+            val aqi = ChinaAqi.compute(snapshot.airQuality, texts)
             if (aqi != null) {
-                "空气${aqi.levelName} ${aqi.aqi}"
+                texts.text(WeatherTextKey.CITY_CARD_AIR_PATTERN, aqi.levelName, aqi.aqi)
             } else {
                 LifeIndexCalculator.compute(snapshot, null)
                     .firstOrNull { it.kind == LifeIndexKind.COLD }
