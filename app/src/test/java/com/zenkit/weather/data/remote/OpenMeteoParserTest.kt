@@ -58,6 +58,29 @@ class OpenMeteoParserTest {
     }
 
     @Test
+    fun `parses wind gust dew point and cloud cover from current`() {
+        val json = """
+            {
+              "current": {
+                "time": "2026-12-28T15:00",
+                "temperature_2m": 2.5,
+                "weather_code": 0,
+                "wind_gusts_10m": 21.4,
+                "dew_point_2m": -7.8,
+                "cloud_cover": 42
+              },
+              "hourly": {"time": [], "temperature_2m": [], "weather_code": []},
+              "daily": {"time": [], "weather_code": [], "temperature_2m_max": [], "temperature_2m_min": []}
+            }
+        """.trimIndent()
+        val current = OpenMeteoParser.parse(json, fetchedAtMillis = 1L).current
+
+        assertEquals(21.4, current.windGustKmh)
+        assertEquals(-7.8, current.dewPointC)
+        assertEquals(42, current.cloudCoverPercent)
+    }
+
+    @Test
     fun `moon phase outside 0 to 1 is normalized and missing arrays stay null`() {
         val json = """
             {
@@ -122,6 +145,10 @@ class OpenMeteoParserTest {
 
         assertFalse(snapshot.current.isDay)
         assertNull(snapshot.current.pressureHpa)
+        assertNull(snapshot.current.visibilityMeters)
+        assertNull(snapshot.current.windGustKmh)
+        assertNull(snapshot.current.dewPointC)
+        assertNull(snapshot.current.cloudCoverPercent)
         assertNull(snapshot.hourly.single().precipitationProbability)
         assertFalse(snapshot.hourly.single().isDay)
         val day = snapshot.daily.single()

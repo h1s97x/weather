@@ -65,6 +65,9 @@ object OpenMeteoParser {
             windDirectionDegrees = o.optNullableInt("wind_direction_10m") ?: 0,
             pressureHpa = o.optNullableDouble("surface_pressure"),
             visibilityMeters = o.optNullableDouble("visibility"),
+            windGustKmh = o.optNullableDouble("wind_gusts_10m"),
+            dewPointC = o.optNullableDouble("dew_point_2m"),
+            cloudCoverPercent = o.optNullableInt("cloud_cover"),
         )
     }
 

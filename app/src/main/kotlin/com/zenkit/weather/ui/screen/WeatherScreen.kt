@@ -1283,17 +1283,24 @@ private fun MetricsCard(snapshot: WeatherSnapshot, settings: WeatherSettings, to
             ),
         stringResource(R.string.label_feels_like) to UnitFormatter.formatTemperature(current.apparentTemperatureC, tempUnit),
         stringResource(R.string.label_humidity) to stringResource(R.string.unit_percent, current.humidityPercent),
+        stringResource(R.string.label_dew_point) to (
+            current.dewPointC?.let { UnitFormatter.formatTemperature(it, tempUnit) } ?: "--"
+            ),
         stringResource(R.string.label_wind) to UnitFormatter.formatWind(
             current.windSpeedKmh,
             current.windDirectionDegrees,
             settings.windUnit,
             texts,
         ),
+        stringResource(R.string.label_wind_gust) to UnitFormatter.formatGust(current.windGustKmh, settings.windUnit, texts),
         stringResource(R.string.label_pressure) to UnitFormatter.formatPressure(current.pressureHpa),
         stringResource(R.string.label_visibility) to UnitFormatter.formatVisibility(
             current.visibilityMeters,
             settings.visibilityUnit,
         ),
+        stringResource(R.string.label_cloud_cover) to (
+            current.cloudCoverPercent?.let { stringResource(R.string.unit_percent, it) } ?: "--"
+            ),
         stringResource(R.string.label_precipitation) to UnitFormatter.formatPrecipitation(current.precipitationMm),
         stringResource(R.string.label_precip_probability) to (
             today?.precipitationProbabilityMax?.let { stringResource(R.string.unit_percent, it) } ?: "--"

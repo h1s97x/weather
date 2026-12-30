@@ -325,4 +325,8 @@
     <string name="life_allergy_medium_detail">Die Luft ist recht trocken; empfindliche Personen sollten auf Feuchtigkeit achten und lange Aufenthalte im Freien reduzieren.</string>
     <string name="life_allergy_less_summary">Allergie weniger wahrscheinlich</string>
     <string name="life_allergy_less_detail">Die Luftfeuchtigkeit ist moderat und Allergene verbreiten sich weniger leicht, die Wahrscheinlichkeit einer Allergie ist gering.</string>
+
+    <string name="label_wind_gust">Böen</string>
+    <string name="label_dew_point">Taupunkt</string>
+    <string name="label_cloud_cover">Bewölkung</string>
 </resources>

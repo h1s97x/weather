@@ -325,4 +325,8 @@
     <string name="life_allergy_medium_detail">空氣較乾燥，敏感人群注意保濕，減少長時間戶外停留。</string>
     <string name="life_allergy_less_summary">少發過敏</string>
     <string name="life_allergy_less_detail">濕度適中，過敏原不易擴散，過敏發生機率較低。</string>
+
+    <string name="label_wind_gust">陣風</string>
+    <string name="label_dew_point">露點</string>
+    <string name="label_cloud_cover">雲量</string>
 </resources>

@@ -12,7 +12,7 @@ import org.json.JSONObject
 
 /**
  * 缓存快照的 JSON 编解码（org.json），与 Open-Meteo 原始响应解耦，便于缓存结构演进。
- * 新增字段（能见度、空气质量、月相）均按可选读取，兼容 v1 旧缓存。
+ * 新增字段（能见度、空气质量、月相、阵风、露点、云量）均按可选读取，兼容 v1 旧缓存。
  */
 object WeatherSnapshotJson {
 
@@ -37,6 +37,9 @@ object WeatherSnapshotJson {
                     put("windDirectionDegrees", c.windDirectionDegrees)
                     putNullable("pressureHpa", c.pressureHpa)
                     putNullable("visibilityMeters", c.visibilityMeters)
+                    putNullable("windGustKmh", c.windGustKmh)
+                    putNullable("dewPointC", c.dewPointC)
+                    putNullable("cloudCoverPercent", c.cloudCoverPercent)
                 },
             )
         }
@@ -117,6 +120,9 @@ object WeatherSnapshotJson {
                 windDirectionDegrees = currentJson.getInt("windDirectionDegrees"),
                 pressureHpa = currentJson.optNullableDouble("pressureHpa"),
                 visibilityMeters = currentJson.optNullableDouble("visibilityMeters"),
+                windGustKmh = currentJson.optNullableDouble("windGustKmh"),
+                dewPointC = currentJson.optNullableDouble("dewPointC"),
+                cloudCoverPercent = currentJson.optNullableInt("cloudCoverPercent"),
             )
             val hourly = root.getJSONArray("hourly").let { arr ->
                 (0 until arr.length()).map { i ->

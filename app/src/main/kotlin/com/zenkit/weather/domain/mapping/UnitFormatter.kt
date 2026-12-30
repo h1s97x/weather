@@ -47,6 +47,19 @@ object UnitFormatter {
         }
     }
 
+    /** 阵风：蒲福风级仅显示「N级」，km/h 显示数值；缺测或非法时返回 `--`。 */
+    fun formatGust(
+        speedKmh: Double?,
+        unit: WindUnit,
+        texts: WeatherTexts = DefaultWeatherTexts,
+    ): String {
+        if (speedKmh == null || speedKmh.isNaN() || speedKmh.isInfinite()) return "--"
+        return when (unit) {
+            WindUnit.BEAUFORT -> texts.text(WeatherTextKey.WIND_BEAUFORT_PATTERN, WindFormatter.beaufortLevel(speedKmh))
+            WindUnit.KMH -> "${speedKmh.roundToInt()} km/h"
+        }
+    }
+
     /** 例如：18.9 km 或 11.7 mile。 */
     fun formatVisibility(meters: Double?, unit: VisibilityUnit): String {
         if (meters == null || meters.isNaN() || meters.isInfinite() || meters < 0) return "--"

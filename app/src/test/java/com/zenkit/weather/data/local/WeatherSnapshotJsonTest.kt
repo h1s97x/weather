@@ -87,6 +87,25 @@ class WeatherSnapshotJsonTest {
     }
 
     @Test
+    fun `round trip preserves wind gust dew point and cloud cover`() {
+        val base = TestFixtures.sampleSnapshot(fetchedAtMillis = 456L)
+        val original = base.copy(
+            current = base.current.copy(
+                windGustKmh = 21.4,
+                dewPointC = -7.8,
+                cloudCoverPercent = 42,
+            ),
+        )
+
+        val decoded = WeatherSnapshotJson.decode(WeatherSnapshotJson.encode(original))
+
+        assertEquals(original, decoded)
+        assertEquals(21.4, decoded.current.windGustKmh)
+        assertEquals(-7.8, decoded.current.dewPointC)
+        assertEquals(42, decoded.current.cloudCoverPercent)
+    }
+
+    @Test
     fun `v1 cache json without new fields decodes with nulls`() {
         val v1 = """
             {
@@ -115,6 +134,9 @@ class WeatherSnapshotJsonTest {
         assertEquals(1000L, decoded.fetchedAtMillis)
         assertEquals(2.5, decoded.current.temperatureC)
         assertNull(decoded.current.visibilityMeters)
+        assertNull(decoded.current.windGustKmh)
+        assertNull(decoded.current.dewPointC)
+        assertNull(decoded.current.cloudCoverPercent)
         assertNull(decoded.airQuality)
     }
 

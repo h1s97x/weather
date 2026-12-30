@@ -325,4 +325,8 @@
     <string name="life_allergy_medium_detail">L\'air est assez sec : les personnes sensibles doivent s\'hydrater et limiter les longues sorties.</string>
     <string name="life_allergy_less_summary">Allergie peu probable</string>
     <string name="life_allergy_less_detail">L\'humidité est modérée et les allergènes se dispersent moins facilement : le risque d\'allergie est faible.</string>
+
+    <string name="label_wind_gust">Rafales</string>
+    <string name="label_dew_point">Point de rosée</string>
+    <string name="label_cloud_cover">Couverture nuageuse</string>
 </resources>

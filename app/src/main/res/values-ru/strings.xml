@@ -325,4 +325,8 @@
     <string name="life_allergy_medium_detail">Воздух довольно сухой: чувствительным людям стоит увлажнять кожу и меньше находиться на улице.</string>
     <string name="life_allergy_less_summary">Аллергия маловероятна</string>
     <string name="life_allergy_less_detail">Влажность умеренная, аллергены распространяются хуже, риск аллергии невысокий.</string>
+
+    <string name="label_wind_gust">Порывы ветра</string>
+    <string name="label_dew_point">Точка росы</string>
+    <string name="label_cloud_cover">Облачность</string>
 </resources>

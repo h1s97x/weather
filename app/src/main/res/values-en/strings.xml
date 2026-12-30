@@ -325,4 +325,8 @@
     <string name="life_allergy_medium_detail">The air is fairly dry, so sensitive people should keep their skin hydrated and shorten long outdoor stays.</string>
     <string name="life_allergy_less_summary">Allergy less likely</string>
     <string name="life_allergy_less_detail">Humidity is moderate and allergens spread less easily, so the chance of an allergy is low.</string>
+
+    <string name="label_wind_gust">Wind gusts</string>
+    <string name="label_dew_point">Dew point</string>
+    <string name="label_cloud_cover">Cloud cover</string>
 </resources>

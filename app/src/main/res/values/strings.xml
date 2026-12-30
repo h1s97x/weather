@@ -325,4 +325,8 @@
     <string name="life_allergy_medium_detail">空气较干燥，敏感人群注意保湿，减少长时间户外停留。</string>
     <string name="life_allergy_less_summary">少发过敏</string>
     <string name="life_allergy_less_detail">湿度适中，过敏原不易扩散，过敏发生几率较低。</string>
+
+    <string name="label_wind_gust">阵风</string>
+    <string name="label_dew_point">露点</string>
+    <string name="label_cloud_cover">云量</string>
 </resources>

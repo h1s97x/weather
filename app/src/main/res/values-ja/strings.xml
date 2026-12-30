@@ -325,4 +325,8 @@
     <string name="life_allergy_medium_detail">空気がやや乾燥しています。敏感な方は保湿に気をつけ、長時間の屋外滞在を避けてください。</string>
     <string name="life_allergy_less_summary">アレルギー発生は少ない</string>
     <string name="life_allergy_less_detail">湿度は適度でアレルゲンが拡散しにくいため、アレルギーが出る可能性は低めです。</string>
+
+    <string name="label_wind_gust">突風</string>
+    <string name="label_dew_point">露点</string>
+    <string name="label_cloud_cover">雲量</string>
 </resources>

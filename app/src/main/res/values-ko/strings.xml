@@ -325,4 +325,8 @@
     <string name="life_allergy_medium_detail">공기가 다소 건조합니다. 예민한 분은 보습에 신경 쓰고 장시간 야외 체류를 줄이세요.</string>
     <string name="life_allergy_less_summary">알레르기 발생 적음</string>
     <string name="life_allergy_less_detail">습도가 적당해 알레르기 유발 물질이 퍼지기 어려워 알레르기 발생 확률이 낮습니다.</string>
+
+    <string name="label_wind_gust">돌풍</string>
+    <string name="label_dew_point">이슬점</string>
+    <string name="label_cloud_cover">구름량</string>
 </resources>

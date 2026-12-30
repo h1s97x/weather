@@ -16,6 +16,12 @@ data class CurrentWeather(
     val pressureHpa: Double?,
     /** 能见度（米），Open-Meteo 免费接口仅提供当前值。 */
     val visibilityMeters: Double? = null,
+    /** 阵风风速（km/h，10 米高度）。 */
+    val windGustKmh: Double? = null,
+    /** 露点温度（°C）。 */
+    val dewPointC: Double? = null,
+    /** 云量（%）。 */
+    val cloudCoverPercent: Int? = null,
 )
 
 /**

@@ -66,4 +66,13 @@ class UnitFormatterTest {
         assertEquals("1.3 mm", UnitFormatter.formatPrecipitation(1.25))
         assertEquals("--", UnitFormatter.formatPrecipitation(Double.NaN))
     }
+
+    @Test
+    fun `gust formats beaufort level or kmh and handles missing`() {
+        assertEquals("5级", UnitFormatter.formatGust(34.0, WindUnit.BEAUFORT))
+        assertEquals("34 km/h", UnitFormatter.formatGust(34.0, WindUnit.KMH))
+        assertEquals("--", UnitFormatter.formatGust(null, WindUnit.BEAUFORT))
+        assertEquals("--", UnitFormatter.formatGust(Double.NaN, WindUnit.KMH))
+        assertEquals("--", UnitFormatter.formatGust(Double.POSITIVE_INFINITY, WindUnit.KMH))
+    }
 }

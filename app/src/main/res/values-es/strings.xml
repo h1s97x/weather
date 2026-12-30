@@ -325,4 +325,8 @@
     <string name="life_allergy_medium_detail">El aire es bastante seco; las personas sensibles deben hidratarse y reducir las estancias largas al aire libre.</string>
     <string name="life_allergy_less_summary">Alergia poco probable</string>
     <string name="life_allergy_less_detail">La humedad es moderada y los alérgenos se dispersan menos, así que la probabilidad de alergia es baja.</string>
+
+    <string name="label_wind_gust">Racha de viento</string>
+    <string name="label_dew_point">Punto de rocío</string>
+    <string name="label_cloud_cover">Nubosidad</string>
 </resources>
