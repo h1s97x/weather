@@ -1,12 +1,14 @@
-# CNB 流水线配置：推送到 main 后，用官方 tencentcom/git-sync 插件同步到 GitHub 同名仓库。
+# CNB 流水线配置：推送 main 或向 main 提 PR 时运行构建、单测、静态检查与覆盖率门禁；
+# 推送到 main 后再用官方 tencentcom/git-sync 插件同步到 GitHub 同名仓库。
+# 共享库 zenkit-common 通过 JitPack 坐标 com.github.h1s97x:common:v0.1.0 解析（首次解析需要联网）。
+# 构建环境见 ci/android.Dockerfile。
 # 凭据（GITHUB_USERNAME / GITHUB_TOKEN）存放在密钥仓库 secret-env，通过 imports 引用。
 # sync_mode: rebase 保留 GitHub 侧平台文件，避免无条件 force 覆盖远端新提交。
 # 插件文档：https://cnb.cool/cnb/plugins/tencentcom/git-sync
 
 main:
   push:
-    # 推送 main 触发：通过 JitPack 坐标解析 zenkit-common，编译、运行单元测试并做 ktlint 静态检查
-    # 构建环境见 ci/android.Dockerfile
+    # 推送 main 触发：编译 debug APK、运行单元测试、ktlint 静态检查，并生成 Kover 报告与验证最低覆盖率门槛
     - name: build-and-test
       docker:
         build:
@@ -19,6 +21,7 @@ main:
             set -e
             chmod +x ./gradlew
             ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:ktlintCheck \
+              :app:koverXmlReportDebug :app:koverVerifyDebug \
               --no-daemon --console=plain
     # push 到 main 后自动同步到 GitHub（h1s97x/weather）
     # 凭据（GITHUB_USERNAME / GITHUB_TOKEN）存放在密钥仓库 secret-env，通过 imports 引用
@@ -36,3 +39,19 @@ main:
             branch: main
             push_tags: true
             sync_mode: rebase
+  # PR 创建、重新打开或源分支推送时触发：只做检查，不引用密钥、不同步 GitHub
+  pull_request:
+    - name: pull-request-check
+      docker:
+        build:
+          dockerfile: ./ci/android.Dockerfile
+      volumes:
+        - gradle:/root/.gradle:copy-on-write
+      stages:
+        - name: build and unit test
+          script: |
+            set -e
+            chmod +x ./gradlew
+            ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:ktlintCheck \
+              :app:koverXmlReportDebug :app:koverVerifyDebug \
+              --no-daemon --console=plain
