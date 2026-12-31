@@ -68,6 +68,13 @@
 
 - [ ] 共享模拟器高负载时（load average 2.2–3.2，冷启动 7.5–10.9 s）出现 2 次「输入分发超时」ANR（等待 `FocusEvent(hasFocus=true)` 超过 5 s），同期前台被其他会话切到相册；需在低负载环境和真机上复核是否与 App 冷启动 / 恢复时主线程耗时有关。
 
+## 工程化与 CI
+
+- [x] CNB 流水线补齐：`main.push` 的 `build-and-test` 与新增的 `main.pull_request` 的 `pull-request-check` 均运行 `:app:testDebugUnitTest`、`:app:assembleDebug`、`:app:ktlintCheck`、`:app:koverXmlReportDebug`、`:app:koverVerifyDebug`；PR 作业不引用密钥、不同步 GitHub，`sync-to-github` 仍只在 `main.push` 执行。
+- [x] Kover 行覆盖率门槛：`app/build.gradle.kts` 为 debug 变体配置 `minBound(28)`（基线 32.09%，2056 / 6407 行，留约 4.1 个百分点余量），`:app:koverVerifyDebug` 纳入 CI。
+- [x] README 新增「CI 与覆盖率」章节，`docs/ENGINEERING.md` 同步 CI 命令、覆盖率门槛与基线数据。
+- [ ] 在 CNB 服务端实际触发验证：下一次推送 `main` 的 `build-and-test`（含 Kover 报告与门槛）与 `sync-to-github`，以及向 `main` 提 PR 时的 `pull-request-check`（确认不引用密钥、不同步 GitHub，且 Docker 镜像内能正常解析并运行 Kover 0.9.11 与覆盖率门槛）。
+
 ## 后续计划
 
 - 官方天气预警、天气地图（雷达 / 台风 / 晚霞）：未做。v2 范围之外；天气预警指官方预警推送（本地阈值提醒已在上方完成），预警推送与雷达 / 台风瓦片需要商用或付费数据源，现有 Open-Meteo 免费接口不提供预警与雷达 / 台风瓦片，缺可用免费数据源与地图 UI。更正：此前将「分钟级降水」列为需付费数据源有误，2026-12-31 实测 Open-Meteo 免费接口的 `minutely_15` 可用，已实现未来 2 小时 15 分钟降水临近预报（数值预报插值，非雷达回波外推），分钟级雷达降水回波仍未提供。

@@ -4,6 +4,17 @@ All notable changes to Weather will be documented in this file.
 
 The format is based on Keep a Changelog.
 
+## [0.0.6] - 2027-01-01
+
+### Added
+
+- CI pipeline and coverage gate: `.cnb.yml` adds a `main.pull_request` pipeline `pull-request-check` that runs unit tests, the debug build, ktlint and the Kover report / threshold check on PR create, reopen or source branch push without referencing secrets or syncing GitHub; the `main.push` `build-and-test` job also runs the Kover report and threshold tasks, while `sync-to-github` still runs only on `main.push`.
+- Kover line coverage threshold: `app/build.gradle.kts` adds a `debug` variant verify rule requiring at least 28% line coverage (current baseline 32.09%, 2056 / 6407 lines); `koverVerifyDebug` fails below the threshold.
+
+### Changed
+
+- README gains a "CI 与覆盖率" section and `docs/ENGINEERING.md` / `TODO.md` are updated with the CI commands, coverage threshold and baseline data (43 test classes / 289 unit tests); no business behavior change, no new runtime dependency.
+
 ## [0.0.5] - 2026-12-31
 
 ### Added
