@@ -14,6 +14,7 @@ The format is based on Keep a Changelog.
 ### Changed
 
 - README gains a "CI 与覆盖率" section and `docs/ENGINEERING.md` / `TODO.md` are updated with the CI commands, coverage threshold and baseline data (43 test classes / 289 unit tests); no business behavior change, no new runtime dependency.
+- 版本号步进至 `0.0.6`（`VERSION_NAME=0.0.6`，`VERSION_CODE=6`）。
 
 ## [0.0.5] - 2026-12-31
 
